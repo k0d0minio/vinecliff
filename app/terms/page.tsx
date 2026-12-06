@@ -15,11 +15,13 @@ export default function TermsPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8">
-        <h1 className="font-display text-4xl text-pine-900">Terms</h1>
-        <p className="mt-2 text-sm text-stone">Last updated: {LAST_UPDATED}</p>
+      <main className="bg-cream">
+        <section className="bg-pine-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
+          <h1 className="font-display text-4xl font-light text-cream sm:text-5xl">Terms</h1>
+          <p className="mt-4 text-sm text-cream/70">Last updated: {LAST_UPDATED}</p>
+        </section>
 
-        <div className="mt-10 space-y-8 leading-relaxed">
+        <div className="mx-auto max-w-3xl space-y-8 px-5 py-16 leading-relaxed sm:px-8">
           <section>
             <h2 className="font-display text-2xl">Who we are</h2>
             <p className="mt-2">
