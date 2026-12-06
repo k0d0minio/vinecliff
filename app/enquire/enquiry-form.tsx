@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2, MailCheck, Send } from "lucide-react";
@@ -113,6 +114,13 @@ export function EnquiryForm({
 
         <FormError message={state.error} />
         <SubmitButton />
+        <p className="text-center text-xs text-stone">
+          By sending this request you accept the{" "}
+          <Link href="/terms" className="underline underline-offset-2">
+            terms
+          </Link>
+          .
+        </p>
         <p className="text-center text-xs text-stone">
           Ready to pick dates? Each space&apos;s page has live availability and a booking form.
         </p>
