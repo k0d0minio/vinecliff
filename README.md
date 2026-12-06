@@ -113,7 +113,7 @@ lib/
   utils.ts        cn() helper
 tests/            Unit tests for the booking domain (node:test via tsx)
 scripts/
-  migrate.ts      Applies pending migrations (used by CI and `db:migrate`)
+  migrate.ts      Applies pending migrations (used by `db:migrate`)
   seed-demo.ts    Fills the DB with demo guests, bookings, blackouts & enquiries
 drizzle/          Generated SQL migrations + seeds
 middleware.ts     Protects /admin routes behind the login cookie
@@ -130,21 +130,29 @@ npm run db:generate
 ```
 
 Migrations are applied by `scripts/migrate.ts` (Neon's HTTP driver), which runs
-locally via `npm run db:migrate` and automatically in CI — see below.
+locally via `npm run db:migrate` and in Vercel builds — see below.
 
-### Automatic migrations on merge to main
+### Migrations in Vercel builds
 
-`.github/workflows/db-migrate.yml` runs `npm run db:migrate` against production
-every time changes land on `main` (i.e. when a PR merges). It requires one
-repository secret:
+Each Vercel build whose `VERCEL_TARGET_ENV` is not `production` runs
+`db:migrate` and then `db:verify` on its own database before `next build`. This
+happens through `.icm/local/vercel-build.sh`, which the `vercel-build` script in
+`package.json` runs.
 
-- `DATABASE_URL` — the Neon connection string (same value Vercel uses for
-  production).
+The production build only builds. No workflow in the repo migrates production
+today.
 
-Add it under **Settings → Secrets and variables → Actions**. The job is
-idempotent (Drizzle skips already-applied migrations) and serialised so two
-runs never touch the database at once. Preview deployments do **not** run
-migrations; they read whatever schema production is currently on.
+Warning: when Preview and Production share one `DATABASE_URL`, a preview build
+migrates the production database.
+
+The database rule is in `.icm/local/database.md`.
+
+### How work reaches production (BAXTER blueprint)
+
+A pull request gets a preview. A merge to `main` reaches UAT
+(`uat.vinecliffvineyard.com`), the client signs off, and Jamie releases and
+promotes to production. A merge to `main` does not change the live site. See
+`CLAUDE.md` and `.icm/_system/features/uat.md`.
 
 ## Admin section
 
