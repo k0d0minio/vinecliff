@@ -61,7 +61,7 @@ export async function login(
   const store = await cookies();
   store.set(
     ADMIN_SESSION_COOKIE,
-    await createSessionToken(account.id, secret),
+    await createSessionToken(account.id, account.passwordHash, secret),
     {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

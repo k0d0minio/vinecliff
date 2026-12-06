@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getAdminAccount } from "@/lib/auth/require-admin";
 import { Sidebar } from "./components/sidebar";
 
 export const metadata: Metadata = {
@@ -9,11 +11,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // The middleware checks signature and expiry only. Here we also check the
+  // token against the account, so a session ended by a password change stops.
+  if (!(await getAdminAccount())) redirect("/admin/login");
+
   return (
     <div className="min-h-dvh bg-cream lg:pl-64">
       <Sidebar />

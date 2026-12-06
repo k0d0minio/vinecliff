@@ -6,6 +6,7 @@ import { buttonVariants } from "../../../components/ui/button";
 import { PageHeader, Card } from "../components/page-shell";
 import { logout } from "../actions";
 import { SettingsForm } from "./settings-form";
+import { ChangePasswordForm } from "./change-password-form";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Settings" };
@@ -37,6 +38,13 @@ export default async function SettingsPage() {
             notifyEmail={notifyEmail}
             cancellationPolicy={cancellationPolicy ?? ""}
           />
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="font-display text-lg text-ink">Change your password</h2>
+        <div className="mt-4">
+          <ChangePasswordForm />
         </div>
       </Card>
 
