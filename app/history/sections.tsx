@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/app/components/motion";
 import { buttonVariants } from "@/app/components/ui/button";
@@ -295,13 +296,13 @@ export function HistoryToday() {
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <a
+              <Link
                 href="/#spaces"
                 className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-8")}
               >
                 Explore the spaces
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
             </Reveal>
           </div>
         </div>
@@ -369,13 +370,13 @@ export function HistorySources() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <a
+          <Link
             href="/"
             className={cn(buttonVariants({ variant: "outline", size: "md" }), "mt-10")}
           >
             <ArrowLeft className="size-4" />
             Back to Vine Cliff
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

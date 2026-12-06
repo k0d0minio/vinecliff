@@ -33,10 +33,12 @@ Open [http://localhost:3000](http://localhost:3000).
 - `npm run dev` — start the dev server
 - `npm run build` — production build
 - `npm run start` — serve the production build
-- `npm run lint` — lint
+- `npm run lint` — lint the code with ESLint (Next.js rules, `eslint.config.mjs`)
+- `npm run typecheck` — type-check the project with the TypeScript compiler (`tsc --noEmit`)
 - `npm test` — unit tests for the booking domain logic (dates, pricing, availability)
 - `npm run db:generate` — generate SQL migrations from `lib/db/schema.ts`
 - `npm run db:migrate` — apply pending migrations to `DATABASE_URL`
+- `npm run db:verify` — check that the database at `DATABASE_URL` has every migration applied
 - `npm run db:seed:demo` — fill the database with realistic demo data (guests,
   bookings, blackouts, enquiries) for showing the platform off; re-run any time
   to refresh it, or add `-- --reset` to remove it again
