@@ -147,10 +147,10 @@ The database rule is in `.icm/local/database.md`.
 
 ### How work reaches production (BAXTER blueprint)
 
-A pull request gets a preview. A merge to `main` reaches UAT, the client signs
-off, and Jamie releases and promotes to production. Until the UAT setup in
-`.icm/setup/` is done there is no UAT environment, and a merge to `main` deploys
-production. See `CLAUDE.md` and `.icm/_system/features/uat.md`.
+A pull request gets a preview. A merge to `main` reaches UAT
+(`uat.vinecliffvineyard.com`), the client signs off, and Jamie releases and
+promotes to production. A merge to `main` does not change the live site. See
+`CLAUDE.md` and `.icm/_system/features/uat.md`.
 
 ## Admin section
 
