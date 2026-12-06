@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail } from "lucide-react";
+import Link from "next/link";
 import { site } from "@/lib/site";
 import { Reveal } from "./motion";
 
@@ -57,6 +58,14 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-cream/10 pt-8 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Vine Cliff Vineyards. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex gap-4">
+            <Link href="/terms" className="transition-colors hover:text-cream">
+              Terms
+            </Link>
+            <Link href="/privacy" className="transition-colors hover:text-cream">
+              Privacy
+            </Link>
+          </nav>
           <p className="text-cream/40">On the shores of Lake Erie, New York.</p>
         </div>
       </div>

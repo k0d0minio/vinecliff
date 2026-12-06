@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { ChevronLeft, ChevronRight, Loader2, Send, Undo2 } from "lucide-react";
@@ -354,6 +355,13 @@ export function BookingPanel({
         <FormError message={state.error} />
 
         <SubmitButton disabled={!start || !endEx} />
+        <p className="text-center text-xs text-stone">
+          By sending this request you accept the{" "}
+          <Link href="/terms" className="underline underline-offset-2">
+            terms
+          </Link>
+          .
+        </p>
         <p className="text-center text-xs leading-relaxed text-stone">
           Submitting sends a request, not a charge. We&apos;ll confirm availability and payment
           details personally.

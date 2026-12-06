@@ -1,6 +1,7 @@
 export const site = {
   name: "Vine Cliff",
   fullName: "Vine Cliff Vineyards",
+  legalName: "Vine Cliff Vineyard, owned by William Patrick Carlson",
   tagline: "An elegant country estate on the shores of Lake Erie",
   description:
     "Weekly, weekend and event rentals across a farmhouse, carriage house and barn — each over 170 years old — perched on the cliffs above Lake Erie in New York wine country.",
