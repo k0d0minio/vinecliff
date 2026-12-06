@@ -164,7 +164,7 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
         </div>
         <p className="text-xs leading-relaxed text-stone">
           Buffer days stay blocked around each booking for turnover. Lead days is the shortest
-          notice you'll accept; horizon is how far ahead guests can request.
+          notice you&apos;ll accept; horizon is how far ahead guests can request.
         </p>
         <div className="space-y-2.5">
           <label className="flex items-start gap-2.5 text-sm text-ink-soft">
@@ -173,7 +173,7 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
           </label>
           <label className="flex items-start gap-2.5 text-sm text-ink-soft">
             <input type="checkbox" name="blocksEstate" defaultChecked={space.blocksEstate} className="mt-0.5 size-4 accent-pine-700" />
-            Takes the whole estate — bookings here block every space, and it's only available
+            Takes the whole estate — bookings here block every space, and it&apos;s only available
             when everything is free
           </label>
           <label className="flex items-start gap-2.5 text-sm text-ink-soft">

@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 import { Loader2, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/app/components/ui/button";
-import { FormError, Input, Label, Select, Textarea } from "@/app/components/ui/field";
+import { FormError, Input, Label, Select } from "@/app/components/ui/field";
 import { createManualBooking, type AdminActionState } from "../actions";
 
 export type SpaceOption = {
