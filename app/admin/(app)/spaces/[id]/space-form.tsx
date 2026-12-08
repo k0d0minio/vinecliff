@@ -22,6 +22,7 @@ export type SpaceFormData = {
   isEvent: boolean;
   blocksEstate: boolean;
   active: boolean;
+  approveByHand: boolean;
   nightlyRateCents: number;
   weeklyRateCents: number | null;
   cleaningFeeCents: number;
@@ -179,6 +180,10 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
           <label className="flex items-start gap-2.5 text-sm text-ink-soft">
             <input type="checkbox" name="active" defaultChecked={space.active} className="mt-0.5 size-4 accent-pine-700" />
             Active — shown on the website and open for requests
+          </label>
+          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
+            <input type="checkbox" name="approveByHand" defaultChecked={space.approveByHand} className="mt-0.5 size-4 accent-pine-700" />
+            Approve by hand
           </label>
         </div>
         <div className="w-32 space-y-1.5">

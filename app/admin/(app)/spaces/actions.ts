@@ -90,6 +90,7 @@ export async function updateSpace(
         isEvent: formData.get("isEvent") === "on",
         blocksEstate: formData.get("blocksEstate") === "on",
         active: formData.get("active") === "on",
+        approveByHand: formData.get("approveByHand") === "on",
       })
       .where(eq(spaces.id, id));
 

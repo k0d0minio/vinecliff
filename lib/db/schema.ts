@@ -77,6 +77,7 @@ export const spaces = pgTable(
      * booking at approval time.
      */
     blocksEstate: boolean("blocks_estate").notNull().default(false),
+    approveByHand: boolean("approve_by_hand").notNull().default(false),
 
     /** Per night for stays; per event day when `isEvent`. */
     nightlyRateCents: integer("nightly_rate_cents").notNull(),
