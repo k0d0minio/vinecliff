@@ -28,6 +28,7 @@ export default async function SpaceEditPage({ params }: Props) {
     isEvent: space.isEvent,
     blocksEstate: space.blocksEstate,
     active: space.active,
+    approveByHand: space.approveByHand,
     nightlyRateCents: space.nightlyRateCents,
     weeklyRateCents: space.weeklyRateCents,
     cleaningFeeCents: space.cleaningFeeCents,
