@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { fraunces, inter } from "./fonts/fonts";
+import { bodoniModa, inter } from "./fonts/fonts";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#294032",
+  themeColor: "#14467C",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -82,7 +82,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={`${bodoniModa.variable} ${inter.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"

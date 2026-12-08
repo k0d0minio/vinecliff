@@ -1,9 +1,12 @@
 import localFont from "next/font/local";
 
-export const fraunces = localFont({
-  src: "./Fraunces-latin.woff2",
+export const bodoniModa = localFont({
+  src: [
+    { path: "./BodoniModa-latin.woff2", style: "normal" },
+    { path: "./BodoniModa-Italic-latin.woff2", style: "italic" },
+  ],
   variable: "--font-serif",
-  weight: "300 600",
+  weight: "400 900",
   display: "swap",
   fallback: ["Georgia", "Cambria", "Times New Roman", "serif"],
 });

@@ -143,9 +143,9 @@ export function BookingPanel({
   const dayLabels = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
   return (
-    <div className="rounded-3xl border border-pine-100 bg-cream-100 p-6 shadow-soft sm:p-7">
-      <p className="eyebrow text-amber">Request to book</p>
-      <h2 className="mt-2 font-display text-2xl text-pine-900">
+    <div className="rounded-sm border border-stone/30 bg-white p-6 shadow-soft sm:p-7">
+      <p className="eyebrow text-blue">Request to book</p>
+      <h2 className="mt-2 font-display text-2xl text-blue">
         {space.isEvent ? "Pick your days" : "Pick your dates"}
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-stone">
@@ -156,24 +156,24 @@ export function BookingPanel({
       </p>
 
       {/* Calendar */}
-      <div className="mt-5 rounded-2xl border border-pine-100 bg-cream p-4">
+      <div className="mt-5 rounded-sm border border-stone/30 bg-white p-4">
         <div className="flex items-center justify-between">
           <button
             type="button"
             aria-label="Previous month"
             onClick={() => canPrev && setMonth(addMonths(month, -1))}
             disabled={!canPrev}
-            className="flex size-8 items-center justify-center rounded-full text-pine-700 transition-colors hover:bg-pine-50 disabled:opacity-30"
+            className="flex size-8 items-center justify-center rounded-full text-blue transition-colors hover:bg-blue-50 disabled:opacity-30"
           >
             <ChevronLeft className="size-4" />
           </button>
-          <p className="text-sm font-medium text-ink">{formatMonth(month)}</p>
+          <p className="text-sm font-medium text-blue-900">{formatMonth(month)}</p>
           <button
             type="button"
             aria-label="Next month"
             onClick={() => canNext && setMonth(addMonths(month, 1))}
             disabled={!canNext}
-            className="flex size-8 items-center justify-center rounded-full text-pine-700 transition-colors hover:bg-pine-50 disabled:opacity-30"
+            className="flex size-8 items-center justify-center rounded-full text-blue transition-colors hover:bg-blue-50 disabled:opacity-30"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -208,11 +208,11 @@ export function BookingPanel({
                 className={cn(
                   "mx-auto flex size-9 items-center justify-center rounded-full text-sm transition-colors",
                   isEndpoint
-                    ? "bg-pine-700 font-medium text-cream"
+                    ? "bg-blue font-medium text-white"
                     : inRange
-                      ? "bg-pine-100 text-pine-900"
+                      ? "bg-blue-50 text-blue-900"
                       : selectable
-                        ? "cursor-pointer text-ink hover:bg-pine-100"
+                        ? "cursor-pointer text-blue-900 hover:bg-blue-50"
                         : blockedDay
                           ? "text-stone/40 line-through decoration-stone/40"
                           : "text-stone/35"
@@ -223,7 +223,7 @@ export function BookingPanel({
             );
           })}
         </div>
-        <div className="mt-3 flex items-center justify-between border-t border-pine-100 pt-3">
+        <div className="mt-3 flex items-center justify-between border-t border-stone/30 pt-3">
           <p className="text-xs text-stone">
             Minimum {space.minNights} {unitLabel(space, space.minNights)} · up to{" "}
             {space.maxGuests} guests
@@ -232,7 +232,7 @@ export function BookingPanel({
             <button
               type="button"
               onClick={clearDates}
-              className="inline-flex items-center gap-1 text-xs font-medium text-pine-700 hover:text-amber"
+              className="inline-flex items-center gap-1 text-xs font-medium text-blue hover:text-blue-900"
             >
               <Undo2 className="size-3" />
               Clear
@@ -245,26 +245,26 @@ export function BookingPanel({
 
       {/* Selection + quote */}
       {start && endEx && quote ? (
-        <div className="mt-5 rounded-2xl bg-pine-50 p-4">
-          <p className="text-sm font-medium text-pine-900">
+        <div className="mt-5 rounded-sm bg-blue-50 p-4">
+          <p className="text-sm font-medium text-blue">
             {formatDate(start)} → {formatDate(space.isEvent ? addDays(endEx, -1) : endEx)}
-            <span className="ml-2 font-normal text-pine-600">
+            <span className="ml-2 font-normal text-blue">
               {nights} {unitLabel(space, nights)}
             </span>
           </p>
-          <dl className="mt-3 space-y-1.5 border-t border-pine-100 pt-3">
+          <dl className="mt-3 space-y-1.5 border-t border-stone/30 pt-3">
             {quote.lines.map((line) => (
-              <div key={line.label} className="flex justify-between text-sm text-ink-soft">
+              <div key={line.label} className="flex justify-between text-sm text-blue-900">
                 <dt>{line.label}</dt>
                 <dd>{formatMoney(line.amountCents)}</dd>
               </div>
             ))}
-            <div className="flex justify-between border-t border-pine-100 pt-2 text-sm font-semibold text-ink">
+            <div className="flex justify-between border-t border-stone/30 pt-2 text-sm font-semibold text-blue-900">
               <dt>Estimated total</dt>
               <dd>{formatMoney(quote.totalCents)}</dd>
             </div>
           </dl>
-          <p className="mt-2 text-xs text-stone">
+          <p className="mt-2 text-xs text-blue-900">
             An estimate — we confirm the final price with your booking.
           </p>
         </div>

@@ -32,14 +32,14 @@ export default async function EnquirePage({ searchParams }: Props) {
   return (
     <>
       <Nav />
-      <main className="bg-cream">
-        <section className="bg-pine-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
+      <main className="bg-white">
+        <section className="bg-blue-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
           <div className="mx-auto max-w-2xl">
-            <p className="eyebrow text-amber-soft">Enquiries</p>
-            <h1 className="mt-4 font-display text-3xl font-light text-cream sm:text-5xl">
+            <p className="eyebrow text-white">Enquiries</p>
+            <h1 className="mt-4 font-display text-3xl font-light text-white sm:text-5xl">
               Tell us what you&apos;re dreaming up
             </h1>
-            <p className="mx-auto mt-4 max-w-lg text-pretty text-sm leading-relaxed text-cream/80 sm:text-base">
+            <p className="mx-auto mt-4 max-w-lg text-pretty text-sm leading-relaxed text-white/80 sm:text-base">
               Not ready to pick dates, or planning something that doesn&apos;t fit a form? Write
               to us — a real person on the estate reads every message.
             </p>
@@ -48,11 +48,11 @@ export default async function EnquirePage({ searchParams }: Props) {
 
         <section className="mx-auto w-full max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
           <EnquiryForm spaceOptions={spaceOptions} defaultSpace={defaultSpace} />
-          <p className="mt-8 text-center text-sm text-ink-soft">
+          <p className="mt-8 text-center text-sm text-blue-900">
             Rather talk?{" "}
             <a
               href={site.phoneHref}
-              className="inline-flex items-center gap-1.5 font-medium text-pine-700 hover:text-amber"
+              className="inline-flex items-center gap-1.5 font-medium text-blue hover:text-blue-900"
             >
               <Phone className="size-3.5" />
               {site.phone}

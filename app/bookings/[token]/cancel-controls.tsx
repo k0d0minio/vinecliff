@@ -55,7 +55,7 @@ export function CancelControls({
   return (
     <form action={formAction} className="space-y-3">
       <input type="hidden" name="token" value={token} />
-      <p className="text-sm text-ink-soft">
+      <p className="text-sm text-blue-900">
         {mode === "withdraw"
           ? "Withdraw your request? Your dates will be released straight away."
           : "Ask us to cancel this booking? We'll review it against the cancellation policy and confirm by email."}

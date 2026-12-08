@@ -46,12 +46,12 @@ export function EnquiryForm({
 
   if (state.sent) {
     return (
-      <div className="rounded-3xl border border-pine-100 bg-cream-100 p-8 text-center shadow-soft">
-        <span className="inline-flex size-14 items-center justify-center rounded-full bg-pine-50 text-pine-600">
+      <div className="rounded-sm border border-stone/30 bg-white p-8 text-center shadow-soft">
+        <span className="inline-flex size-14 items-center justify-center rounded-full bg-blue-50 text-blue">
           <MailCheck className="size-7" />
         </span>
-        <h2 className="mt-5 font-display text-2xl text-pine-900">Thank you — it&apos;s on its way</h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
+        <h2 className="mt-5 font-display text-2xl text-blue">Thank you — it&apos;s on its way</h2>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-blue-900">
           We read every enquiry personally and will come back to you within a day or two. If
           it&apos;s urgent, call us and we&apos;ll pick up from the porch.
         </p>
@@ -62,7 +62,7 @@ export function EnquiryForm({
   return (
     <form
       action={formAction}
-      className="rounded-3xl border border-pine-100 bg-cream-100 p-6 shadow-soft sm:p-8"
+      className="rounded-sm border border-stone/30 bg-white p-6 shadow-soft sm:p-8"
     >
       {/* Honeypot — humans never see or fill this. */}
       <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
