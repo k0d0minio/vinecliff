@@ -1,0 +1,41 @@
+name: migrate-production
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: migrate-production
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  migrate-production:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          case "$TAG" in v*) ;; *) echo "the tag must be a release tag v*, not '${TAG}'" >&2; exit 1 ;; esac
+          sha="$(git rev-parse -q --verify "refs/tags/${TAG}^{commit}")" || { echo "the tag ${TAG} is not in the repo" >&2; exit 1; }
+          git merge-base --is-ancestor "$sha" origin/main || { echo "the tag ${TAG} is not on main" >&2; exit 1; }
+          git checkout --detach "$sha"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run db:migrate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - run: npm run db:verify
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
