@@ -12,10 +12,10 @@ const buttonVariants = cva(
         amber:
           "bg-blue text-white shadow-soft hover:bg-blue-900 hover:-translate-y-0.5",
         outline:
-          "border border-blue bg-white text-blue hover:bg-blue-50",
+          "border border-blue bg-white text-blue hover:bg-blue hover:text-white",
         ghost: "text-blue hover:bg-blue-50",
         light:
-          "bg-white text-blue hover:bg-blue-50 hover:-translate-y-0.5 shadow-soft focus-visible:ring-green",
+          "bg-white/90 text-blue backdrop-blur hover:bg-white hover:-translate-y-0.5 shadow-soft focus-visible:ring-green",
       },
       size: {
         sm: "h-9 px-4 text-sm",

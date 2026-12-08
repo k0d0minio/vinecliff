@@ -24,7 +24,6 @@ export function HistoryHero() {
         className="object-cover object-center"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-blue-900/70 via-blue-900/45 to-blue-900/92" />
-      <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-95" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
         <Reveal>
