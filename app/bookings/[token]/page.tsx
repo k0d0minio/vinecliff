@@ -96,7 +96,7 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
       <Link
         key="space"
         href={`/spaces/${space.slug}`}
-        className="font-medium text-pine-700 hover:text-amber"
+        className="font-medium text-blue hover:text-blue-900"
       >
         {space.name}
       </Link>,
@@ -111,17 +111,17 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
   return (
     <>
       <Nav />
-      <main className="bg-cream">
+      <main className="bg-white">
         {/* Dark header band (keeps the fixed nav legible). */}
-        <section className="bg-pine-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
+        <section className="bg-blue-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
           <div className="mx-auto max-w-2xl">
-            <span className="inline-flex size-14 items-center justify-center rounded-full bg-cream/10 text-amber-soft">
+            <span className="inline-flex size-14 items-center justify-center rounded-full bg-white/10 text-white">
               <StatusIcon className="size-7" />
             </span>
-            <h1 className="mt-5 font-display text-3xl font-light text-cream sm:text-5xl">
+            <h1 className="mt-5 font-display text-3xl font-light text-white sm:text-5xl">
               {status.title}
             </h1>
-            <p className="mx-auto mt-4 max-w-lg text-pretty text-sm leading-relaxed text-cream/80 sm:text-base">
+            <p className="mx-auto mt-4 max-w-lg text-pretty text-sm leading-relaxed text-white/80 sm:text-base">
               {status.body}
             </p>
           </div>
@@ -129,7 +129,7 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
 
         <section className="mx-auto w-full max-w-2xl space-y-6 px-5 py-12 sm:px-8 sm:py-16">
           {submitted ? (
-            <p className="flex items-start gap-2.5 rounded-2xl bg-pine-50 px-5 py-4 text-sm leading-relaxed text-pine-700">
+            <p className="flex items-start gap-2.5 rounded-sm bg-blue-50 px-5 py-4 text-sm leading-relaxed text-blue">
               <MailCheck className="mt-0.5 size-4 shrink-0" />
               Your request is on its way — a confirmation email is heading to {guest.email}.
               Bookmark this page to check your status any time.
@@ -137,26 +137,26 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
           ) : null}
 
           {booking.status === "approved" && booking.cancelRequestedAt ? (
-            <p className="flex items-start gap-2.5 rounded-2xl bg-amber/10 px-5 py-4 text-sm leading-relaxed text-[#9a5a12]">
+            <p className="flex items-start gap-2.5 rounded-sm bg-blue-50 px-5 py-4 text-sm leading-relaxed text-[#9a5a12]">
               <Clock className="mt-0.5 size-4 shrink-0" />
               Cancellation requested — we&apos;re reviewing it and will confirm by email shortly.
             </p>
           ) : null}
 
-          <div className="rounded-3xl border border-pine-100 bg-cream-100 p-6 shadow-soft sm:p-7">
-            <h2 className="font-display text-xl text-pine-900">Booking details</h2>
-            <dl className="mt-4 divide-y divide-pine-100">
+          <div className="rounded-sm border border-stone/30 bg-white p-6 shadow-soft sm:p-7">
+            <h2 className="font-display text-xl text-blue">Booking details</h2>
+            <dl className="mt-4 divide-y divide-stone/30">
               {detailRows.map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between gap-4 py-3">
                   <dt className="text-sm text-stone">{label}</dt>
-                  <dd className="text-right text-sm text-ink">{value}</dd>
+                  <dd className="text-right text-sm text-blue-900">{value}</dd>
                 </div>
               ))}
               <div className="flex items-center justify-between gap-4 py-3">
                 <dt className="text-sm text-stone">
                   {booking.status === "pending" ? "Estimated total" : "Total"}
                 </dt>
-                <dd className="text-right text-sm font-semibold text-ink">
+                <dd className="text-right text-sm font-semibold text-blue-900">
                   {formatMoney(total)}
                 </dd>
               </div>
@@ -168,16 +168,16 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
               </p>
             ) : null}
             {paymentLine ? (
-              <p className="mt-3 rounded-xl bg-cream px-4 py-3 text-sm text-ink-soft">
+              <p className="mt-3 rounded-sm bg-blue-50 px-4 py-3 text-sm text-blue-900">
                 {paymentLine}
               </p>
             ) : null}
           </div>
 
           {booking.status === "pending" ? (
-            <div className="rounded-3xl border border-pine-100 bg-cream-100 p-6 sm:p-7">
-              <h2 className="font-display text-xl text-pine-900">Change of plans?</h2>
-              <p className="mb-4 mt-2 text-sm leading-relaxed text-ink-soft">
+            <div className="rounded-sm border border-stone/30 bg-white p-6 sm:p-7">
+              <h2 className="font-display text-xl text-blue">Change of plans?</h2>
+              <p className="mb-4 mt-2 text-sm leading-relaxed text-blue-900">
                 You can withdraw a pending request at any time — no questions asked.
               </p>
               <CancelControls token={booking.manageToken} mode="withdraw" />
@@ -187,9 +187,9 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
           {booking.status === "approved" &&
           !isCompleted &&
           !booking.cancelRequestedAt ? (
-            <div className="rounded-3xl border border-pine-100 bg-cream-100 p-6 sm:p-7">
-              <h2 className="font-display text-xl text-pine-900">Change of plans?</h2>
-              <p className="mb-4 mt-2 text-sm leading-relaxed text-ink-soft">
+            <div className="rounded-sm border border-stone/30 bg-white p-6 sm:p-7">
+              <h2 className="font-display text-xl text-blue">Change of plans?</h2>
+              <p className="mb-4 mt-2 text-sm leading-relaxed text-blue-900">
                 Need to move or cancel? Send a cancellation request and we&apos;ll take it from
                 there — moving dates is often easier than you&apos;d think.
               </p>
@@ -198,22 +198,22 @@ export default async function BookingStatusPage({ params, searchParams }: Props)
           ) : null}
 
           {policy ? (
-            <div className="rounded-3xl border border-pine-100 bg-cream-100 p-6 sm:p-7">
-              <h2 className="font-display text-xl text-pine-900">Cancellation policy</h2>
+            <div className="rounded-sm border border-stone/30 bg-white p-6 sm:p-7">
+              <h2 className="font-display text-xl text-blue">Cancellation policy</h2>
               <p className="mt-2 text-sm leading-relaxed text-stone">{policy}</p>
             </div>
           ) : null}
 
-          <p className="text-center text-sm text-ink-soft">
+          <p className="text-center text-sm text-blue-900">
             Questions? Call{" "}
-            <a href={site.phoneHref} className="inline-flex items-center gap-1 font-medium text-pine-700 hover:text-amber">
+            <a href={site.phoneHref} className="inline-flex items-center gap-1 font-medium text-blue hover:text-blue-900">
               <Phone className="size-3.5" />
               {site.phone}
             </a>{" "}
             or email{" "}
             <a
               href={`mailto:${site.email}?subject=Booking ${booking.reference}`}
-              className="inline-flex items-center gap-1 font-medium text-pine-700 hover:text-amber"
+              className="inline-flex items-center gap-1 font-medium text-blue hover:text-blue-900"
             >
               <Mail className="size-3.5" />
               {site.email}

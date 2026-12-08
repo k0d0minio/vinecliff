@@ -13,14 +13,14 @@ export function Gallery() {
   const { ref, inView } = useInViewOnce();
 
   return (
-    <section id="gallery" className="relative overflow-hidden bg-pine-900 py-24 sm:py-32">
+    <section id="gallery" className="relative overflow-hidden bg-blue-900 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow text-amber-soft">Gallery</p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-tight text-cream text-balance sm:text-5xl">
+          <p className="eyebrow text-white">Gallery</p>
+          <h2 className="mt-4 font-display text-4xl font-light leading-tight text-white text-balance sm:text-5xl">
             A place that changes with the light
           </h2>
-          <p className="mt-5 text-pretty text-base leading-relaxed text-cream/70 sm:text-lg">
+          <p className="mt-5 text-pretty text-base leading-relaxed text-white/70 sm:text-lg">
             From crisp autumn mornings on the porch to golden hour over the water — a look around the
             grounds.
           </p>
@@ -33,7 +33,7 @@ export function Gallery() {
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.7, ease: EASE, delay: (i % 4) * 0.08 }}
-              className={`group relative overflow-hidden rounded-2xl ${
+              className={`group relative overflow-hidden rounded-sm ${
                 "span" in img && img.span === "wide"
                   ? "col-span-2 aspect-16/10"
                   : "aspect-square"
@@ -47,8 +47,8 @@ export function Gallery() {
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-pine-900/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-3 p-4 text-xs text-cream/90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-3 p-4 text-xs text-white/90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                 {img.alt}
               </figcaption>
             </motion.figure>

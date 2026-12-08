@@ -15,7 +15,7 @@ online; the owner reviews, approves and runs the whole estate from `/admin`.
 - [Tailwind CSS v4](https://tailwindcss.com/)
 - [Framer Motion](https://www.framer.com/motion/) for scroll & entrance animations
 - shadcn-style UI primitives (Button) with `class-variance-authority`
-- Self-hosted variable fonts (Fraunces + Inter) via `next/font/local`
+- Self-hosted variable fonts (Bodoni Moda + Inter) via `next/font/local`
 - [Drizzle ORM](https://orm.drizzle.team/) on [Neon](https://neon.tech/) Postgres
 
 ## Getting started
@@ -198,7 +198,9 @@ The initial admin account (`wpcarlson@gmail.com`) is created by the
 ## Design notes
 
 - **Mobile-first** throughout, with a full-screen mobile nav.
-- Warm heritage-estate palette (pine green, cream, sunset amber, lake teal).
+- Blue, white and green palette from the logo (`.icm/docs/brand.md`): white page,
+  blue for identity, green as a splash. Bodoni Moda for headings and labels, Inter
+  for body text.
 - Subtle, tasteful motion: parallax hero, word-by-word headline reveal,
   staggered scroll reveals, image hover zoom. Respects `prefers-reduced-motion`.
 - SEO: Open Graph, Twitter cards, and `LodgingBusiness` structured data.

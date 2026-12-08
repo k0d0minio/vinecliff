@@ -38,9 +38,8 @@ export function Hero() {
       {/* Layered gradients for depth + legibility */}
       <motion.div
         style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 bg-gradient-to-b from-pine-900/55 via-pine-900/25 to-pine-900/80"
+        className="absolute inset-0 bg-gradient-to-b from-blue-900/55 via-blue-900/25 to-blue-900/80"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent opacity-90" />
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
@@ -50,15 +49,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="eyebrow text-cream/85"
+          className="eyebrow text-white/85"
         >
           On the shores of Lake Erie · New York
         </motion.p>
 
-        <h1 className="mt-5 max-w-3xl font-display text-[2.75rem] font-light leading-[1.02] text-cream text-balance sm:text-6xl lg:text-7xl">
+        <h1 className="mt-5 max-w-3xl font-display text-[2.75rem] font-light leading-[1.02] text-white text-balance sm:text-6xl lg:text-7xl">
           <AnimatedWords text="A country estate" delay={0.4} />{" "}
           <br className="hidden sm:block" />
-          <span className="italic text-amber-soft">
+          <span className="italic text-white">
             <AnimatedWords text="made for gathering" delay={0.7} />
           </span>
         </h1>
@@ -67,7 +66,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.1 }}
-          className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-cream/85 sm:text-lg"
+          className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg"
         >
           Weekly, weekend and event stays across a farmhouse, carriage house and barn — each
           over 170 years old — set amid vineyards and cliff-top sunsets.
@@ -95,7 +94,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 1 }}
-        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-cream/70"
+        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-white/70"
       >
         <motion.span
           animate={{ y: [0, 8, 0] }}

@@ -20,14 +20,14 @@ export function Spaces({ spaces }: { spaces: SpaceCardData[] }) {
   const estate = spaces.find((s) => s.isEstate);
 
   return (
-    <section id="spaces" className="relative bg-parchment/60 py-24 sm:py-32">
+    <section id="spaces" className="relative bg-blue-50 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow text-amber">Stay & Celebrate</p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-tight text-pine-900 text-balance sm:text-5xl">
+          <p className="eyebrow text-blue">Stay & Celebrate</p>
+          <h2 className="mt-4 font-display text-4xl font-light leading-tight text-blue text-balance sm:text-5xl">
             Three spaces, one storied estate
           </h2>
-          <p className="mt-5 text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
+          <p className="mt-5 text-pretty text-base leading-relaxed text-blue-900 sm:text-lg">
             Each building carries its own character. Check live availability and request your
             dates online — or take the whole grounds for a wedding, reunion or retreat.
           </p>
@@ -41,7 +41,7 @@ export function Spaces({ spaces }: { spaces: SpaceCardData[] }) {
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.8, ease: EASE, delay: i * 0.12 }}
-              className="group relative flex flex-col overflow-hidden rounded-3xl bg-cream-100 shadow-soft transition-all duration-500 hover:shadow-lift hover:-translate-y-1.5"
+              className="group relative flex flex-col overflow-hidden rounded-sm bg-white shadow-soft transition-all duration-500 hover:-translate-y-1.5"
             >
               <Link
                 href={`/spaces/${space.slug}`}
@@ -55,37 +55,37 @@ export function Spaces({ spaces }: { spaces: SpaceCardData[] }) {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-pine-900/50 to-transparent opacity-70" />
-                <span className="absolute left-4 top-4 rounded-full bg-cream-100/90 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-wider text-pine-700 backdrop-blur">
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent opacity-70" />
+                <span className="absolute left-4 top-4 rounded-sm bg-white/90 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-wider text-blue backdrop-blur">
                   {space.age}
                 </span>
                 <div className="absolute bottom-4 left-5 right-5">
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-cream/80">
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/80">
                     {space.kind}
                   </p>
-                  <h3 className="font-display text-2xl text-cream">{space.name}</h3>
+                  <h3 className="font-display text-2xl text-white">{space.name}</h3>
                 </div>
               </Link>
 
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-pretty text-sm leading-relaxed text-ink-soft">{space.blurb}</p>
+                <p className="text-pretty text-sm leading-relaxed text-blue-900">{space.blurb}</p>
                 <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2">
                   {space.features.map((f) => (
                     <li key={f} className="flex items-center gap-2 text-xs text-stone">
-                      <Check className="size-3.5 shrink-0 text-lake" />
+                      <Check className="size-3.5 shrink-0 text-blue" />
                       {f}
                     </li>
                   ))}
                 </ul>
                 <div className="mt-6 flex flex-1 items-end justify-between gap-3">
                   {space.fromLabel ? (
-                    <p className="text-sm font-medium text-pine-700">{space.fromLabel}</p>
+                    <p className="text-sm font-medium text-blue">{space.fromLabel}</p>
                   ) : (
                     <span />
                   )}
                   <Link
                     href={`/spaces/${space.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700 transition-colors hover:text-amber"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue transition-colors hover:text-blue-900"
                   >
                     View & book
                     <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -100,7 +100,7 @@ export function Spaces({ spaces }: { spaces: SpaceCardData[] }) {
           <Reveal className="mt-6">
             <Link
               href={`/spaces/${estate.slug}`}
-              className="group relative block overflow-hidden rounded-3xl shadow-soft transition-all duration-500 hover:shadow-lift hover:-translate-y-1"
+              className="group relative block overflow-hidden rounded-sm shadow-soft transition-all duration-500 hover:-translate-y-1"
             >
               <div className="relative min-h-64">
                 <Image
@@ -111,18 +111,18 @@ export function Spaces({ spaces }: { spaces: SpaceCardData[] }) {
                   sizes="(max-width: 1152px) 100vw, 1152px"
                   className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-pine-900/65" />
-                <div className="absolute inset-0 bg-gradient-to-r from-pine-900/60 to-transparent" />
+                <div className="absolute inset-0 bg-blue-900/65" />
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-900/60 to-transparent" />
                 <div className="relative z-10 flex flex-col gap-5 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
                   <div className="max-w-2xl">
-                    <p className="inline-flex items-center gap-2 eyebrow text-amber-soft">
+                    <p className="inline-flex items-center gap-2 eyebrow text-white">
                       <KeyRound className="size-3.5" />
                       {estate.kind}
                     </p>
-                    <h3 className="mt-3 font-display text-3xl font-light text-cream sm:text-4xl">
+                    <h3 className="mt-3 font-display text-3xl font-light text-white sm:text-4xl">
                       Take the whole estate
                     </h3>
-                    <p className="mt-3 text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
+                    <p className="mt-3 text-pretty text-sm leading-relaxed text-white/85 sm:text-base">
                       {estate.blurb}
                     </p>
                   </div>

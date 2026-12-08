@@ -15,10 +15,10 @@ export default function TermsPage() {
   return (
     <>
       <Nav />
-      <main className="bg-cream">
-        <section className="bg-pine-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
-          <h1 className="font-display text-4xl font-light text-cream sm:text-5xl">Terms</h1>
-          <p className="mt-4 text-sm text-cream/70">Last updated: {LAST_UPDATED}</p>
+      <main className="bg-white">
+        <section className="bg-blue-900 px-5 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
+          <h1 className="font-display text-4xl font-light text-white sm:text-5xl">Terms</h1>
+          <p className="mt-4 text-sm text-white/70">Last updated: {LAST_UPDATED}</p>
         </section>
 
         <div className="mx-auto max-w-3xl space-y-8 px-5 py-16 leading-relaxed sm:px-8">

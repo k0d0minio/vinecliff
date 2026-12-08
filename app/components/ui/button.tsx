@@ -3,19 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-600 focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-pine-700 text-cream shadow-soft hover:bg-pine-900 hover:shadow-lift hover:-translate-y-0.5",
+          "bg-blue text-white shadow-soft hover:bg-blue-900 hover:-translate-y-0.5",
         amber:
-          "bg-amber text-cream-100 shadow-soft hover:bg-[#b3721f] hover:shadow-lift hover:-translate-y-0.5",
+          "bg-blue text-white shadow-soft hover:bg-blue-900 hover:-translate-y-0.5",
         outline:
-          "border border-pine-700/30 text-pine-700 hover:border-pine-700 hover:bg-pine-700 hover:text-cream",
-        ghost: "text-ink-soft hover:bg-pine-50 hover:text-pine-700",
+          "border border-blue bg-white text-blue hover:bg-blue hover:text-white",
+        ghost: "text-blue hover:bg-blue-50",
         light:
-          "bg-cream-100/90 text-pine-900 backdrop-blur hover:bg-cream-100 hover:-translate-y-0.5 shadow-soft",
+          "bg-white/90 text-blue backdrop-blur hover:bg-white hover:-translate-y-0.5 shadow-soft focus-visible:ring-green",
       },
       size: {
         sm: "h-9 px-4 text-sm",

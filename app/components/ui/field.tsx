@@ -5,7 +5,7 @@ import { AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const baseFieldClass =
-  "w-full rounded-2xl border border-pine-100 bg-cream-100 px-4 text-sm text-ink outline-none transition-colors placeholder:text-stone/70 focus:border-pine-400 focus:ring-2 focus:ring-pine-600/20 disabled:opacity-60";
+  "w-full rounded-sm border border-stone/30 bg-white px-4 text-sm text-blue-900 outline-none transition-colors placeholder:text-stone focus:border-blue focus:ring-2 focus:ring-blue/20 disabled:opacity-60";
 
 export function Label({
   className,
@@ -13,7 +13,7 @@ export function Label({
 }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("block text-sm font-medium text-ink-soft", className)}
+      className={cn("block text-sm font-medium text-blue-900", className)}
       {...props}
     />
   );
@@ -50,13 +50,13 @@ export function Select({
   );
 }
 
-/** Amber alert panel, shared by every form's error state. */
+/** Alert panel, shared by every form's error state. */
 export function FormError({ message }: { message?: string }) {
   if (!message) return null;
   return (
     <p
       role="alert"
-      className="flex items-start gap-2 rounded-2xl bg-amber/10 px-4 py-3 text-sm text-[#9a5a12]"
+      className="flex items-start gap-2 rounded-sm bg-blue-50 px-4 py-3 text-sm text-[#9a5a12]"
     >
       <AlertCircle className="mt-0.5 size-4 shrink-0" />
       <span>{message}</span>
