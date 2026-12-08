@@ -1,5 +1,5 @@
 {
-  "id": "c3e1a7d2-5f84-4b9e-a2d6-8e0f71b4c935",
+  "id": "7f3c2a91-5d4e-4b8a-9c61-2e8f0d3b7a54",
   "prevId": "b5fe009f-29ce-4469-b64d-eb19e759515e",
   "version": "7",
   "dialect": "postgresql",
@@ -646,13 +646,6 @@
         },
         "blocks_estate": {
           "name": "blocks_estate",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "approve_by_hand": {
-          "name": "approve_by_hand",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,

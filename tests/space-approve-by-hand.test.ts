@@ -15,7 +15,7 @@ describe("spaces.approveByHand", () => {
 
   it("is switched on by the 0004 migration only for barn and estate", () => {
     const sql = readFileSync(
-      join(process.cwd(), "drizzle", "0004_space_approve_by_hand.sql"),
+      join(process.cwd(), "drizzle", "0005_space_approve_by_hand.sql"),
       "utf8"
     );
     assert.match(sql, /ADD COLUMN "approve_by_hand" boolean DEFAULT false NOT NULL/);
