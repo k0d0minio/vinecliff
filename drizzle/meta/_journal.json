@@ -29,6 +29,13 @@
       "when": 1784126902526,
       "tag": "0003_seed_booking_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796739883377,
+      "tag": "0004_split_farmhouse",
+      "breakpoints": true
     }
   ]
 }
