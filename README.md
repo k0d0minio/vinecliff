@@ -139,11 +139,11 @@ Each Vercel build whose `VERCEL_TARGET_ENV` is not `production` runs
 happens through `.icm/local/vercel-build.sh`, which the `vercel-build` script in
 `package.json` runs.
 
-The production build only builds. No workflow in the repo migrates production
-today.
-
-Warning: when Preview and Production share one `DATABASE_URL`, a preview build
-migrates the production database.
+Production reads the Neon branch `main`, UAT reads the Neon branch `uat`, and
+every preview reads the Neon branch `preview`. A preview build migrates
+`preview`. A merge to `main` migrates `uat` through the UAT build. The
+production build only builds: a release migrates production through the
+workflow `.github/workflows/migrate-production.yml`.
 
 The database rule is in `.icm/local/database.md`.
 
@@ -153,6 +153,19 @@ A pull request gets a preview. A merge to `main` reaches UAT
 (`uat.vinecliffvineyard.com`), the client signs off, and Jamie releases and
 promotes to production. A merge to `main` does not change the live site. See
 `CLAUDE.md` and `.icm/_system/features/uat.md`.
+
+The release steps:
+
+1. `.icm/_system/scripts/promote.sh release` makes the release tag `v*`.
+2. Jamie dispatches `migrate-production.yml` with the release tag. It checks
+   out the tag, then runs `npm ci`, `npm run db:migrate` and
+   `npm run db:verify` on production (the repo secret `DATABASE_URL`).
+3. If that run fails, Jamie does not promote, and production stays as it was.
+4. Otherwise, `.icm/_system/scripts/promote.sh run --tag <tag>` promotes the
+   tag to production.
+
+A migration runs while the code of before is still live, so a migration must
+work with the code that is live while it runs.
 
 ## Admin section
 

@@ -172,6 +172,66 @@ describe("availability", () => {
   });
 });
 
+describe("availability of the two farmhouse sides", () => {
+  const sideOne: SpaceRules = { ...farmhouseRules, id: "side-one-id" };
+  const sideTwo: SpaceRules = { ...farmhouseRules, id: "side-two-id" };
+  const carriageRules: SpaceRules = { ...farmhouseRules, id: "carriage-id" };
+  const estateRules: SpaceRules = { ...barnRules, id: "estate-id" };
+
+  const sideOneBooking: BookingBlock = {
+    spaceId: "side-one-id",
+    startDate: "2026-06-05",
+    endDate: "2026-06-08",
+    blocksEstate: false,
+  };
+
+  it("blocks both sides during a whole-estate hire or a barn wedding", () => {
+    const estateHire: BookingBlock = {
+      spaceId: "estate-id",
+      startDate: "2026-07-10",
+      endDate: "2026-07-12",
+      blocksEstate: true,
+    };
+    const wedding: BookingBlock = { ...estateHire, spaceId: "barn-id" };
+    for (const booking of [estateHire, wedding]) {
+      assert.equal(blockedRanges(sideOne, [booking], []).length, 1);
+      assert.equal(blockedRanges(sideTwo, [booking], []).length, 1);
+    }
+  });
+
+  it("blocks neither side for a barn booking without blocksEstate", () => {
+    const barnEvent: BookingBlock = {
+      spaceId: "barn-id",
+      startDate: "2026-07-10",
+      endDate: "2026-07-12",
+      blocksEstate: false,
+    };
+    assert.deepEqual(blockedRanges(sideOne, [barnEvent], []), []);
+    assert.deepEqual(blockedRanges(sideTwo, [barnEvent], []), []);
+  });
+
+  it("blocks side one, the estate and the barn for a side-one booking", () => {
+    assert.equal(blockedRanges(sideOne, [sideOneBooking], []).length, 1);
+    assert.equal(blockedRanges(estateRules, [sideOneBooking], []).length, 1);
+    assert.equal(blockedRanges(barnRules, [sideOneBooking], []).length, 1);
+  });
+
+  it("leaves side two and the carriage house open during a side-one booking", () => {
+    assert.deepEqual(blockedRanges(sideTwo, [sideOneBooking], []), []);
+    assert.deepEqual(blockedRanges(carriageRules, [sideOneBooking], []), []);
+  });
+
+  it("leaves side two open during a blackout of side one", () => {
+    const sideOneBlackout: BlackoutBlock = {
+      spaceId: "side-one-id",
+      startDate: "2026-08-01",
+      endDate: "2026-08-05",
+    };
+    assert.equal(blockedRanges(sideOne, [], [sideOneBlackout]).length, 1);
+    assert.deepEqual(blockedRanges(sideTwo, [], [sideOneBlackout]), []);
+  });
+});
+
 describe("validateRequest", () => {
   const base = {
     space: farmhouseRules,
