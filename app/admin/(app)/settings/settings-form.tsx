@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/app/components/ui/button";
 import { FormError, Input, Label, Textarea } from "@/app/components/ui/field";
 import type { AdminActionState } from "../bookings/actions";
-import { saveSettings } from "./actions";
+import { saveCancellationPolicy, saveNotifyEmail } from "./actions";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -15,22 +15,38 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
+      className={cn(buttonVariants({ variant: "primary", size: "md" }))}
     >
       {pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-      Save settings
+      Save
     </button>
   );
 }
 
-export function SettingsForm({
-  notifyEmail,
-  cancellationPolicy,
-}: {
-  notifyEmail: string;
-  cancellationPolicy: string;
-}) {
-  const [state, formAction] = useActionState<AdminActionState, FormData>(saveSettings, {});
+// Each form keeps its own state, so "Saved" and errors show only in the
+// section that was saved.
+function SaveRow({ state }: { state: AdminActionState }) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-3">
+        <SubmitButton />
+        {state.ok ? (
+          <p className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">
+            <Check className="size-4" />
+            Saved
+          </p>
+        ) : null}
+      </div>
+      <FormError message={state.error} />
+    </>
+  );
+}
+
+export function NotifyEmailForm({ notifyEmail }: { notifyEmail: string }) {
+  const [state, formAction] = useActionState<AdminActionState, FormData>(
+    saveNotifyEmail,
+    {}
+  );
 
   return (
     <form action={formAction} className="space-y-5">
@@ -44,10 +60,24 @@ export function SettingsForm({
           required
           maxLength={200}
         />
-        <p className="text-xs text-stone">
-          New requests, cancellations and enquiries are sent here.
-        </p>
       </div>
+      <SaveRow state={state} />
+    </form>
+  );
+}
+
+export function CancellationPolicyForm({
+  cancellationPolicy,
+}: {
+  cancellationPolicy: string;
+}) {
+  const [state, formAction] = useActionState<AdminActionState, FormData>(
+    saveCancellationPolicy,
+    {}
+  );
+
+  return (
+    <form action={formAction} className="space-y-5">
       <div className="space-y-1.5">
         <Label htmlFor="cancellationPolicy">Cancellation policy</Label>
         <Textarea
@@ -57,20 +87,8 @@ export function SettingsForm({
           maxLength={2000}
           className="min-h-32"
         />
-        <p className="text-xs text-stone">
-          Shown to guests on space pages, booking status pages and in emails.
-        </p>
       </div>
-      <div className="flex items-center gap-3">
-        <SubmitButton />
-        {state.ok ? (
-          <p className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">
-            <Check className="size-4" />
-            Saved
-          </p>
-        ) : null}
-      </div>
-      <FormError message={state.error} />
+      <SaveRow state={state} />
     </form>
   );
 }
