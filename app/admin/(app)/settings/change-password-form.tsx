@@ -14,7 +14,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
+      className={cn(buttonVariants({ variant: "primary", size: "md" }))}
     >
       {pending ? <Loader2 className="size-4 animate-spin" /> : <KeyRound className="size-4" />}
       Change password
@@ -83,7 +83,7 @@ export function ChangePasswordForm() {
         />
         <FieldError id="confirmPassword-error" message={errors.confirmPassword} />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <SubmitButton />
         {state.ok ? (
           <p className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">

@@ -82,31 +82,46 @@ export async function changeOwnPassword(
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function saveSettings(
+// Saves only the notification email.
+export async function saveNotifyEmail(
   _previous: AdminActionState,
   formData: FormData
 ): Promise<AdminActionState> {
   try {
     await requireAdmin();
-    const notifyEmailRaw = formData.get("notifyEmail");
-    const policyRaw = formData.get("cancellationPolicy");
-    const notifyEmail =
-      typeof notifyEmailRaw === "string" ? notifyEmailRaw.trim().slice(0, 200) : "";
-    const policy = typeof policyRaw === "string" ? policyRaw.trim().slice(0, 2000) : "";
+    const raw = formData.get("notifyEmail");
+    const notifyEmail = typeof raw === "string" ? raw.trim().slice(0, 200) : "";
 
     if (!EMAIL_PATTERN.test(notifyEmail)) {
       return { error: "The notification email doesn't look right." };
     }
 
-    await Promise.all([
-      setSetting(SETTING_KEYS.notifyEmail, notifyEmail),
-      setSetting(SETTING_KEYS.cancellationPolicy, policy),
-    ]);
+    await setSetting(SETTING_KEYS.notifyEmail, notifyEmail);
 
     revalidatePath("/admin/settings");
     return { ok: true };
   } catch (error) {
-    console.error("Settings save failed:", error);
-    return { error: "Could not save settings — please try again." };
+    console.error("Notification email save failed:", error);
+    return { error: "Could not save — please try again." };
+  }
+}
+
+// Saves only the cancellation policy. An empty policy is allowed.
+export async function saveCancellationPolicy(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  try {
+    await requireAdmin();
+    const raw = formData.get("cancellationPolicy");
+    const policy = typeof raw === "string" ? raw.trim().slice(0, 2000) : "";
+
+    await setSetting(SETTING_KEYS.cancellationPolicy, policy);
+
+    revalidatePath("/admin/settings");
+    return { ok: true };
+  } catch (error) {
+    console.error("Cancellation policy save failed:", error);
+    return { error: "Could not save — please try again." };
   }
 }
