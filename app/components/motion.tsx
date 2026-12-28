@@ -97,7 +97,7 @@ export function AnimatedWords({
         // The padding keeps tails (y, g) and italic overhang inside the clip box; the negative margin keeps the layout.
         <span
           key={i}
-          className="-mx-[0.1em] -mb-[0.25em] inline-block overflow-hidden px-[0.1em] pb-[0.25em] align-bottom"
+          className="-mx-[0.25em] -mb-[0.25em] inline-block overflow-hidden px-[0.25em] pb-[0.25em] align-bottom"
         >
           <motion.span
             className="inline-block"
