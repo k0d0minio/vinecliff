@@ -94,10 +94,14 @@ export function AnimatedWords({
   return (
     <span className={cn("inline", className)}>
       {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
+        // The padding keeps tails (y, g) and italic overhang inside the clip box; the negative margin keeps the layout.
+        <span
+          key={i}
+          className="-mx-[0.1em] -mb-[0.25em] inline-block overflow-hidden px-[0.1em] pb-[0.25em] align-bottom"
+        >
           <motion.span
             className="inline-block"
-            initial={reduce ? { opacity: 0 } : { y: "110%", opacity: 0 }}
+            initial={reduce ? { opacity: 0 } : { y: "130%", opacity: 0 }}
             animate={{ y: "0%", opacity: 1 }}
             transition={{ duration: 0.95, ease: EASE, delay: delay + i * 0.08 }}
           >
