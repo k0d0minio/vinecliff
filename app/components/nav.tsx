@@ -12,6 +12,7 @@ import { buttonVariants } from "./ui/button";
 const links = [
   { href: "/stay", label: "Stay" },
   { href: "/events", label: "Events" },
+  { href: "/grounds", label: "The Grounds" },
   { href: "/history", label: "History" },
   { href: "/around-us", label: "Around us" },
 ];

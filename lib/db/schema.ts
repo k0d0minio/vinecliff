@@ -30,6 +30,12 @@ export const users = pgTable("users", {
   passwordHash: text("password_hash").notNull(),
   firstName: text("first_name").notNull(),
   lastName: text("last_name").notNull(),
+  /** Where this admin's alerts go; used only when `alertsOn` is true. */
+  alertEmail: text("alert_email"),
+  alertsOn: boolean("alerts_on").notNull().default(false),
+  /** SHA-256 of the pending invite token (never the token) and its expiry. */
+  inviteTokenHash: text("invite_token_hash"),
+  inviteExpiresAt: timestamp("invite_expires_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -84,6 +90,17 @@ export const spaces = pgTable(
     /** Optional discounted rate applied per full 7-night block. */
     weeklyRateCents: integer("weekly_rate_cents"),
     cleaningFeeCents: integer("cleaning_fee_cents").notNull().default(0),
+    /** Nightly rate in the summer season; null = one rate all year. */
+    summerRateCents: integer("summer_rate_cents"),
+    /** Summer season, "MM-DD" both ends inclusive; the rest of the year is winter. */
+    summerStart: text("summer_start").notNull().default("05-01"),
+    summerEnd: text("summer_end").notNull().default("10-31"),
+    /** Percent off per full 7 nights; null = none. */
+    weeklyDiscountPct: integer("weekly_discount_pct"),
+    /** Percent off a stay of a month or more; null = none. */
+    monthlyDiscountPct: integer("monthly_discount_pct"),
+    /** Added once when a pet comes along. */
+    petFeeCents: integer("pet_fee_cents").notNull().default(0),
 
     minNights: integer("min_nights").notNull().default(1),
     maxGuests: integer("max_guests").notNull(),

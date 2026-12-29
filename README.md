@@ -5,6 +5,9 @@ Website and booking platform for **Vine Cliff Vineyards** — an elegant
 offering weekly, weekend and event rentals across a farmhouse, carriage house
 and barn (or the whole estate at once).
 
+Production runs at https://www.vinecliffvineyard.com and UAT at
+https://uat.vinecliffvineyard.com (UAT is noindex).
+
 Guests browse each space, check live availability and **request to book**
 online; the owner reviews, approves and runs the whole estate from `/admin`.
 

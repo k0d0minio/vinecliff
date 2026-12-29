@@ -1,9 +1,19 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { siteBaseUrl } from "@/lib/email";
 import { getActiveSpaces } from "@/lib/db/queries";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const origin = siteBaseUrl();
+  const lastModified = new Date();
+  const paths = ["/", "/stay", "/events", "/history", "/around-us", "/enquire", "/privacy", "/terms"];
   const spaces = await getActiveSpaces();
-  const paths = ["/", "/stay", "/events", "/history", "/around-us", ...spaces.map((s) => `/spaces/${s.slug}`)];
-  return paths.map((p) => ({ url: new URL(p, site.url).toString() }));
+  return [
+    ...paths.map((path) => ({ url: `${origin}${path}`, lastModified })),
+    ...spaces.map((space) => ({
+      url: `${origin}/spaces/${space.slug}`,
+      lastModified,
+    })),
+  ];
 }
