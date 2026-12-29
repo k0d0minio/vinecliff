@@ -19,22 +19,10 @@ const links = [
 const bookClass =
   "inline-flex h-11 items-center justify-center rounded-full bg-blue px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 min-[900px]:h-12 min-[900px]:px-8 min-[900px]:text-base";
 
-// Pages without a dark hero keep the header white from the top.
-const solidPaths = ["/stay", "/events", "/around-us"];
-
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const solid = scrolled || solidPaths.includes(pathname);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -50,30 +38,19 @@ export function Nav() {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
       className="fixed inset-x-0 top-0 z-50"
     >
-      <div
-        className={cn(
-          "border-b transition-all duration-500",
-          solid ? "border-blue-900/10 bg-white" : "border-transparent bg-transparent"
-        )}
-      >
+      <div className="bg-white shadow-[0_1px_0_rgba(12,44,79,0.08)]">
         <nav className="mx-auto flex h-16 max-w-[1306px] items-center justify-between gap-4 px-6 min-[900px]:h-[4.5rem] min-[900px]:px-8">
-          <Link
-            href="/"
-            className={cn("block shrink-0 leading-none transition-colors", solid ? "text-blue" : "text-white")}
-          >
+          <Link href="/" className="block shrink-0 leading-none text-blue">
             <img
-              src={solid ? "/brand/vinecliff-logo.svg" : "/brand/vinecliff-logo-white.svg"}
+              src="/brand/vinecliff-logo.svg"
               alt="Vine Cliff Vineyard"
               width={432}
               height={216}
-              className="block h-auto w-24 min-[900px]:w-28"
+              className="-mb-1 -ml-[7px] -mt-[7px] block h-auto w-24 min-[900px]:-ml-2 min-[900px]:-mt-2 min-[900px]:w-28"
             />
             <span
               style={{ letterSpacing: "0.28em" }}
-              className={cn(
-                "block font-display text-[0.65rem] uppercase min-[900px]:text-xs",
-                solid ? "text-stone" : "text-white/70"
-              )}
+              className="block font-display text-[0.65rem] uppercase text-stone min-[900px]:text-xs"
             >
               Est. 1850
             </span>
@@ -87,7 +64,7 @@ export function Nav() {
                 aria-current={isCurrent(l.href) ? "page" : undefined}
                 className={cn(
                   "border-b-2 border-transparent pb-0.5 text-base transition-colors",
-                  solid ? "text-blue-900 hover:text-blue" : "text-white/85 hover:text-white",
+                  "text-blue-900 hover:text-blue",
                   isCurrent(l.href) && "border-green"
                 )}
               >
@@ -118,7 +95,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-blue-900/98 backdrop-blur-sm min-[900px]:hidden"
+            className="fixed inset-0 z-50 bg-blue min-[900px]:hidden"
           >
             <div className="flex h-16 items-center justify-between px-6">
               <img
