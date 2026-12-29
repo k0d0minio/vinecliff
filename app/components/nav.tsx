@@ -19,7 +19,6 @@ const sectionLinks = [
 ];
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const onHome = pathname === "/";
@@ -30,13 +29,6 @@ export function Nav() {
     { href: "/history", label: "History" },
   ];
   const homeHref = onHome ? "#top" : "/";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -52,31 +44,16 @@ export function Nav() {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
       className="fixed inset-x-0 top-0 z-50"
     >
-      <div
-        className={cn(
-          "transition-all duration-500",
-          scrolled
-            ? "bg-white/85 backdrop-blur-md shadow-[0_1px_0_rgba(12,44,79,0.08)]"
-            : "bg-transparent"
-        )}
-      >
+      <div className="bg-white shadow-[0_1px_0_rgba(12,44,79,0.08)]">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
-          <a
-            href={homeHref}
-            className={cn(
-              "font-display text-xl font-medium tracking-tight transition-colors sm:text-2xl",
-              scrolled ? "text-blue" : "text-white"
-            )}
-          >
-            Vine&nbsp;Cliff
-            <span
-              className={cn(
-                "ml-2 hidden align-middle text-[0.6rem] uppercase tracking-[0.28em] sm:inline",
-                scrolled ? "text-stone" : "text-white/70"
-              )}
-            >
-              Est. 1850
-            </span>
+          <a href={homeHref} className="flex shrink-0 items-center">
+            <img
+              src="/brand/vinecliff-logo.svg"
+              alt="Vine Cliff Vineyard"
+              width={432}
+              height={216}
+              className="h-auto w-40 sm:w-44"
+            />
           </a>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -84,10 +61,7 @@ export function Nav() {
               <a
                 key={l.href}
                 href={l.href}
-                className={cn(
-                  "group relative text-sm font-medium transition-colors",
-                  scrolled ? "text-blue-900 hover:text-blue" : "text-white/85 hover:text-white"
-                )}
+                className="group relative text-sm font-medium text-blue-900 transition-colors hover:text-blue"
               >
                 {l.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
@@ -95,9 +69,7 @@ export function Nav() {
             ))}
             <Link
               href="/enquire"
-              className={cn(
-                buttonVariants({ variant: scrolled ? "primary" : "light", size: "sm" })
-              )}
+              className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
             >
               <Send className="size-3.5" />
               Enquire
@@ -107,10 +79,7 @@ export function Nav() {
           <button
             aria-label="Open menu"
             onClick={() => setOpen(true)}
-            className={cn(
-              "md:hidden",
-              scrolled ? "text-blue" : "text-white"
-            )}
+            className="text-blue md:hidden"
           >
             <Menu className="size-6" />
           </button>
@@ -124,10 +93,16 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-blue-900/98 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-50 bg-blue md:hidden"
           >
             <div className="flex h-16 items-center justify-between px-5 sm:h-20">
-              <span className="font-display text-xl text-white">Vine Cliff</span>
+              <img
+                src="/brand/vinecliff-logo-white.svg"
+                alt="Vine Cliff Vineyard"
+                width={432}
+                height={216}
+                className="h-auto w-40"
+              />
               <button aria-label="Close menu" onClick={() => setOpen(false)} className="text-white">
                 <X className="size-6" />
               </button>
