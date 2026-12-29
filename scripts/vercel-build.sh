@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 # vercel-build.sh
 # The build's vercel-build. It migrates the deployment's own database, then runs the build
-# command. package.json names it once and its line never changes:
-#   "vercel-build": "bash .icm/local/vercel-build.sh next build"
-# The rule is .icm/local/database.md § The migration rule. This file belongs to the repo since
-# 2026-11-18: the BAXTER blueprint has no copy of it. It leaves when the repo takes the
-# database part of the blueprint (the answer `database: postgres`).
+# command. package.json names it once:
+#   "vercel-build": "bash scripts/vercel-build.sh next build"
 set -euo pipefail
 
 [ "$#" -gt 0 ] || { echo "vercel-build.sh: give the build command, for example: next build" >&2; exit 2; }
@@ -39,7 +36,7 @@ if [ "$target" = production ]; then
   echo "[vercel-build] VERCEL_TARGET_ENV=production: db-migrate.yml migrates production, so this build only builds"
   exec "$@"
 fi
-: "${DATABASE_URL:?vercel-build.sh: DATABASE_URL is not set, so nothing can migrate. Read .icm/local/database.md}"
+: "${DATABASE_URL:?vercel-build.sh: DATABASE_URL is not set, so nothing can migrate.}"
 echo "[vercel-build] VERCEL_TARGET_ENV=${target}: migrate, verify, then build"
 DATABASE_URL="${DATABASE_URL_UNPOOLED:-$DATABASE_URL}" "${run[@]}" db:migrate
 DATABASE_URL="${DATABASE_URL_UNPOOLED:-$DATABASE_URL}" "${run[@]}" db:verify
