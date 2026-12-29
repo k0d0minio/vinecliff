@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 export default async function AdminLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ from?: string }>;
+  searchParams: Promise<{ from?: string; reset?: string }>;
 }) {
-  const { from } = await searchParams;
+  const { from, reset } = await searchParams;
   const safeFrom = from?.startsWith("/admin") ? from : undefined;
 
   return (
@@ -29,6 +29,11 @@ export default async function AdminLoginPage({
           <p className="mt-1 text-sm text-blue-900">
             This area is private to the estate owners.
           </p>
+          {reset === "1" ? (
+            <p role="status" className="mt-4 text-sm text-ink-soft">
+              Your password has been reset. Sign in with the new one.
+            </p>
+          ) : null}
           <div className="mt-6">
             <LoginForm from={safeFrom} />
           </div>
