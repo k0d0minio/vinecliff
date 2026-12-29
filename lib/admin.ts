@@ -10,6 +10,8 @@ import {
   ImageIcon,
   Settings,
   Users,
+  Handshake,
+  MapPin,
 } from "lucide-react";
 
 export type AdminNavItem = {
@@ -58,6 +60,18 @@ export const adminNav: AdminNavItem[] = [
     description: "The farmhouse, carriage house and barn.",
   },
   {
+    href: "/admin/partners",
+    label: "Partners",
+    icon: Handshake,
+    description: "Neighbours and partners shown on Around us.",
+  },
+  {
+    href: "/admin/regional-events",
+    label: "Regional events",
+    icon: MapPin,
+    description: "Events nearby, shown on Around us until they end.",
+  },
+  {
     href: "/admin/gallery",
     label: "Gallery",
     icon: ImageIcon,
@@ -86,5 +100,4 @@ export function activeAdminNav(pathname: string): AdminNavItem | undefined {
 /** Public sections whose content is still a placeholder. Shown on the admin dashboard only. */
 export const placeholderSections = [
   { href: "/events", label: "Events" },
-  { href: "/around-us", label: "Around us" },
 ];

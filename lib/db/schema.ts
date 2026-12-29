@@ -336,3 +336,35 @@ export const settings = pgTable("settings", {
 });
 
 export type Setting = typeof settings.$inferSelect;
+
+// ---------------------------------------------------------------------------
+// Around us — partners and regional events, managed in the admin and shown on
+// /around-us. Event dates are plain calendar dates at the estate.
+// ---------------------------------------------------------------------------
+
+export const partners = pgTable("partners", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  line: text("line"),
+  link: text("link").notNull(),
+  picture: text("picture"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export type Partner = typeof partners.$inferSelect;
+
+export const regionalEvents = pgTable("regional_events", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: text("title").notNull(),
+  startDate: date("start_date", { mode: "string" }).notNull(),
+  endDate: date("end_date", { mode: "string" }),
+  place: text("place"),
+  link: text("link"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export type RegionalEvent = typeof regionalEvents.$inferSelect;

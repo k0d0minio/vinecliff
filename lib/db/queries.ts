@@ -6,11 +6,15 @@ import {
   bookings,
   enquiries,
   guests,
+  partners,
+  regionalEvents,
   spaces,
   type Blackout,
   type Booking,
   type Enquiry,
   type Guest,
+  type Partner,
+  type RegionalEvent,
   type Space,
 } from "@/lib/db/schema";
 import { addDays, addMonths, type ISODate } from "@/lib/booking/dates";
@@ -348,4 +352,17 @@ export async function getDashboardData(today: ISODate): Promise<DashboardData> {
     pendingRequests,
     monthLabel: monthStart,
   };
+}
+
+// Around us: partners by name, events soonest first. The admin sees every
+// event; the public page filters to upcoming ones with `isUpcoming`.
+export async function listPartners(): Promise<Partner[]> {
+  return db.select().from(partners).orderBy(asc(partners.name));
+}
+
+export async function listRegionalEvents(): Promise<RegionalEvent[]> {
+  return db
+    .select()
+    .from(regionalEvents)
+    .orderBy(asc(regionalEvents.startDate), asc(regionalEvents.title));
 }
