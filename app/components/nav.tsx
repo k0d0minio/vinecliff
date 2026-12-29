@@ -19,10 +19,22 @@ const links = [
 const bookClass =
   "inline-flex h-11 items-center justify-center rounded-full bg-blue px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 min-[900px]:h-12 min-[900px]:px-8 min-[900px]:text-base";
 
+// Pages without a dark hero keep the header white from the top.
+const solidPaths = ["/stay", "/events", "/around-us"];
+
 export function Nav() {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const solid = scrolled || solidPaths.includes(pathname);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,44 +44,66 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-blue-900/10 bg-white">
-      <nav className="mx-auto flex h-16 max-w-[1242px] items-center justify-between gap-4 px-6 min-[900px]:h-[4.5rem] min-[900px]:px-8">
-        <Link href="/" className="block leading-none text-blue">
-          <span className="block font-display text-xl min-[900px]:text-2xl">Vine&nbsp;Cliff</span>
-          <span className="mt-1.5 block font-display text-[0.65rem] uppercase tracking-[0.28em] text-stone min-[900px]:text-xs">
-            Est. 1850
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-9 min-[900px]:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isCurrent(l.href) ? "page" : undefined}
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+      className="fixed inset-x-0 top-0 z-50"
+    >
+      <div
+        className={cn(
+          "border-b transition-all duration-500",
+          solid ? "border-blue-900/10 bg-white" : "border-transparent bg-transparent"
+        )}
+      >
+        <nav className="mx-auto flex h-16 max-w-[1306px] items-center justify-between gap-4 px-6 min-[900px]:h-[4.5rem] min-[900px]:px-8">
+          <Link
+            href="/"
+            className={cn("block leading-none transition-colors", solid ? "text-blue" : "text-white")}
+          >
+            <span className="block font-display text-xl min-[900px]:text-2xl">Vine&nbsp;Cliff</span>
+            <span
+              style={{ letterSpacing: "0.28em" }}
               className={cn(
-                "border-b-2 border-transparent pb-0.5 text-base text-blue-900 transition-colors hover:text-blue",
-                isCurrent(l.href) && "border-green"
+                "mt-1.5 block font-display text-[0.65rem] uppercase min-[900px]:text-xs",
+                solid ? "text-stone" : "text-white/70"
               )}
             >
-              {l.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            aria-expanded={open}
-            onClick={() => setOpen(true)}
-            className="inline-flex h-11 items-center rounded-full border border-blue-900/10 bg-white px-5 text-sm font-medium text-blue-900 min-[900px]:hidden"
-          >
-            Menu
-          </button>
-          <Link href="/enquire" className={bookClass}>
-            Book
+              Est. 1850
+            </span>
           </Link>
-        </div>
-      </nav>
+
+          <div className="hidden items-center gap-9 min-[900px]:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isCurrent(l.href) ? "page" : undefined}
+                className={cn(
+                  "border-b-2 border-transparent pb-0.5 text-base transition-colors",
+                  solid ? "text-blue-900 hover:text-blue" : "text-white/85 hover:text-white",
+                  isCurrent(l.href) && "border-green"
+                )}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
+              className="inline-flex h-11 items-center rounded-full border border-blue-900/10 bg-white px-5 text-sm font-medium text-blue-900 min-[900px]:hidden"
+            >
+              Menu
+            </button>
+            <Link href="/enquire" className={bookClass}>
+              Book
+            </Link>
+          </div>
+        </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
@@ -90,9 +124,20 @@ export function Nav() {
                 <X className="size-6" />
               </button>
             </div>
-            <ul className="flex flex-col gap-2 px-6 pt-8">
+            <motion.ul
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
+              className="flex flex-col gap-2 px-6 pt-8"
+            >
               {links.map((l) => (
-                <li key={l.href}>
+                <motion.li
+                  key={l.href}
+                  variants={{
+                    hidden: { opacity: 0, x: -20 },
+                    show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+                  }}
+                >
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
@@ -100,14 +145,14 @@ export function Nav() {
                   >
                     {l.label}
                   </Link>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
             <div className="space-y-3 px-6 pt-10">
               <Link
                 href="/enquire"
                 onClick={() => setOpen(false)}
-                className={cn(buttonVariants({ variant: "light", size: "lg" }), "w-full")}
+                className={cn(buttonVariants({ variant: "amber", size: "lg" }), "w-full")}
               >
                 Book
               </Link>
@@ -123,6 +168,6 @@ export function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
