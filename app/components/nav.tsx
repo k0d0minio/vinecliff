@@ -4,32 +4,26 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone, Send } from "lucide-react";
+import { Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 import { buttonVariants } from "./ui/button";
 
-// Section anchors live on the home page. `hash` is prefixed with "/" when the
-// nav is rendered on a sub-page so the links jump back to the landing page.
-const sectionLinks = [
-  { hash: "#spaces", label: "The Spaces" },
-  { hash: "#estate", label: "The Estate" },
-  { hash: "#gallery", label: "Gallery" },
-  { hash: "#location", label: "Location" },
+const links = [
+  { href: "/stay", label: "Stay" },
+  { href: "/events", label: "Events" },
+  { href: "/grounds", label: "The Grounds" },
+  { href: "/history", label: "History" },
+  { href: "/around-us", label: "Around us" },
 ];
+
+const bookClass =
+  "inline-flex h-11 items-center justify-center rounded-full bg-blue px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 min-[900px]:h-12 min-[900px]:px-8 min-[900px]:text-base";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const onHome = pathname === "/";
-
-  const sectionHref = (hash: string) => (onHome ? hash : `/${hash}`);
-  const links = [
-    ...sectionLinks.map((l) => ({ href: sectionHref(l.hash), label: l.label })),
-    { href: "/grounds", label: "The Grounds" },
-    { href: "/history", label: "History" },
-  ];
-  const homeHref = onHome ? "#top" : "/";
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -46,44 +40,52 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50"
     >
       <div className="bg-white shadow-[0_1px_0_rgba(12,44,79,0.08)]">
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
-          <a href={homeHref} className="flex shrink-0 items-center">
+        <nav className="mx-auto flex h-16 max-w-[1306px] items-center justify-between gap-4 px-6 min-[900px]:h-[4.5rem] min-[900px]:px-8">
+          <Link href="/" className="block shrink-0 leading-none text-blue">
             <img
               src="/brand/vinecliff-logo.svg"
               alt="Vine Cliff Vineyard"
               width={432}
               height={216}
-              className="h-auto w-40 sm:w-44"
+              className="-mb-1 -ml-[7px] -mt-[7px] block h-auto w-24 min-[900px]:-ml-2 min-[900px]:-mt-2 min-[900px]:w-28"
             />
-          </a>
+            <span
+              style={{ letterSpacing: "0.28em" }}
+              className="block font-display text-[0.65rem] uppercase text-stone min-[900px]:text-xs"
+            >
+              Est. 1850
+            </span>
+          </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-9 min-[900px]:flex">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
-                className="group relative text-sm font-medium text-blue-900 transition-colors hover:text-blue"
+                aria-current={isCurrent(l.href) ? "page" : undefined}
+                className={cn(
+                  "border-b-2 border-transparent pb-0.5 text-base transition-colors",
+                  "text-blue-900 hover:text-blue",
+                  isCurrent(l.href) && "border-green"
+                )}
               >
                 {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
-              </a>
+              </Link>
             ))}
-            <Link
-              href="/enquire"
-              className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
-            >
-              <Send className="size-3.5" />
-              Enquire
-            </Link>
           </div>
 
-          <button
-            aria-label="Open menu"
-            onClick={() => setOpen(true)}
-            className="text-blue md:hidden"
-          >
-            <Menu className="size-6" />
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
+              className="inline-flex h-11 items-center rounded-full border border-blue-900/10 bg-white px-5 text-sm font-medium text-blue-900 min-[900px]:hidden"
+            >
+              Menu
+            </button>
+            <Link href="/enquire" className={bookClass}>
+              Book
+            </Link>
+          </div>
         </nav>
       </div>
 
@@ -94,9 +96,9 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-blue md:hidden"
+            className="fixed inset-0 z-50 bg-blue min-[900px]:hidden"
           >
-            <div className="flex h-16 items-center justify-between px-5 sm:h-20">
+            <div className="flex h-16 items-center justify-between px-6">
               <img
                 src="/brand/vinecliff-logo-white.svg"
                 alt="Vine Cliff Vineyard"
@@ -104,7 +106,11 @@ export function Nav() {
                 height={216}
                 className="h-auto w-40"
               />
-              <button aria-label="Close menu" onClick={() => setOpen(false)} className="text-white">
+              <button
+                aria-label="Close menu"
+                onClick={() => setOpen(false)}
+                className="flex size-11 items-center justify-center text-white"
+              >
                 <X className="size-6" />
               </button>
             </div>
@@ -122,13 +128,13 @@ export function Nav() {
                     show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
                   }}
                 >
-                  <a
+                  <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
                     className="block border-b border-white/10 py-4 font-display text-3xl text-white"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </motion.ul>
@@ -138,8 +144,7 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className={cn(buttonVariants({ variant: "amber", size: "lg" }), "w-full")}
               >
-                <Send className="size-4" />
-                Send an enquiry
+                Book
               </Link>
               <a
                 href={site.phoneHref}
