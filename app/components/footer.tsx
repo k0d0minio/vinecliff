@@ -10,7 +10,13 @@ export function Footer() {
         <Reveal>
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2">
-              <p className="font-display text-3xl text-white">Vine Cliff</p>
+              <img
+                src="/brand/vinecliff-logo-white.svg"
+                alt="Vine Cliff Vineyard"
+                width={432}
+                height={216}
+                className="-ml-4 h-auto w-56"
+              />
               <p className="mt-1 eyebrow text-white/80">Vineyards · Est. 1850</p>
               <p className="mt-6 max-w-sm text-pretty text-sm leading-relaxed text-white/70">
                 {site.tagline}. A short drive from Chautauqua, SUNY Fredonia and Dunkirk.

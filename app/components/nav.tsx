@@ -59,13 +59,19 @@ export function Nav() {
         <nav className="mx-auto flex h-16 max-w-[1306px] items-center justify-between gap-4 px-6 min-[900px]:h-[4.5rem] min-[900px]:px-8">
           <Link
             href="/"
-            className={cn("block leading-none transition-colors", solid ? "text-blue" : "text-white")}
+            className={cn("block shrink-0 leading-none transition-colors", solid ? "text-blue" : "text-white")}
           >
-            <span className="block font-display text-xl min-[900px]:text-2xl">Vine&nbsp;Cliff</span>
+            <img
+              src={solid ? "/brand/vinecliff-logo.svg" : "/brand/vinecliff-logo-white.svg"}
+              alt="Vine Cliff Vineyard"
+              width={432}
+              height={216}
+              className="block h-auto w-24 min-[900px]:w-28"
+            />
             <span
               style={{ letterSpacing: "0.28em" }}
               className={cn(
-                "mt-1.5 block font-display text-[0.65rem] uppercase min-[900px]:text-xs",
+                "block font-display text-[0.65rem] uppercase min-[900px]:text-xs",
                 solid ? "text-stone" : "text-white/70"
               )}
             >
@@ -115,7 +121,13 @@ export function Nav() {
             className="fixed inset-0 z-50 bg-blue-900/98 backdrop-blur-sm min-[900px]:hidden"
           >
             <div className="flex h-16 items-center justify-between px-6">
-              <span className="font-display text-xl text-white">Vine Cliff</span>
+              <img
+                src="/brand/vinecliff-logo-white.svg"
+                alt="Vine Cliff Vineyard"
+                width={432}
+                height={216}
+                className="h-auto w-40"
+              />
               <button
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
