@@ -61,13 +61,13 @@ export default async function AdminDashboardPage() {
           const Icon = stat.icon;
           return (
             <Link key={stat.label} href={stat.href}>
-              <Card className="flex h-full items-center gap-4 transition-colors hover:border-pine-400">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-pine-50 text-pine-600">
+              <Card className="flex h-full items-center gap-4 transition-colors hover:border-blue">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue">
                   <Icon className="size-5" />
                 </div>
                 <div>
-                  <p className="font-display text-2xl text-ink">{stat.value}</p>
-                  <p className="text-sm text-ink-soft">{stat.label}</p>
+                  <p className="font-display text-2xl text-blue-900">{stat.value}</p>
+                  <p className="text-sm text-blue-900">{stat.label}</p>
                 </div>
               </Card>
             </Link>
@@ -78,10 +78,10 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg text-ink">Waiting on you</h2>
+            <h2 className="font-display text-lg text-blue-900">Waiting on you</h2>
             <Link
               href="/admin/bookings?tab=pending"
-              className="text-sm font-medium text-pine-700 hover:text-amber"
+              className="text-sm font-medium text-blue hover:text-blue-900"
             >
               All pending →
             </Link>
@@ -91,21 +91,21 @@ export default async function AdminDashboardPage() {
               No pending requests — new ones land here the moment guests submit them.
             </p>
           ) : (
-            <ul className="mt-3 divide-y divide-pine-100">
+            <ul className="mt-3 divide-y divide-stone/30">
               {data.pendingRequests.map(({ booking, space, guest }) => (
                 <li key={booking.id}>
                   <Link
                     href={`/admin/bookings/${booking.id}`}
-                    className="flex items-center gap-3 py-2.5 text-sm transition-colors hover:text-pine-700"
+                    className="flex items-center gap-3 py-2.5 text-sm transition-colors hover:text-blue"
                   >
-                    <span className="font-medium text-ink">
+                    <span className="font-medium text-blue-900">
                       {guest.firstName} {guest.lastName}
                     </span>
-                    <span className="text-ink-soft">{space.name}</span>
+                    <span className="text-blue-900">{space.name}</span>
                     <span className="ml-auto text-xs text-stone">
                       {formatDayMonth(booking.startDate)} → {formatDayMonth(booking.endDate)}
                     </span>
-                    <span className="w-16 text-right font-medium text-ink">
+                    <span className="w-16 text-right font-medium text-blue-900">
                       {formatMoney(booking.quotedTotalCents)}
                     </span>
                   </Link>
@@ -117,10 +117,10 @@ export default async function AdminDashboardPage() {
 
         <Card>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg text-ink">Next arrivals</h2>
+            <h2 className="font-display text-lg text-blue-900">Next arrivals</h2>
             <Link
               href="/admin/calendar"
-              className="text-sm font-medium text-pine-700 hover:text-amber"
+              className="text-sm font-medium text-blue hover:text-blue-900"
             >
               Calendar →
             </Link>
@@ -128,20 +128,20 @@ export default async function AdminDashboardPage() {
           {data.arrivalsSoon.length === 0 ? (
             <p className="mt-3 text-sm text-stone">Nothing arriving in the next two weeks.</p>
           ) : (
-            <ul className="mt-3 divide-y divide-pine-100">
+            <ul className="mt-3 divide-y divide-stone/30">
               {data.arrivalsSoon.map(({ booking, space, guest }) => (
                 <li key={booking.id}>
                   <Link
                     href={`/admin/bookings/${booking.id}`}
-                    className="flex items-center gap-3 py-2.5 text-sm transition-colors hover:text-pine-700"
+                    className="flex items-center gap-3 py-2.5 text-sm transition-colors hover:text-blue"
                   >
-                    <span className="w-14 shrink-0 font-medium text-pine-700">
+                    <span className="w-14 shrink-0 font-medium text-blue">
                       {formatDayMonth(booking.startDate)}
                     </span>
-                    <span className="font-medium text-ink">
+                    <span className="font-medium text-blue-900">
                       {guest.firstName} {guest.lastName}
                     </span>
-                    <span className="text-ink-soft">{space.name}</span>
+                    <span className="text-blue-900">{space.name}</span>
                     <span className="ml-auto text-xs text-stone">
                       {booking.partySize} guests
                     </span>
@@ -162,17 +162,17 @@ export default async function AdminDashboardPage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex items-start gap-4 rounded-2xl border border-pine-100 bg-cream-100 p-5 transition-colors hover:border-pine-400"
+                className="group flex items-start gap-4 rounded-2xl border border-stone/30 bg-white p-5 transition-colors hover:border-blue"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl bg-pine-50 text-pine-600">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue">
                   <Icon className="size-5" />
                 </div>
                 <div className="flex-1">
-                  <p className="flex items-center gap-1 font-medium text-ink">
+                  <p className="flex items-center gap-1 font-medium text-blue-900">
                     {item.label}
-                    <ArrowUpRight className="size-4 text-stone transition-colors group-hover:text-pine-600" />
+                    <ArrowUpRight className="size-4 text-stone transition-colors group-hover:text-blue" />
                   </p>
-                  <p className="mt-0.5 text-sm text-ink-soft">{item.description}</p>
+                  <p className="mt-0.5 text-sm text-blue-900">{item.description}</p>
                 </div>
               </Link>
             );

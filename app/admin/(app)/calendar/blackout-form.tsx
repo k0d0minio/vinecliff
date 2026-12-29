@@ -72,7 +72,7 @@ export function BlackoutForm({
       <div className="flex items-center gap-3">
         <SubmitButton />
         {state.ok ? (
-          <p className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">
+          <p className="inline-flex items-center gap-1.5 text-sm font-medium text-blue">
             <Check className="size-4" />
             Blocked
           </p>

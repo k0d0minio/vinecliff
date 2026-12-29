@@ -30,7 +30,7 @@ export default async function GuestDetailPage({ params }: Props) {
     <div className="space-y-6">
       <Link
         href="/admin/guests"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700 hover:text-amber"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-blue hover:text-blue-900"
       >
         <ArrowLeft className="size-4" />
         All guests
@@ -44,17 +44,17 @@ export default async function GuestDetailPage({ params }: Props) {
       <div className="grid gap-6 lg:grid-cols-[24rem_1fr]">
         <div className="space-y-6">
           <Card>
-            <h2 className="font-display text-lg text-ink">Contact</h2>
-            <div className="mt-3 space-y-2 text-sm text-ink-soft">
+            <h2 className="font-display text-lg text-blue-900">Contact</h2>
+            <div className="mt-3 space-y-2 text-sm text-blue-900">
               <a
                 href={`mailto:${guest.email}`}
-                className="flex items-center gap-2 hover:text-pine-700"
+                className="flex items-center gap-2 hover:text-blue"
               >
                 <Mail className="size-4 text-stone" />
                 {guest.email}
               </a>
               {guest.phone ? (
-                <a href={`tel:${guest.phone}`} className="flex items-center gap-2 hover:text-pine-700">
+                <a href={`tel:${guest.phone}`} className="flex items-center gap-2 hover:text-blue">
                   <Phone className="size-4 text-stone" />
                   {guest.phone}
                 </a>
@@ -65,7 +65,7 @@ export default async function GuestDetailPage({ params }: Props) {
           </Card>
 
           <Card>
-            <h2 className="font-display text-lg text-ink">Private notes</h2>
+            <h2 className="font-display text-lg text-blue-900">Private notes</h2>
             <div className="mt-3">
               <GuestNotesForm guestId={guest.id} defaultNotes={guest.notes ?? ""} />
             </div>
@@ -73,21 +73,21 @@ export default async function GuestDetailPage({ params }: Props) {
         </div>
 
         <Card>
-          <h2 className="font-display text-lg text-ink">Bookings</h2>
+          <h2 className="font-display text-lg text-blue-900">Bookings</h2>
           {bookings.length === 0 ? (
             <p className="mt-3 text-sm text-stone">No bookings yet.</p>
           ) : (
-            <ul className="mt-3 divide-y divide-pine-100">
+            <ul className="mt-3 divide-y divide-stone/30">
               {bookings.map(({ booking, space }) => (
                 <li key={booking.id}>
                   <Link
                     href={`/admin/bookings/${booking.id}`}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 transition-colors hover:text-pine-700"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 transition-colors hover:text-blue"
                   >
                     <CalendarDays className="size-4 text-stone" />
-                    <span className="text-sm font-medium text-ink">{booking.reference}</span>
-                    <span className="text-sm text-ink-soft">{space.name}</span>
-                    <span className="text-sm text-ink-soft">
+                    <span className="text-sm font-medium text-blue-900">{booking.reference}</span>
+                    <span className="text-sm text-blue-900">{space.name}</span>
+                    <span className="text-sm text-blue-900">
                       {formatDayMonth(booking.startDate)} → {formatDayMonth(booking.endDate)}
                     </span>
                     <span className="ml-auto flex items-center gap-3">
@@ -95,7 +95,7 @@ export default async function GuestDetailPage({ params }: Props) {
                         status={booking.status}
                         completed={booking.status === "approved" && booking.endDate <= today}
                       />
-                      <span className="w-20 text-right text-sm font-medium text-ink">
+                      <span className="w-20 text-right text-sm font-medium text-blue-900">
                         {formatMoney(booking.finalTotalCents ?? booking.quotedTotalCents)}
                       </span>
                     </span>

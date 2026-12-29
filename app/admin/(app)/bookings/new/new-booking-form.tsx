@@ -163,22 +163,22 @@ export function NewBookingForm({
       </div>
 
       <div className="space-y-2.5">
-        <label className="flex items-start gap-2.5 text-sm text-ink-soft">
+        <label className="flex items-start gap-2.5 text-sm text-blue-900">
           <input
             type="checkbox"
             name="blocksEstate"
             key={`blocks-${space?.id}`}
             defaultChecked={space?.blocksEstate ?? false}
-            className="mt-0.5 size-4 accent-pine-700"
+            className="mt-0.5 size-4 accent-blue"
           />
           Reserve the whole estate for these dates (blocks every space)
         </label>
-        <label className="flex items-start gap-2.5 text-sm text-ink-soft">
+        <label className="flex items-start gap-2.5 text-sm text-blue-900">
           <input
             type="checkbox"
             name="notify"
             defaultChecked
-            className="mt-0.5 size-4 accent-pine-700"
+            className="mt-0.5 size-4 accent-blue"
           />
           Email the guest a confirmation (confirmed bookings only)
         </label>

@@ -76,7 +76,7 @@ export default async function BookingDetailPage({ params }: Props) {
     <div className="space-y-6">
       <Link
         href="/admin/bookings"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700 hover:text-amber"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-blue hover:text-blue-900"
       >
         <ArrowLeft className="size-4" />
         All bookings
@@ -101,23 +101,23 @@ export default async function BookingDetailPage({ params }: Props) {
       <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
         <div className="space-y-6">
           <Card>
-            <h2 className="font-display text-lg text-ink">Details</h2>
-            <dl className="mt-3 divide-y divide-pine-100">
+            <h2 className="font-display text-lg text-blue-900">Details</h2>
+            <dl className="mt-3 divide-y divide-stone/30">
               {detailRows.map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between gap-4 py-2.5">
                   <dt className="text-sm text-stone">{label}</dt>
-                  <dd className="text-right text-sm text-ink">{value}</dd>
+                  <dd className="text-right text-sm text-blue-900">{value}</dd>
                 </div>
               ))}
               <div className="flex items-center justify-between gap-4 py-2.5">
                 <dt className="text-sm text-stone">Quoted estimate</dt>
-                <dd className="text-right text-sm text-ink">
+                <dd className="text-right text-sm text-blue-900">
                   {formatMoney(booking.quotedTotalCents)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
                 <dt className="text-sm text-stone">Final total</dt>
-                <dd className="text-right text-sm font-semibold text-ink">
+                <dd className="text-right text-sm font-semibold text-blue-900">
                   {booking.finalTotalCents !== null
                     ? formatMoney(booking.finalTotalCents)
                     : "—"}
@@ -126,14 +126,14 @@ export default async function BookingDetailPage({ params }: Props) {
               {booking.depositCents !== null ? (
                 <div className="flex items-center justify-between gap-4 py-2.5">
                   <dt className="text-sm text-stone">Deposit</dt>
-                  <dd className="text-right text-sm text-ink">
+                  <dd className="text-right text-sm text-blue-900">
                     {formatMoney(booking.depositCents)}
                   </dd>
                 </div>
               ) : null}
             </dl>
             {booking.guestMessage ? (
-              <blockquote className="mt-4 rounded-2xl bg-cream px-4 py-3 text-sm leading-relaxed text-ink-soft">
+              <blockquote className="mt-4 rounded-2xl bg-white px-4 py-3 text-sm leading-relaxed text-blue-900">
                 “{booking.guestMessage}”
               </blockquote>
             ) : null}
@@ -148,7 +148,7 @@ export default async function BookingDetailPage({ params }: Props) {
                 href={`${siteBaseUrl()}/bookings/${booking.manageToken}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-pine-700 hover:text-amber"
+                className="inline-flex items-center gap-1 font-medium text-blue hover:text-blue-900"
               >
                 open <ExternalLink className="size-3" />
               </a>
@@ -156,14 +156,14 @@ export default async function BookingDetailPage({ params }: Props) {
           </Card>
 
           <Card>
-            <h2 className="font-display text-lg text-ink">Guest</h2>
-            <p className="mt-3 font-medium text-ink">
+            <h2 className="font-display text-lg text-blue-900">Guest</h2>
+            <p className="mt-3 font-medium text-blue-900">
               {guest.firstName} {guest.lastName}
             </p>
-            <div className="mt-2 space-y-1.5 text-sm text-ink-soft">
+            <div className="mt-2 space-y-1.5 text-sm text-blue-900">
               <a
                 href={`mailto:${guest.email}?subject=Your Vine Cliff booking ${booking.reference}`}
-                className="flex items-center gap-2 hover:text-pine-700"
+                className="flex items-center gap-2 hover:text-blue"
               >
                 <Mail className="size-4 text-stone" />
                 {guest.email}
@@ -171,7 +171,7 @@ export default async function BookingDetailPage({ params }: Props) {
               {guest.phone ? (
                 <a
                   href={`tel:${guest.phone}`}
-                  className="flex items-center gap-2 hover:text-pine-700"
+                  className="flex items-center gap-2 hover:text-blue"
                 >
                   <Phone className="size-4 text-stone" />
                   {guest.phone}
@@ -180,14 +180,14 @@ export default async function BookingDetailPage({ params }: Props) {
             </div>
             <Link
               href={`/admin/guests/${guest.id}`}
-              className="mt-4 inline-block text-sm font-medium text-pine-700 hover:text-amber"
+              className="mt-4 inline-block text-sm font-medium text-blue hover:text-blue-900"
             >
               View guest history →
             </Link>
           </Card>
 
           <Card>
-            <h2 className="font-display text-lg text-ink">Private notes</h2>
+            <h2 className="font-display text-lg text-blue-900">Private notes</h2>
             <div className="mt-3">
               <NotesForm bookingId={booking.id} defaultNotes={booking.adminNotes ?? ""} />
             </div>
@@ -196,7 +196,7 @@ export default async function BookingDetailPage({ params }: Props) {
 
         <div className="space-y-6">
           <Card>
-            <h2 className="font-display text-lg text-ink">
+            <h2 className="font-display text-lg text-blue-900">
               {booking.status === "pending"
                 ? "Review this request"
                 : booking.status === "approved"
@@ -209,7 +209,7 @@ export default async function BookingDetailPage({ params }: Props) {
               ) : booking.status === "approved" ? (
                 <ApprovedActions booking={actionData} />
               ) : (
-                <p className="text-sm leading-relaxed text-ink-soft">
+                <p className="text-sm leading-relaxed text-blue-900">
                   This booking was {booking.status}
                   {booking.decidedAt
                     ? ` on ${formatDate(booking.decidedAt.toISOString().slice(0, 10))}`
