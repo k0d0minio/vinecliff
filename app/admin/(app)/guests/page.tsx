@@ -41,18 +41,18 @@ export default async function GuestsPage({ searchParams }: Props) {
             <li key={guest.id}>
               <Link
                 href={`/admin/guests/${guest.id}`}
-                className="flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-2xl border border-pine-100 bg-cream-100 p-4 transition-colors hover:border-pine-400 sm:px-5"
+                className="flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-2xl border border-stone/30 bg-white p-4 transition-colors hover:border-blue sm:px-5"
               >
                 <div className="min-w-44">
-                  <p className="font-medium text-ink">
+                  <p className="font-medium text-blue-900">
                     {guest.firstName} {guest.lastName}
                   </p>
                   <p className="text-xs text-stone">{guest.email}</p>
                 </div>
                 {guest.phone ? (
-                  <span className="text-sm text-ink-soft">{guest.phone}</span>
+                  <span className="text-sm text-blue-900">{guest.phone}</span>
                 ) : null}
-                <div className="ml-auto flex items-center gap-4 text-sm text-ink-soft">
+                <div className="ml-auto flex items-center gap-4 text-sm text-blue-900">
                   {guest.notes ? (
                     <NotebookPen className="size-4 text-stone" aria-label="Has notes" />
                   ) : null}

@@ -58,8 +58,8 @@ export default async function BookingsPage({ searchParams }: Props) {
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                 tab === t.key
-                  ? "bg-pine-700 text-cream"
-                  : "bg-cream-100 text-ink-soft hover:bg-pine-50"
+                  ? "bg-blue text-white"
+                  : "bg-white text-blue-900 hover:bg-blue-50"
               )}
             >
               {t.label}
@@ -96,17 +96,17 @@ export default async function BookingsPage({ searchParams }: Props) {
               <li key={booking.id}>
                 <Link
                   href={`/admin/bookings/${booking.id}`}
-                  className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-pine-100 bg-cream-100 p-4 transition-colors hover:border-pine-400 sm:px-5"
+                  className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-stone/30 bg-white p-4 transition-colors hover:border-blue sm:px-5"
                 >
                   <div className="min-w-40">
-                    <p className="font-medium text-ink">
+                    <p className="font-medium text-blue-900">
                       {guest.firstName} {guest.lastName}
                     </p>
                     <p className="text-xs text-stone">
                       {booking.reference} · {space.name}
                     </p>
                   </div>
-                  <div className="text-sm text-ink-soft">
+                  <div className="text-sm text-blue-900">
                     {formatDayMonth(booking.startDate)} → {formatDayMonth(booking.endDate)}
                     <span className="ml-2 text-xs text-stone">
                       {booking.partySize} guests
@@ -120,7 +120,7 @@ export default async function BookingsPage({ searchParams }: Props) {
                       <PaymentStatusBadge status={booking.paymentStatus} />
                     ) : null}
                     <BookingStatusBadge status={booking.status} completed={completed} />
-                    <span className="w-20 text-right text-sm font-medium text-ink">
+                    <span className="w-20 text-right text-sm font-medium text-blue-900">
                       {formatMoney(booking.finalTotalCents ?? booking.quotedTotalCents)}
                     </span>
                   </div>
