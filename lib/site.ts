@@ -24,9 +24,6 @@ export const site = {
 export const houseRules =
   "Check-in 4 PM, check-out 11 AM. Pets welcome with a fee. Smoking outside only, with cigarette butts in the trash. No parties or functions without notice before arrival. Be respectful, no set quiet hours. Booker must be 21 or older. No days needed between stays. Booking up to 12 months ahead, late requests fine if the dates are free.";
 
-export const defaultCancellationPolicy =
-  "Cancelled less than one week before arrival: 100% charged. Less than three weeks before: 50% charged. A $1500 deposit is taken for stays of more than a week.";
-
 export type Space = {
   id: string;
   name: string;

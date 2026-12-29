@@ -97,7 +97,7 @@ export const spaces = pgTable(
     summerEnd: text("summer_end").notNull().default("10-31"),
     /** Percent off per full 7 nights; null = none. */
     weeklyDiscountPct: integer("weekly_discount_pct"),
-    /** Percent off per full month (28 nights); null = none. */
+    /** Percent off a stay of a month or more; null = none. */
     monthlyDiscountPct: integer("monthly_discount_pct"),
     /** Added once when a pet comes along. */
     petFeeCents: integer("pet_fee_cents").notNull().default(0),

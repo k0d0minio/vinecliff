@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { settings, users } from "@/lib/db/schema";
 import { alertRecipients } from "@/lib/auth/admins";
 import { sendEmail, type EmailMessage } from "@/lib/email";
-import { defaultCancellationPolicy, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const SETTING_KEYS = {
   notifyEmail: "notify_email",
@@ -37,7 +37,7 @@ export async function getNotifyEmail(): Promise<string> {
 
 /** Guest-facing cancellation policy, shown on forms, status pages and emails. */
 export async function getCancellationPolicy(): Promise<string | null> {
-  return (await getSetting(SETTING_KEYS.cancellationPolicy)) ?? defaultCancellationPolicy;
+  return getSetting(SETTING_KEYS.cancellationPolicy);
 }
 
 /** Who gets owner alerts: every admin with alerts on, else `notify_email`. */

@@ -109,12 +109,14 @@ describe("pricing", () => {
     assert.equal(noPet.totalCents, quote.totalCents - 10000);
   });
 
-  it("takes 30% off per full month where the space has it, not for Harris House", () => {
-    const quote = computeQuote(oliphant, "2026-01-01", "2026-01-29");
-    assert.equal(quote.totalCents, 28 * 15000 + 15000 - Math.round((28 * 15000 * 30) / 100));
+  it("takes 30% off a stay of a month or more where the space has it, not for Harris House", () => {
+    const quote = computeQuote(oliphant, "2026-01-01", "2026-02-01");
+    assert.equal(quote.totalCents, 31 * 15000 + 15000 - Math.round((31 * 15000 * 30) / 100));
+    const short = computeQuote(oliphant, "2026-01-01", "2026-01-29");
+    assert.equal(short.totalCents, 28 * 15000 - Math.round((28 * 15000 * 5) / 100) + 15000);
     const harris = { ...oliphant, monthlyDiscountPct: null, nightlyRateCents: 18000, summerRateCents: 25000 };
-    const h = computeQuote(harris, "2026-01-01", "2026-01-29");
-    assert.equal(h.totalCents, 28 * 18000 - Math.round((28 * 18000 * 5) / 100) + 15000);
+    const h = computeQuote(harris, "2026-01-01", "2026-02-01");
+    assert.equal(h.totalCents, 31 * 18000 - Math.round((28 * 18000 * 5) / 100) + 15000);
   });
 
   it("speaks in days for event spaces and skips absent fees", () => {

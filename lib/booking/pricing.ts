@@ -1,7 +1,7 @@
 // Quote calculation. Money is integer cents throughout; formatting happens at
 // the edge. Weekly rates apply per full 7-night block with the remainder at
 // the nightly rate — the standard vacation-rental convention.
-import { addDays, diffDays, type ISODate } from "./dates";
+import { addDays, addMonths, diffDays, type ISODate } from "./dates";
 
 export type SpacePricing = {
   isEvent: boolean;
@@ -17,9 +17,6 @@ export type SpacePricing = {
   monthlyDiscountPct?: number | null;
   petFeeCents?: number;
 };
-
-/** Nights in one "month" for the monthly discount. */
-export const MONTH_NIGHTS = 28;
 
 export type QuoteLine = { label: string; amountCents: number };
 
@@ -80,19 +77,18 @@ export function computeQuote(
     }
     const sum = (from: number, to: number) =>
       rates.slice(from, to).reduce((a, b) => a + b, 0);
-    const months = monthlyPct ? Math.floor(nights / MONTH_NIGHTS) : 0;
-    const weeks = weeklyPct ? Math.floor((nights - months * MONTH_NIGHTS) / 7) : 0;
-    if (months > 0) {
+    // By the month: a stay of a calendar month or more. By the week: per full 7 nights.
+    const byMonth = monthlyPct > 0 && endDate >= addMonths(startDate, 1);
+    const weeks = weeklyPct ? Math.floor(nights / 7) : 0;
+    if (byMonth) {
       lines.push({
-        label: `Monthly discount (${monthlyPct}% off ${months * MONTH_NIGHTS} nights)`,
-        amountCents: -Math.round((sum(0, months * MONTH_NIGHTS) * monthlyPct) / 100),
+        label: `Monthly discount (${monthlyPct}% off)`,
+        amountCents: -Math.round((sum(0, nights) * monthlyPct) / 100),
       });
-    }
-    if (weeks > 0) {
-      const from = months * MONTH_NIGHTS;
+    } else if (weeks > 0) {
       lines.push({
         label: `Weekly discount (${weeklyPct}% off ${weeks * 7} nights)`,
-        amountCents: -Math.round((sum(from, from + weeks * 7) * weeklyPct) / 100),
+        amountCents: -Math.round((sum(0, weeks * 7) * weeklyPct) / 100),
       });
     }
   } else if (space.weeklyRateCents && nights >= 7) {
