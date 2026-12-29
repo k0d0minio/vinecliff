@@ -6,7 +6,7 @@ const chip =
   "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap";
 
 const BOOKING_STYLES: Record<string, string> = {
-  pending: "bg-[#9a5a12]/15 text-[#9a5a12]",
+  pending: "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40",
   approved: "bg-blue-50 text-blue",
   declined: "bg-blue-50 text-blue-900",
   cancelled: "bg-blue-50 text-blue-900 line-through decoration-stone/50",
@@ -33,7 +33,7 @@ const PAYMENT_LABELS: Record<Booking["paymentStatus"], string> = {
 
 const PAYMENT_STYLES: Record<Booking["paymentStatus"], string> = {
   unpaid: "bg-blue-50 text-blue-900",
-  deposit_paid: "bg-[#9a5a12]/15 text-[#9a5a12]",
+  deposit_paid: "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40",
   paid: "bg-blue-50 text-blue",
   refunded: "bg-blue-50 text-blue",
 };
@@ -43,7 +43,7 @@ export function PaymentStatusBadge({ status }: { status: Booking["paymentStatus"
 }
 
 const ENQUIRY_STYLES: Record<Enquiry["status"], string> = {
-  new: "bg-[#9a5a12]/15 text-[#9a5a12]",
+  new: "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40",
   replied: "bg-blue-50 text-blue",
   converted: "bg-blue-50 text-blue",
   archived: "bg-blue-50 text-blue-900",
@@ -55,5 +55,5 @@ export function EnquiryStatusBadge({ status }: { status: Enquiry["status"] }) {
 
 /** Small alert chip, e.g. "cancellation requested". */
 export function AlertBadge({ children }: { children: React.ReactNode }) {
-  return <span className={cn(chip, "bg-[#9a5a12]/15 text-[#9a5a12]")}>{children}</span>;
+  return <span className={cn(chip, "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40")}>{children}</span>;
 }
