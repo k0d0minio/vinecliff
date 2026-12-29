@@ -21,6 +21,12 @@ export const site = {
   url: "https://vinecliff.vercel.app",
 } as const;
 
+export const houseRules =
+  "Check-in 4 PM, check-out 11 AM. Pets welcome with a fee. Smoking outside only, with cigarette butts in the trash. No parties or functions without notice before arrival. Be respectful, no set quiet hours. Booker must be 21 or older. No days needed between stays. Booking up to 12 months ahead, late requests fine if the dates are free.";
+
+export const defaultCancellationPolicy =
+  "Cancelled less than one week before arrival: 100% charged. Less than three weeks before: 50% charged. A $1500 deposit is taken for stays of more than a week.";
+
 export type Space = {
   id: string;
   name: string;
@@ -33,14 +39,24 @@ export type Space = {
 
 export const spaces: Space[] = [
   {
-    id: "farmhouse",
-    name: "The Farmhouse",
+    id: "farmhouse-side-one",
+    name: "Oliphant House",
     kind: "Weekly & weekend stays",
     age: "Built c. 1850",
     image: "/img/house.jpg",
     blurb:
-      "A stately Greek Revival farmhouse with wraparound porch, wide lawns and views out toward the lake. Sleeps a gathering of family or friends in classic country comfort.",
-    features: ["Wraparound porch", "Sleeps 8+", "Full country kitchen", "Fire pit & lawn games"],
+      "One side of the stately Greek Revival main house: three bedrooms, sleeping five, with the porch, the lawns and views out toward the lake.",
+    features: ["Sleeps 5", "3 bedrooms", "Open all year", "Wraparound porch"],
+  },
+  {
+    id: "farmhouse-side-two",
+    name: "Harris House",
+    kind: "Weekly & weekend stays",
+    age: "Built c. 1850",
+    image: "/img/house.jpg",
+    blurb:
+      "The other side of the stately Greek Revival main house: four bedrooms, sleeping eight, with the porch, the lawns and views out toward the lake.",
+    features: ["Sleeps 8", "4 bedrooms", "Wraparound porch", "Full country kitchen"],
   },
   {
     id: "carriage-house",
@@ -50,7 +66,7 @@ export const spaces: Space[] = [
     image: "/img/front-porch.jpg",
     blurb:
       "A charming, light-filled retreat tucked among the pines — perfect for couples and small parties who want quiet, character and a porch made for slow mornings.",
-    features: ["Private porch", "Cozy for 2–4", "Wooded setting", "Steps from the cliffs"],
+    features: ["Private porch", "Sleeps 7", "Wooded setting", "Steps from the cliffs"],
   },
   {
     id: "barn",
@@ -78,4 +94,13 @@ export const nearby = [
   { name: "SUNY Fredonia", note: "Campus, performances & town life nearby" },
   { name: "Dunkirk", note: "Lakeside dining, marina and harbor" },
   { name: "Lake Erie Wine Country", note: "The largest grape-growing region east of the Rockies" },
+] as const;
+
+/** Sections of the grounds page. Billy replaces each `image` path with his own photo. */
+export const groundsSections = [
+  { id: "grapes", title: "The grapes", image: "/img/aerial-shot.jpg", alt: "The vineyard rows seen from above" },
+  { id: "woods", title: "The woods", image: "/img/front-porch.jpg", alt: "The woods beside the carriage house" },
+  { id: "trails", title: "The trails", image: "/img/sunset.jpg", alt: "A trail through the trees at sunset" },
+  { id: "pond", title: "The pond", image: "/img/full-view.jpg", alt: "The pond on the estate grounds" },
+  { id: "lake", title: "The lake", image: "/img/vinecliff-sign.jpg", alt: "Lake Erie below the estate" },
 ] as const;

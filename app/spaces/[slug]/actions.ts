@@ -41,6 +41,7 @@ export async function requestBooking(
   const phone = cleanText(formData.get("phone"), 40);
   const message = cleanText(formData.get("message"), 2000);
   const partySize = Number(cleanText(formData.get("partySize"), 5));
+  const pet = formData.get("pet") === "on";
   const eventTypeRaw = cleanText(formData.get("eventType"), 60);
 
   if (!firstName || !lastName) {
@@ -76,7 +77,7 @@ export async function requestBooking(
     });
     if (!validation.ok) return { error: validation.error };
 
-    const quote = computeQuote(space, startDate, endDate);
+    const quote = computeQuote(space, startDate, endDate, { pet });
 
     // Guests are deduplicated by email; details refresh to the latest request
     // but a blank phone never wipes one we already have.
@@ -111,7 +112,10 @@ export async function requestBooking(
             endDate,
             partySize,
             eventType,
-            guestMessage: message || null,
+            guestMessage:
+              (pet && space.petFeeCents > 0
+                ? [message, "Bringing a pet."].filter(Boolean).join("\n\n")
+                : message) || null,
             quotedTotalCents: quote.totalCents,
             blocksEstate: space.blocksEstate,
             source: "website",

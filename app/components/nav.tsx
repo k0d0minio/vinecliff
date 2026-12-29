@@ -27,6 +27,7 @@ export function Nav() {
   const sectionHref = (hash: string) => (onHome ? hash : `/${hash}`);
   const links = [
     ...sectionLinks.map((l) => ({ href: sectionHref(l.hash), label: l.label })),
+    { href: "/grounds", label: "The Grounds" },
     { href: "/history", label: "History" },
   ];
   const homeHref = onHome ? "#top" : "/";

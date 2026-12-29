@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal, Stagger, StaggerItem } from "@/app/components/motion";
 
 const stats = [
@@ -31,6 +32,11 @@ export function Estate() {
                   the lake. Whether it&apos;s a quiet week away or a celebration to remember, the estate
                   is yours.
                 </p>
+                <p>
+                  <Link href="/grounds" className="font-medium text-blue underline underline-offset-4 hover:text-blue-900">
+                    See the grounds
+                  </Link>
+                </p>
               </div>
             </Reveal>
 
@@ -60,7 +66,7 @@ export function Estate() {
               <p className="font-display text-lg italic text-blue">
                 &ldquo;Elegant country rental on the shores of Lake Erie.&rdquo;
               </p>
-              <p className="mt-2 eyebrow text-stone">Farmhouse · Carriage House · Barn</p>
+              <p className="mt-2 eyebrow text-stone">Oliphant · Harris · Carriage House · Barn</p>
             </div>
           </Reveal>
         </div>

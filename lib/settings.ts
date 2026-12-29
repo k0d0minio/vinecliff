@@ -2,7 +2,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { settings } from "@/lib/db/schema";
-import { site } from "@/lib/site";
+import { defaultCancellationPolicy, site } from "@/lib/site";
 
 export const SETTING_KEYS = {
   notifyEmail: "notify_email",
@@ -35,5 +35,5 @@ export async function getNotifyEmail(): Promise<string> {
 
 /** Guest-facing cancellation policy, shown on forms, status pages and emails. */
 export async function getCancellationPolicy(): Promise<string | null> {
-  return getSetting(SETTING_KEYS.cancellationPolicy);
+  return (await getSetting(SETTING_KEYS.cancellationPolicy)) ?? defaultCancellationPolicy;
 }
