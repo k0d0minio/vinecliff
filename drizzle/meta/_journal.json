@@ -43,6 +43,13 @@
       "when": 1796746247635,
       "tag": "0005_space_approve_by_hand",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796832647000,
+      "tag": "0006_admin_alerts_invite",
+      "breakpoints": true
     }
   ]
 }

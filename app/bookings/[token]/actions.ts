@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bookings } from "@/lib/db/schema";
 import { getBookingByManageToken } from "@/lib/db/queries";
-import { getNotifyEmail } from "@/lib/settings";
+import { sendOwnerEmail } from "@/lib/settings";
 import {
   bookingCancelledEmail,
   ownerCancelRequestedEmail,
@@ -53,7 +53,7 @@ export async function withdrawRequest(
     const data = ownerEmailData(row);
     await Promise.all([
       sendEmail({ to: row.guest.email, ...bookingCancelledEmail(data) }),
-      sendEmail({ to: await getNotifyEmail(), ...ownerRequestWithdrawnEmail(data) }),
+      sendOwnerEmail(ownerRequestWithdrawnEmail(data)),
     ]);
   } catch (error) {
     console.error("Withdraw request failed:", error);
@@ -85,8 +85,7 @@ export async function requestCancellation(
       .set({ cancelRequestedAt: new Date() })
       .where(eq(bookings.id, row.booking.id));
 
-    await sendEmail({
-      to: await getNotifyEmail(),
+    await sendOwnerEmail({
       replyTo: row.guest.email,
       ...ownerCancelRequestedEmail(ownerEmailData(row)),
     });

@@ -30,6 +30,12 @@ export const users = pgTable("users", {
   passwordHash: text("password_hash").notNull(),
   firstName: text("first_name").notNull(),
   lastName: text("last_name").notNull(),
+  /** Where this admin's alerts go; used only when `alertsOn` is true. */
+  alertEmail: text("alert_email"),
+  alertsOn: boolean("alerts_on").notNull().default(false),
+  /** SHA-256 of the pending invite token (never the token) and its expiry. */
+  inviteTokenHash: text("invite_token_hash"),
+  inviteExpiresAt: timestamp("invite_expires_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

@@ -24,6 +24,24 @@ export type ChangePasswordResult =
   | { ok: true; hash: string }
   | { ok: false; errors: ChangePasswordFieldErrors };
 
+/** The rules for a new password, shared with the invite link's first password. */
+export function checkNewPassword(
+  newPassword: string,
+  confirmPassword: string
+): Pick<ChangePasswordFieldErrors, "newPassword" | "confirmPassword"> {
+  const errors: Pick<ChangePasswordFieldErrors, "newPassword" | "confirmPassword"> = {};
+
+  if ([...newPassword].length < MIN_PASSWORD_LENGTH) {
+    errors.newPassword = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
+  }
+
+  if (confirmPassword !== newPassword) {
+    errors.confirmPassword = "The two new passwords are not the same.";
+  }
+
+  return errors;
+}
+
 export function changePassword(input: ChangePasswordInput): ChangePasswordResult {
   const errors: ChangePasswordFieldErrors = {};
 
@@ -31,13 +49,7 @@ export function changePassword(input: ChangePasswordInput): ChangePasswordResult
     errors.currentPassword = "The current password is not correct.";
   }
 
-  if ([...input.newPassword].length < MIN_PASSWORD_LENGTH) {
-    errors.newPassword = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
-  }
-
-  if (input.confirmPassword !== input.newPassword) {
-    errors.confirmPassword = "The two new passwords are not the same.";
-  }
+  Object.assign(errors, checkNewPassword(input.newPassword, input.confirmPassword));
 
   if (errors.currentPassword || errors.newPassword || errors.confirmPassword) {
     return { ok: false, errors };
