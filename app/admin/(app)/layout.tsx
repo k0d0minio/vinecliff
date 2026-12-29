@@ -21,7 +21,7 @@ export default async function AdminLayout({
   if (!(await getAdminAccount())) redirect("/admin/login");
 
   return (
-    <div className="min-h-dvh bg-cream lg:pl-64">
+    <div className="min-h-dvh bg-white lg:pl-64">
       <Sidebar />
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
         {children}

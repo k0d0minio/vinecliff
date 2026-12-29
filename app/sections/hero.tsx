@@ -22,7 +22,7 @@ export function Hero() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <section ref={ref} id="top" className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
+    <section ref={ref} id="top" className="relative mt-16 h-[calc(100svh-4rem)] min-h-[640px] sm:mt-20 sm:h-[calc(100svh-5rem)] w-full overflow-hidden">
       <motion.div style={{ y, scale }} className="absolute inset-0 will-change-transform">
         <Image
           src="/img/aerial-shot.jpg"
