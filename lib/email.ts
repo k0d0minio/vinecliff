@@ -374,6 +374,23 @@ export function ownerNewEnquiryEmail(data: EnquiryEmailData) {
   };
 }
 
+// --- Admin invite ------------------------------------------------------------
+
+export function adminInviteEmail(data: { firstName: string; token: string }) {
+  return {
+    subject: "You've been added as an admin at Vine Cliff",
+    html: layout(
+      `Welcome, ${escapeHtml(data.firstName)}`,
+      [
+        paragraph(
+          `You've been added as an admin of the Vine Cliff estate site. Use the link below to choose your password. It works once and expires in 7 days.`
+        ),
+        button(`${siteBaseUrl()}/invite/${data.token}`, "Set your password"),
+      ].join("")
+    ),
+  };
+}
+
 export function passwordResetEmail(link: string) {
   return {
     subject: "Reset your Vine Cliff admin password",

@@ -9,7 +9,7 @@ import { bookingWindow, validateRequest } from "@/lib/booking/availability";
 import { computeQuote } from "@/lib/booking/pricing";
 import { makeManageToken, makeReference } from "@/lib/booking/tokens";
 import { EVENT_TYPES } from "@/lib/booking/event-types";
-import { getCancellationPolicy, getNotifyEmail } from "@/lib/settings";
+import { getCancellationPolicy, sendOwnerEmail } from "@/lib/settings";
 import {
   ownerNewRequestEmail,
   requestReceivedEmail,
@@ -150,8 +150,7 @@ export async function requestBooking(
         to: email,
         ...requestReceivedEmail(emailData),
       }),
-      sendEmail({
-        to: await getNotifyEmail(),
+      sendOwnerEmail({
         replyTo: email,
         ...ownerNewRequestEmail({
           ...emailData,
