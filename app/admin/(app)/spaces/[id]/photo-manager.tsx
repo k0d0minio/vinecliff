@@ -17,7 +17,7 @@ import {
   uploadSpacePhoto,
 } from "../actions";
 
-export type PhotoItem = { id: string; url: string; alt: string };
+export type PhotoItem = { id: string; url: string; alt: string; readOnly?: boolean };
 
 function Pending({ children }: { children: React.ReactNode }) {
   const { pending } = useFormStatus();
@@ -192,6 +192,9 @@ export function PhotoManager({
               <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-cream">
                 <Image src={photo.url} alt={photo.alt} fill sizes="112px" className="object-cover" />
               </div>
+              {photo.readOnly ? (
+                <p className="text-sm text-ink-soft">{photo.alt}</p>
+              ) : (
               <div className="flex flex-wrap gap-2">
                 <ActionButton
                   action={moveSpacePhoto}
@@ -215,8 +218,9 @@ export function PhotoManager({
                   confirmText="Remove this photo from the site?"
                 />
               </div>
+              )}
             </div>
-            <AltForm spaceId={spaceId} photo={photo} />
+            {photo.readOnly ? null : <AltForm spaceId={spaceId} photo={photo} />}
           </li>
         ))}
       </ul>

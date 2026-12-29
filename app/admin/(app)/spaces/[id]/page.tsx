@@ -23,7 +23,7 @@ export default async function SpaceEditPage({ params }: Props) {
   const photoItems =
     photos.length > 0
       ? photos.map((p) => ({ id: p.id, url: p.url, alt: p.alt }))
-      : [{ id: "image", url: space.image, alt: space.name }];
+      : [{ id: "image", url: space.image, alt: space.name, readOnly: true }];
 
   const formData: SpaceFormData = {
     id: space.id,
