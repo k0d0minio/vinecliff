@@ -6,11 +6,11 @@ const chip =
   "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap";
 
 const BOOKING_STYLES: Record<string, string> = {
-  pending: "bg-amber/15 text-[#9a5a12]",
-  approved: "bg-pine-50 text-pine-700",
-  declined: "bg-parchment text-stone",
-  cancelled: "bg-parchment text-stone line-through decoration-stone/50",
-  completed: "bg-lake/10 text-lake",
+  pending: "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40",
+  approved: "bg-blue-50 text-blue",
+  declined: "bg-blue-50 text-blue-900",
+  cancelled: "bg-blue-50 text-blue-900 line-through decoration-stone/50",
+  completed: "bg-blue-50 text-blue",
 };
 
 export function BookingStatusBadge({
@@ -32,10 +32,10 @@ const PAYMENT_LABELS: Record<Booking["paymentStatus"], string> = {
 };
 
 const PAYMENT_STYLES: Record<Booking["paymentStatus"], string> = {
-  unpaid: "bg-parchment text-stone",
-  deposit_paid: "bg-amber/15 text-[#9a5a12]",
-  paid: "bg-pine-50 text-pine-700",
-  refunded: "bg-lake/10 text-lake",
+  unpaid: "bg-blue-50 text-blue-900",
+  deposit_paid: "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40",
+  paid: "bg-blue-50 text-blue",
+  refunded: "bg-blue-50 text-blue",
 };
 
 export function PaymentStatusBadge({ status }: { status: Booking["paymentStatus"] }) {
@@ -43,10 +43,10 @@ export function PaymentStatusBadge({ status }: { status: Booking["paymentStatus"
 }
 
 const ENQUIRY_STYLES: Record<Enquiry["status"], string> = {
-  new: "bg-amber/15 text-[#9a5a12]",
-  replied: "bg-pine-50 text-pine-700",
-  converted: "bg-lake/10 text-lake",
-  archived: "bg-parchment text-stone",
+  new: "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40",
+  replied: "bg-blue-50 text-blue",
+  converted: "bg-blue-50 text-blue",
+  archived: "bg-blue-50 text-blue-900",
 };
 
 export function EnquiryStatusBadge({ status }: { status: Enquiry["status"] }) {
@@ -55,5 +55,5 @@ export function EnquiryStatusBadge({ status }: { status: Enquiry["status"] }) {
 
 /** Small alert chip, e.g. "cancellation requested". */
 export function AlertBadge({ children }: { children: React.ReactNode }) {
-  return <span className={cn(chip, "bg-amber/15 text-[#9a5a12]")}>{children}</span>;
+  return <span className={cn(chip, "bg-white text-[#9a5a12] ring-1 ring-[#9a5a12]/40")}>{children}</span>;
 }

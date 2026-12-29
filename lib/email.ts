@@ -390,3 +390,17 @@ export function adminInviteEmail(data: { firstName: string; token: string }) {
     ),
   };
 }
+
+export function passwordResetEmail(link: string) {
+  return {
+    subject: "Reset your Vine Cliff admin password",
+    html: layout(
+      "Reset your admin password",
+      [
+        paragraph(`Use the button below to choose a new password.`),
+        button(escapeHtml(link), "Reset password"),
+        finePrint("This link works once and stops after one hour."),
+      ].join("")
+    ),
+  };
+}

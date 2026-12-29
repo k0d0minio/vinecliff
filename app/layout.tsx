@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   authors: [{ name: site.fullName }],
   creator: site.fullName,
   // Open Graph image, Twitter image and icons are provided by the file
-  // conventions in app/ (opengraph-image.jpg, twitter-image.jpg, icon.svg,
-  // apple-icon.png). Next infers their exact dimensions, type and absolute
+  // conventions in app/ (opengraph-image.tsx, twitter-image.tsx, icon.svg,
+  // apple-icon.tsx). Next infers their exact dimensions, type and absolute
   // URLs from metadataBase automatically.
   openGraph: {
     type: "website",
