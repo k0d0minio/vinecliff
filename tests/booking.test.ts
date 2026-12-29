@@ -74,6 +74,51 @@ describe("pricing", () => {
     assert.match(quote.lines[1].label, /3 nights/);
   });
 
+  const oliphant = {
+    isEvent: false,
+    nightlyRateCents: 15000,
+    weeklyRateCents: null,
+    cleaningFeeCents: 15000,
+    summerRateCents: 19500,
+    summerStart: "05-01",
+    summerEnd: "10-31",
+    weeklyDiscountPct: 5,
+    monthlyDiscountPct: 30,
+    petFeeCents: 10000,
+  };
+
+  it("prices winter and summer nights at their own rates", () => {
+    const winter = computeQuote(oliphant, "2026-02-05", "2026-02-09");
+    assert.equal(winter.totalCents, 4 * 15000 + 15000);
+    assert.match(winter.lines[0].label, /4 nights × \$150/);
+    const summer = computeQuote(oliphant, "2026-07-05", "2026-07-09");
+    assert.equal(summer.totalCents, 4 * 19500 + 15000);
+  });
+
+  it("splits a stay that crosses the season change", () => {
+    const quote = computeQuote(oliphant, "2026-04-29", "2026-05-03");
+    assert.equal(quote.totalCents, 2 * 15000 + 2 * 19500 + 15000);
+    assert.equal(quote.lines.length, 3);
+  });
+
+  it("takes 5% off per full week and adds the pet fee only when asked", () => {
+    const quote = computeQuote(oliphant, "2026-07-01", "2026-07-11", { pet: true });
+    const nightly = 10 * 19500;
+    assert.equal(quote.totalCents, nightly - Math.round((7 * 19500 * 5) / 100) + 15000 + 10000);
+    const noPet = computeQuote(oliphant, "2026-07-01", "2026-07-11");
+    assert.equal(noPet.totalCents, quote.totalCents - 10000);
+  });
+
+  it("takes 30% off a stay of a month or more where the space has it, not for Harris House", () => {
+    const quote = computeQuote(oliphant, "2026-01-01", "2026-02-01");
+    assert.equal(quote.totalCents, 31 * 15000 + 15000 - Math.round((31 * 15000 * 30) / 100));
+    const short = computeQuote(oliphant, "2026-01-01", "2026-01-29");
+    assert.equal(short.totalCents, 28 * 15000 - Math.round((28 * 15000 * 5) / 100) + 15000);
+    const harris = { ...oliphant, monthlyDiscountPct: null, nightlyRateCents: 18000, summerRateCents: 25000 };
+    const h = computeQuote(harris, "2026-01-01", "2026-02-01");
+    assert.equal(h.totalCents, 31 * 18000 - Math.round((28 * 18000 * 5) / 100) + 15000);
+  });
+
   it("speaks in days for event spaces and skips absent fees", () => {
     const barn = {
       isEvent: true,
@@ -229,6 +274,42 @@ describe("availability of the two farmhouse sides", () => {
     };
     assert.equal(blockedRanges(sideOne, [], [sideOneBlackout]).length, 1);
     assert.deepEqual(blockedRanges(sideTwo, [], [sideOneBlackout]), []);
+  });
+});
+
+describe("the stays' booking rules", () => {
+  const stay: SpaceRules = {
+    ...farmhouseRules,
+    minNights: 4,
+    bufferDays: 0,
+    minLeadDays: 2,
+    maxHorizonMonths: 12,
+  };
+
+  it("lets a back-to-back stay and a late request for free dates through", () => {
+    const booking: BookingBlock = {
+      spaceId: "farmhouse-id",
+      startDate: "2026-08-10",
+      endDate: "2026-08-14",
+      blocksEstate: false,
+    };
+    assert.deepEqual(blockedRanges(stay, [booking], []), [
+      { startDate: "2026-08-10", endDate: "2026-08-14" },
+    ]);
+    const late = validateRequest({
+      space: stay,
+      today: "2026-07-15",
+      bookings: [booking],
+      blackouts: [],
+      partySize: 4,
+      startDate: "2026-07-18",
+      endDate: "2026-07-22",
+    });
+    assert.deepEqual(late, { ok: true });
+  });
+
+  it("looks 12 months ahead", () => {
+    assert.equal(bookingWindow(stay, "2026-07-15").lastEnd, "2027-07-15");
   });
 });
 
