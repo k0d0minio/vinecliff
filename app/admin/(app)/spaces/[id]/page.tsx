@@ -17,7 +17,13 @@ export default async function SpaceEditPage({ params }: Props) {
   const space = await getSpaceById(id).catch(() => null);
   if (!space) notFound();
 
-  const photos = await getSpacePhotos(space.id);
+  const photos = await getSpacePhotos(space.id).catch(() => []);
+
+  // Before migration 0006 the table is missing: show the space's own image.
+  const photoItems =
+    photos.length > 0
+      ? photos.map((p) => ({ id: p.id, url: p.url, alt: p.alt }))
+      : [{ id: "image", url: space.image, alt: space.name }];
 
   const formData: SpaceFormData = {
     id: space.id,
@@ -72,8 +78,9 @@ export default async function SpaceEditPage({ params }: Props) {
       <Card>
         <PhotoManager
           spaceId={space.id}
+          spaceSlug={space.slug}
           spaceName={space.name}
-          photos={photos.map((p) => ({ id: p.id, url: p.url, alt: p.alt }))}
+          photos={photoItems}
         />
       </Card>
 

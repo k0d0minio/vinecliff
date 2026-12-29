@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { asc, eq } from "drizzle-orm";
-import { del, put } from "@vercel/blob";
+import { del } from "@vercel/blob";
 import { db } from "@/lib/db";
 import { spacePhotos, spaces } from "@/lib/db/schema";
 import { requireAdmin } from "@/lib/auth/require-admin";
@@ -144,14 +144,6 @@ const photoDeps: PhotoDeps = {
     },
   },
   storage: {
-    put: async (file, folder) => {
-      const blob = await put(`${folder}/${file.name}`, file, {
-        access: "public",
-        addRandomSuffix: true,
-        token: process.env.BLOB_READ_WRITE_TOKEN,
-      });
-      return blob.url;
-    },
     del: (url) => del(url, { token: process.env.BLOB_READ_WRITE_TOKEN }),
   },
 };
@@ -172,22 +164,21 @@ async function finishPhotoChange(
   return { ok: true };
 }
 
+/** Saves the photo row for a file the browser already put in Blob. */
 export async function uploadSpacePhoto(
   _previous: AdminActionState,
   formData: FormData
 ): Promise<AdminActionState> {
   const spaceId = text(formData, "spaceId", 40);
-  const file = formData.get("photo");
   const [space] = await db
-    .select({ slug: spaces.slug, name: spaces.name })
+    .select({ name: spaces.name })
     .from(spaces)
     .where(eq(spaces.id, spaceId))
     .limit(1)
     .catch(() => []);
   const result = await addPhoto(photoDeps, {
     spaceId,
-    folder: `spaces/${space?.slug ?? "unknown"}`,
-    file: file instanceof File ? file : null,
+    url: text(formData, "url", 1000),
     alt: text(formData, "alt", 200) || space?.name || "",
   });
   return finishPhotoChange(spaceId, result);

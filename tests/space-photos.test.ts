@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   MAX_PHOTO_BYTES,
+  PHOTO_UPLOAD_RULES,
   addPhoto,
+  validatePhotoFile,
   movePhoto,
   moveId,
   removePhoto,
@@ -13,7 +15,7 @@ import {
 } from "../lib/space-photos";
 
 function fakeDeps(options: { admin: boolean; photos: PhotoRow[] }) {
-  const calls = { put: 0, add: 0, remove: 0, setOrder: 0, del: 0 };
+  const calls = { add: 0, remove: 0, setOrder: 0, del: 0 };
   const photos = [...options.photos];
   const deps: PhotoDeps = {
     requireAdmin: async () => {
@@ -35,10 +37,6 @@ function fakeDeps(options: { admin: boolean; photos: PhotoRow[] }) {
       },
     },
     storage: {
-      put: async () => {
-        calls.put++;
-        return "https://x.public.blob.vercel-storage.com/a.jpg";
-      },
       del: async () => {
         calls.del++;
       },
@@ -58,46 +56,47 @@ function file(type: string, size: number): File {
   return f;
 }
 
-const input = (f: File | null) => ({ spaceId: "s", folder: "spaces/s", file: f, alt: "Alt" });
+const URL_OK = "https://x.public.blob.vercel-storage.com/a.jpg";
+const input = { spaceId: "s", url: URL_OK, alt: "Alt" };
 
 describe("upload checks (line 7)", () => {
-  it("saves a jpg, png or webp under 10 MB", async () => {
+  it("accepts a jpg, png or webp under 10 MB", () => {
     for (const type of ["image/jpeg", "image/png", "image/webp"]) {
-      const { deps, calls } = fakeDeps({ admin: true, photos: two });
-      const result = await addPhoto(deps, input(file(type, 1000)));
-      assert.deepEqual(result, { ok: true });
-      assert.equal(calls.add, 1);
+      assert.equal(validatePhotoFile(file(type, 1000)), null);
     }
+    assert.equal(validatePhotoFile(file("image/jpeg", MAX_PHOTO_BYTES)), null);
   });
 
-  it("refuses a file that is not an image and saves nothing", async () => {
-    const { deps, calls } = fakeDeps({ admin: true, photos: two });
-    const result = await addPhoto(deps, input(file("application/pdf", 1000)));
-    assert.equal(result.ok, false);
-    assert.equal(calls.put, 0);
-    assert.equal(calls.add, 0);
+  it("refuses a file that is not an image with a plain message", () => {
+    assert.match(validatePhotoFile(file("application/pdf", 1000)) ?? "", /not a photo/);
   });
 
-  it("refuses a photo over 10 MB and saves nothing", async () => {
-    const { deps, calls } = fakeDeps({ admin: true, photos: two });
-    const result = await addPhoto(deps, input(file("image/jpeg", MAX_PHOTO_BYTES + 1)));
-    assert.equal(result.ok, false);
-    assert.equal(calls.put, 0);
-    assert.equal(calls.add, 0);
+  it("refuses a photo over 10 MB with a plain message", () => {
+    assert.match(validatePhotoFile(file("image/jpeg", MAX_PHOTO_BYTES + 1)) ?? "", /over 10 MB/);
   });
 
-  it("refuses when no file was chosen", async () => {
-    const { deps, calls } = fakeDeps({ admin: true, photos: two });
-    assert.equal((await addPhoto(deps, input(null))).ok, false);
-    assert.equal(calls.add, 0);
+  it("refuses when no file was chosen", () => {
+    assert.notEqual(validatePhotoFile(null), null);
   });
 
-  it("saves nothing when the storage upload fails", async () => {
+  it("the token route allows only jpg, png, webp up to 10 MB", () => {
+    assert.deepEqual(PHOTO_UPLOAD_RULES.allowedContentTypes, [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ]);
+    assert.equal(PHOTO_UPLOAD_RULES.maximumSizeInBytes, 10 * 1024 * 1024);
+  });
+
+  it("saves the photo row from the uploaded url, at the end", async () => {
     const { deps, calls } = fakeDeps({ admin: true, photos: two });
-    deps.storage.put = async () => {
-      throw new Error("blob down");
-    };
-    const result = await addPhoto(deps, input(file("image/jpeg", 1000)));
+    assert.deepEqual(await addPhoto(deps, input), { ok: true });
+    assert.equal(calls.add, 1);
+  });
+
+  it("saves nothing for a url that is not https", async () => {
+    const { deps, calls } = fakeDeps({ admin: true, photos: two });
+    const result = await addPhoto(deps, { ...input, url: "javascript:alert(1)" });
     assert.equal(result.ok, false);
     assert.equal(calls.add, 0);
   });
@@ -124,12 +123,12 @@ describe("admin only (line 9)", () => {
   it("refuses upload, reorder and remove for a visitor who is not admin", async () => {
     const { deps, calls } = fakeDeps({ admin: false, photos: two });
     const results = [
-      await addPhoto(deps, input(file("image/jpeg", 1000))),
+      await addPhoto(deps, input),
       await movePhoto(deps, { spaceId: "s", photoId: "b", direction: "up" }),
       await removePhoto(deps, { spaceId: "s", photoId: "b" }),
     ];
     for (const r of results) assert.equal(r.ok, false);
-    assert.deepEqual(calls, { put: 0, add: 0, remove: 0, setOrder: 0, del: 0 });
+    assert.deepEqual(calls, { add: 0, remove: 0, setOrder: 0, del: 0 });
   });
 });
 

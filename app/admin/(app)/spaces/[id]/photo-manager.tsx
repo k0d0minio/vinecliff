@@ -1,12 +1,14 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useActionState, useRef, useState, useTransition } from "react";
 import { useFormStatus } from "react-dom";
 import Image from "next/image";
+import { upload } from "@vercel/blob/client";
 import { ArrowDown, ArrowUp, Loader2, Trash2, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/app/components/ui/button";
 import { FormError, Input, Label } from "@/app/components/ui/field";
+import { validatePhotoFile } from "@/lib/space-photos";
 import type { AdminActionState } from "../../bookings/actions";
 import {
   moveSpacePhoto,
@@ -31,19 +33,53 @@ function Pending({ children }: { children: React.ReactNode }) {
   );
 }
 
-function UploadForm({ spaceId, spaceName }: { spaceId: string; spaceName: string }) {
+function UploadForm({
+  spaceId,
+  spaceSlug,
+  spaceName,
+}: {
+  spaceId: string;
+  spaceSlug: string;
+  spaceName: string;
+}) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, action] = useActionState<AdminActionState, FormData>(
-    async (previous, formData) => {
-      const next = await uploadSpacePhoto(previous, formData);
-      if (next.ok) formRef.current?.reset();
-      return next;
-    },
-    {}
-  );
+  const [error, setError] = useState<string | undefined>();
+  const [busy, startTransition] = useTransition();
+
+  // The file goes from the browser straight to Blob; only its url reaches the server.
+  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const file = data.get("photo");
+    const refusal = validatePhotoFile(file instanceof File ? file : null);
+    if (refusal || !(file instanceof File)) {
+      setError(refusal ?? undefined);
+      return;
+    }
+    setError(undefined);
+    startTransition(async () => {
+      try {
+        const blob = await upload(`spaces/${spaceSlug}/${file.name}`, file, {
+          access: "public",
+          handleUploadUrl: "/admin/photo-upload",
+          contentType: file.type,
+        });
+        const saved = new FormData();
+        saved.set("spaceId", spaceId);
+        saved.set("url", blob.url);
+        saved.set("alt", String(data.get("alt") ?? ""));
+        const result = await uploadSpacePhoto({}, saved);
+        if (result.ok) formRef.current?.reset();
+        else setError(result.error);
+      } catch {
+        setError("The photo could not be uploaded. Nothing was saved. Please try again.");
+      }
+    });
+  }
+
   return (
-    <form ref={formRef} action={action} className="space-y-3 border-t border-pine-100 pt-5">
-      <input type="hidden" name="spaceId" value={spaceId} />
+    <form ref={formRef} onSubmit={onSubmit} className="space-y-3 border-t border-pine-100 pt-5">
       <div className="space-y-1.5">
         <Label htmlFor="photo">Add a photo (jpg, png or webp, up to 10 MB)</Label>
         <input
@@ -60,12 +96,16 @@ function UploadForm({ spaceId, spaceName }: { spaceId: string; spaceName: string
         <Input id="photo-alt" name="alt" defaultValue={spaceName} maxLength={200} />
       </div>
       <div className="flex items-center gap-3">
-        <Pending>
-          <Upload className="size-4" />
+        <button
+          type="submit"
+          disabled={busy}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+        >
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
           Upload
-        </Pending>
+        </button>
       </div>
-      <FormError message={state.error} />
+      <FormError message={error} />
     </form>
   );
 }
@@ -132,10 +172,12 @@ function AltForm({ spaceId, photo }: { spaceId: string; photo: PhotoItem }) {
 
 export function PhotoManager({
   spaceId,
+  spaceSlug,
   spaceName,
   photos,
 }: {
   spaceId: string;
+  spaceSlug: string;
   spaceName: string;
   photos: PhotoItem[];
 }) {
@@ -178,7 +220,7 @@ export function PhotoManager({
           </li>
         ))}
       </ul>
-      <UploadForm spaceId={spaceId} spaceName={spaceName} />
+      <UploadForm spaceId={spaceId} spaceSlug={spaceSlug} spaceName={spaceName} />
     </div>
   );
 }

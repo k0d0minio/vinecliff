@@ -5,6 +5,13 @@
 export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
+/** What the upload-token route lets the browser send straight to storage. */
+export const PHOTO_UPLOAD_RULES = {
+  allowedContentTypes: [...PHOTO_TYPES],
+  maximumSizeInBytes: MAX_PHOTO_BYTES,
+  addRandomSuffix: true,
+};
+
 export type PhotoFileInfo = { type: string; size: number };
 
 export type PhotoRow = { id: string; url: string; alt: string; position: number };
@@ -53,7 +60,6 @@ export type PhotoDeps = {
   requireAdmin(): Promise<unknown>;
   store: PhotoStore;
   storage: {
-    put(file: File, folder: string): Promise<string>;
     del(url: string): Promise<void>;
   };
 };
@@ -78,16 +84,15 @@ async function guarded(
   }
 }
 
+/** Saves a photo the browser already uploaded to storage (the file never passes through here). */
 export function addPhoto(
   deps: PhotoDeps,
-  input: { spaceId: string; folder: string; file: File | null; alt: string }
+  input: { spaceId: string; url: string; alt: string }
 ): Promise<PhotoResult> {
   return guarded(deps, async () => {
-    const refusal = validatePhotoFile(input.file);
-    if (refusal || !input.file) return { ok: false, error: refusal ?? FAILED };
+    if (!input.url.startsWith("https://")) return { ok: false, error: FAILED };
     const photos = await deps.store.list(input.spaceId);
-    const url = await deps.storage.put(input.file, input.folder);
-    await deps.store.add(input.spaceId, url, input.alt, photos.length);
+    await deps.store.add(input.spaceId, input.url, input.alt, photos.length);
     return { ok: true };
   });
 }

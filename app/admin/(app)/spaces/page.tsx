@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Home, Pencil } from "lucide-react";
-import { getAllSpaces } from "@/lib/db/queries";
+import { getAllSpaces, getPhotosBySpace } from "@/lib/db/queries";
 import { formatMoney } from "@/lib/booking/pricing";
 import { PageHeader, EmptyState } from "../components/page-shell";
 
@@ -10,6 +10,10 @@ export const metadata = { title: "Spaces" };
 
 export default async function SpacesAdminPage() {
   const spaces = await getAllSpaces();
+  // The first photo of each space; the table may be missing before migration 0006.
+  const photos = await getPhotosBySpace(spaces.map((s) => s.id)).catch(
+    () => new Map<string, { url: string }[]>()
+  );
 
   return (
     <div className="space-y-6">
@@ -33,7 +37,7 @@ export default async function SpacesAdminPage() {
                 className="flex flex-wrap items-center gap-4 rounded-2xl border border-pine-100 bg-cream-100 p-4 transition-colors hover:border-pine-400"
               >
                 <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
-                  <Image src={space.image} alt={space.name} fill sizes="96px" className="object-cover" />
+                  <Image src={photos.get(space.id)?.[0]?.url ?? space.image} alt={space.name} fill sizes="96px" className="object-cover" />
                 </div>
                 <div className="min-w-40">
                   <p className="font-medium text-ink">{space.name}</p>

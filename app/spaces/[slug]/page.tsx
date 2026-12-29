@@ -51,7 +51,7 @@ export default async function SpacePage({ params }: Params) {
     getAvailabilityData(today, window.lastEnd),
     getCancellationPolicy(),
     getActiveSpaces(),
-    getSpacePhotos(space.id),
+    getSpacePhotos(space.id).catch(() => []),
   ]);
   const hero = photos[0] ?? { url: space.image, alt: space.name };
   const morePhotos = photos.slice(1);
