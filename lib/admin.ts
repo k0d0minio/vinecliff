@@ -82,3 +82,9 @@ export function activeAdminNav(pathname: string): AdminNavItem | undefined {
       : pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
 }
+
+/** Public sections whose content is still a placeholder. Shown on the admin dashboard only. */
+export const placeholderSections = [
+  { href: "/events", label: "Events" },
+  { href: "/around-us", label: "Around us" },
+];

@@ -6,7 +6,7 @@ import {
   Inbox,
   Landmark,
 } from "lucide-react";
-import { adminNav } from "@/lib/admin";
+import { adminNav, placeholderSections } from "@/lib/admin";
 import { getDashboardData } from "@/lib/db/queries";
 import { formatDayMonth, formatMonth, todayAtEstate } from "@/lib/booking/dates";
 import { formatMoney } from "@/lib/booking/pricing";
@@ -152,6 +152,19 @@ export default async function AdminDashboardPage() {
           )}
         </Card>
       </div>
+
+      <Card>
+        <h2 className="font-display text-lg text-ink">Placeholder pages</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {placeholderSections.map((p) => (
+            <li key={p.href}>
+              <Link href={p.href} className="font-medium text-pine-700 hover:text-amber">
+                {p.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-stone">Manage</h2>
