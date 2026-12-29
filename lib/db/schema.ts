@@ -117,6 +117,32 @@ export type Space = typeof spaces.$inferSelect;
 export type NewSpace = typeof spaces.$inferInsert;
 
 // ---------------------------------------------------------------------------
+// Space photos — the photos of each space, in display order (position 0 is the
+// hero). Files live in Vercel Blob; `url` is the public Blob URL, or a path
+// under /public for photos copied in from the old `spaces.image` column.
+// ---------------------------------------------------------------------------
+
+export const spacePhotos = pgTable(
+  "space_photos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    spaceId: uuid("space_id")
+      .notNull()
+      .references(() => spaces.id, { onDelete: "cascade" }),
+    url: text("url").notNull(),
+    alt: text("alt").notNull(),
+    position: integer("position").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("space_photos_space_position_idx").on(t.spaceId, t.position)]
+);
+
+export type SpacePhoto = typeof spacePhotos.$inferSelect;
+export type NewSpacePhoto = typeof spacePhotos.$inferInsert;
+
+// ---------------------------------------------------------------------------
 // Guests — one row per person, deduplicated by email. Doubles as a lightweight
 // CRM (notes, booking history via the bookings relation).
 // ---------------------------------------------------------------------------

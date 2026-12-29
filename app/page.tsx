@@ -6,7 +6,7 @@ import { Spaces } from "./sections/spaces";
 import { Gallery } from "./sections/gallery";
 import { Location } from "./sections/location";
 import { BookingCta } from "./sections/booking-cta";
-import { getActiveSpaces } from "@/lib/db/queries";
+import { getActiveSpaces, getPhotosBySpace } from "@/lib/db/queries";
 import { fallbackSpaceCards, toSpaceCard, type SpaceCardData } from "@/lib/spaces";
 
 // Refresh the landing page every few minutes so admin edits to spaces and
@@ -19,7 +19,10 @@ export const revalidate = 300;
 async function loadSpaceCards(): Promise<SpaceCardData[]> {
   try {
     const rows = await getActiveSpaces();
-    if (rows.length > 0) return rows.map(toSpaceCard);
+    if (rows.length > 0) {
+      const photos = await getPhotosBySpace(rows.map((r) => r.id));
+      return rows.map((r) => toSpaceCard(r, photos.get(r.id)));
+    }
   } catch (error) {
     console.error("Falling back to static space content:", error);
   }

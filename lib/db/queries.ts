@@ -1,17 +1,19 @@
 // Shared data-access helpers for the booking platform (server-only).
-import { and, asc, desc, eq, gt, gte, ilike, lt, lte, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, ilike, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import {
   blackouts,
   bookings,
   enquiries,
   guests,
+  spacePhotos,
   spaces,
   type Blackout,
   type Booking,
   type Enquiry,
   type Guest,
   type Space,
+  type SpacePhoto,
 } from "@/lib/db/schema";
 import { addDays, addMonths, type ISODate } from "@/lib/booking/dates";
 import type {
@@ -348,4 +350,27 @@ export async function getDashboardData(today: ISODate): Promise<DashboardData> {
     pendingRequests,
     monthLabel: monthStart,
   };
+}
+
+/** Photos of the given spaces in display order, keyed by space id. */
+export async function getPhotosBySpace(
+  spaceIds: string[]
+): Promise<Map<string, SpacePhoto[]>> {
+  const map = new Map<string, SpacePhoto[]>();
+  if (spaceIds.length === 0) return map;
+  const rows = await db
+    .select()
+    .from(spacePhotos)
+    .where(inArray(spacePhotos.spaceId, spaceIds))
+    .orderBy(asc(spacePhotos.position), asc(spacePhotos.createdAt));
+  for (const row of rows) {
+    const list = map.get(row.spaceId) ?? [];
+    list.push(row);
+    map.set(row.spaceId, list);
+  }
+  return map;
+}
+
+export async function getSpacePhotos(spaceId: string): Promise<SpacePhoto[]> {
+  return (await getPhotosBySpace([spaceId])).get(spaceId) ?? [];
 }
