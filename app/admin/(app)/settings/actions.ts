@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { getAdminAccount, requireAdmin } from "@/lib/auth/require-admin";
@@ -16,6 +16,14 @@ import {
   authSecret,
   createSessionToken,
 } from "@/lib/auth/session";
+import {
+  EMAIL_PATTERN,
+  PENDING_PASSWORD_HASH,
+  checkRemoveAdmin,
+  createInvite,
+  validateNewAdmin,
+} from "@/lib/auth/admins";
+import { adminInviteEmail, sendEmail } from "@/lib/email";
 import { SETTING_KEYS, setSetting } from "@/lib/settings";
 import type { AdminActionState } from "../bookings/actions";
 
@@ -80,8 +88,6 @@ export async function changeOwnPassword(
   }
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 // Saves only the notification email.
 export async function saveNotifyEmail(
   _previous: AdminActionState,
@@ -122,6 +128,108 @@ export async function saveCancellationPolicy(
     return { ok: true };
   } catch (error) {
     console.error("Cancellation policy save failed:", error);
+    return { error: "Could not save — please try again." };
+  }
+}
+
+// Adds an admin and mails them a single-use link to set their own password.
+export async function addAdmin(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  try {
+    await requireAdmin();
+    const existing = await db.select({ email: users.email }).from(users);
+    const checked = validateNewAdmin(
+      {
+        firstName: field(formData, "firstName"),
+        lastName: field(formData, "lastName"),
+        email: field(formData, "email"),
+      },
+      existing.map((row) => row.email)
+    );
+    if (!checked.ok) return { error: checked.error };
+
+    const invite = createInvite();
+    // The unique email index settles a race between two adds of one email.
+    const inserted = await db
+      .insert(users)
+      .values({
+        ...checked.admin,
+        passwordHash: PENDING_PASSWORD_HASH,
+        inviteTokenHash: invite.tokenHash,
+        inviteExpiresAt: invite.expiresAt,
+      })
+      .onConflictDoNothing({ target: users.email })
+      .returning({ id: users.id });
+    if (!inserted.length) return { error: "That email is already an admin." };
+
+    await sendEmail({
+      to: checked.admin.email,
+      ...adminInviteEmail({ firstName: checked.admin.firstName, token: invite.token }),
+    });
+
+    revalidatePath("/admin/settings");
+    return { ok: true };
+  } catch {
+    // Log no error object: a failed query can carry its parameters.
+    console.error("Adding an admin failed.");
+    return { error: "Could not add the admin — please try again." };
+  }
+}
+
+// Removes an admin by deleting the row: their session no longer finds an
+// account (see getAdminAccount), so every /admin page sends them to login.
+export async function removeAdmin(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  try {
+    const actorId = await requireAdmin();
+    const rows = await db.select({ id: users.id }).from(users).orderBy(asc(users.createdAt));
+    const check = checkRemoveAdmin({
+      targetId: field(formData, "id"),
+      actorId,
+      adminCount: rows.length,
+    });
+    if (!check.ok) return { error: check.error };
+
+    await db.delete(users).where(eq(users.id, field(formData, "id")));
+
+    revalidatePath("/admin/settings");
+    return { ok: true };
+  } catch {
+    console.error("Removing an admin failed.");
+    return { error: "Could not remove the admin — please try again." };
+  }
+}
+
+// Saves the signed-in admin's own alert address and on/off.
+export async function saveOwnAlerts(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  try {
+    const id = await requireAdmin();
+    const alertEmail = field(formData, "alertEmail").trim().slice(0, 200);
+    const alertsOn = formData.get("alertsOn") === "on";
+
+    if (alertEmail && !EMAIL_PATTERN.test(alertEmail)) {
+      return { error: "The alert email doesn't look right." };
+    }
+    if (alertsOn && !alertEmail) {
+      return { error: "Enter an alert email to turn alerts on." };
+    }
+
+    await db
+      .update(users)
+      .set({ alertEmail: alertEmail || null, alertsOn, updatedAt: new Date() })
+      .where(eq(users.id, id));
+
+    revalidatePath("/admin/settings");
+    return { ok: true };
+  } catch {
+    console.error("Alert settings save failed.");
     return { error: "Could not save — please try again." };
   }
 }

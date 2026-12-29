@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { enquiries } from "@/lib/db/schema";
 import { getSpaceBySlug } from "@/lib/db/queries";
-import { getNotifyEmail } from "@/lib/settings";
-import { ownerNewEnquiryEmail, sendEmail } from "@/lib/email";
+import { sendOwnerEmail } from "@/lib/settings";
+import { ownerNewEnquiryEmail } from "@/lib/email";
 
 export type EnquiryFormState = { error?: string; sent?: boolean };
 
@@ -46,8 +46,7 @@ export async function submitEnquiry(
       message,
     });
 
-    await sendEmail({
-      to: await getNotifyEmail(),
+    await sendOwnerEmail({
       replyTo: email,
       ...ownerNewEnquiryEmail({
         name,

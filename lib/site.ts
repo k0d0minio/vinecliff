@@ -7,7 +7,7 @@ export const site = {
     "Weekly, weekend and event rentals across a farmhouse, carriage house and barn — each over 170 years old — perched on the cliffs above Lake Erie in New York wine country.",
   phone: "+1 415-200-9142",
   phoneHref: "tel:+14152009142",
-  email: "hello@vinecliff.com",
+  email: "info@vinecliffvineyard.com",
   address: {
     line1: "6153 Rte. 5",
     city: "Brocton",
@@ -18,7 +18,7 @@ export const site = {
   },
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=6153+Rte.+5+Brocton+NY+14716",
-  url: "https://vinecliff.vercel.app",
+  url: "https://www.vinecliffvineyard.com",
 } as const;
 
 export const houseRules =
