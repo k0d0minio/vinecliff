@@ -113,31 +113,31 @@ type BookingSeed = {
 
 const BOOKINGS: BookingSeed[] = [
   // ---- Past, completed & paid (history + guests CRM + "past" tab) ----------
-  { slug: "farmhouse", guestKey: "harper", status: "approved", startOffset: -90, nights: 7, partySize: 8, guestMessage: "Our annual family week — can't wait to be back on the porch.", paymentStatus: "paid", source: "website", leadDays: 60, adminNotes: "Lovely as always. Left the place spotless." },
+  { slug: "farmhouse-side-two", guestKey: "harper", status: "approved", startOffset: -90, nights: 7, partySize: 8, guestMessage: "Our annual family week — can't wait to be back on the porch.", paymentStatus: "paid", source: "website", leadDays: 60, adminNotes: "Lovely as always. Left the place spotless." },
   { slug: "carriage-house", guestKey: "okafor", status: "approved", startOffset: -60, nights: 5, partySize: 2, guestMessage: "Celebrating our anniversary.", paymentStatus: "paid", source: "website", leadDays: 40 },
   { slug: "barn", guestKey: "bianchi", status: "approved", startOffset: -45, nights: 3, partySize: 120, eventType: "Wedding", guestMessage: "Saturday ceremony, Friday setup, Sunday teardown. ~120 guests.", paymentStatus: "paid", source: "email", leadDays: 210, adminNotes: "Beautiful wedding. Caterer used the north lawn." },
-  { slug: "farmhouse", guestKey: "nguyen", status: "approved", startOffset: -30, nights: 5, partySize: 3, guestMessage: "Quiet writing retreat.", paymentStatus: "paid", source: "website", leadDays: 25 },
+  { slug: "farmhouse-side-one", guestKey: "nguyen", status: "approved", startOffset: -30, nights: 5, partySize: 3, guestMessage: "Quiet writing retreat.", paymentStatus: "paid", source: "website", leadDays: 25 },
 
   // ---- Upcoming, confirmed (block the calendar + dashboard arrivals) --------
   { slug: "carriage-house", guestKey: "schneider", status: "approved", startOffset: 10, nights: 4, partySize: 2, guestMessage: "First visit — so excited!", paymentStatus: "deposit_paid", source: "website", leadDays: 20 },
-  { slug: "farmhouse", guestKey: "delgado", status: "approved", startOffset: 20, nights: 7, partySize: 9, guestMessage: "Full week for the extended family.", paymentStatus: "deposit_paid", source: "website", leadDays: 45 },
+  { slug: "farmhouse-side-two", guestKey: "delgado", status: "approved", startOffset: 20, nights: 7, partySize: 8, guestMessage: "Full week for the extended family.", paymentStatus: "deposit_paid", source: "website", leadDays: 45 },
   { slug: "estate", guestKey: "romano", status: "approved", startOffset: 45, nights: 3, partySize: 140, eventType: "Wedding", guestMessage: "Whole-estate wedding weekend, roughly 140 guests. Party staying in the houses.", paymentStatus: "deposit_paid", source: "email", leadDays: 160, adminNotes: "Deposit in. Final headcount due 30 days out." },
   { slug: "barn", guestKey: "kowalski", status: "approved", startOffset: 80, nights: 2, partySize: 90, eventType: "Reunion", guestMessage: "Kowalski family reunion — hog roast on the Saturday.", paymentStatus: "deposit_paid", source: "phone", leadDays: 120 },
-  { slug: "farmhouse", guestKey: "harper", status: "approved", startOffset: 95, nights: 5, partySize: 8, guestMessage: "Booking our usual again for the autumn.", paymentStatus: "unpaid", source: "website", leadDays: 30, adminNotes: "Repeat guest — invoice sent, deposit pending." },
+  { slug: "farmhouse-side-two", guestKey: "harper", status: "approved", startOffset: 95, nights: 5, partySize: 8, guestMessage: "Booking our usual again for the autumn.", paymentStatus: "unpaid", source: "website", leadDays: 30, adminNotes: "Repeat guest — invoice sent, deposit pending." },
   { slug: "carriage-house", guestKey: "okafor", status: "approved", startOffset: 95, nights: 4, partySize: 2, paymentStatus: "unpaid", source: "website", leadDays: 28 },
 
   // ---- Pending requests (the admin inbox / dashboard "needs a decision") ----
-  { slug: "farmhouse", guestKey: "patel", status: "pending", startOffset: 35, nights: 5, partySize: 6, guestMessage: "Hoping for a long weekend with friends — flexible by a day or two.", source: "website", leadDays: 12 },
+  { slug: "farmhouse-side-two", guestKey: "patel", status: "pending", startOffset: 35, nights: 5, partySize: 6, guestMessage: "Hoping for a long weekend with friends — flexible by a day or two.", source: "website", leadDays: 12 },
   { slug: "carriage-house", guestKey: "fitzgerald", status: "pending", startOffset: 30, nights: 3, partySize: 2, guestMessage: "Is the porch room available these dates?", source: "website", leadDays: 8 },
   { slug: "estate", guestKey: "morales", status: "pending", startOffset: 120, nights: 4, partySize: 130, eventType: "Wedding", guestMessage: "Considering Vine Cliff for our wedding — would love to visit.", source: "website", leadDays: 5 },
   { slug: "barn", guestKey: "andersson", status: "pending", startOffset: 150, nights: 2, partySize: 70, eventType: "Birthday or celebration", guestMessage: "50th birthday party — evening reception with a band.", source: "website", leadDays: 4 },
-  { slug: "farmhouse", guestKey: "thompson", status: "pending", startOffset: 6, nights: 3, partySize: 5, guestMessage: "Last-minute I know! Any chance for this coming weekend?", source: "phone", leadDays: 1 },
+  { slug: "farmhouse-side-one", guestKey: "thompson", status: "pending", startOffset: 6, nights: 3, partySize: 5, guestMessage: "Last-minute I know! Any chance for this coming weekend?", source: "phone", leadDays: 1 },
 
   // ---- Declined (archive tab) ----------------------------------------------
   { slug: "barn", guestKey: "walsh", status: "declined", startOffset: 45, nights: 3, partySize: 100, eventType: "Wedding", guestMessage: "Hoping for that weekend in particular.", decisionNote: "So sorry — the estate is already booked for a wedding that weekend. We'd love to host you on another date.", source: "website", leadDays: 20 },
 
   // ---- Cancelled (archive tab) ---------------------------------------------
-  { slug: "farmhouse", guestKey: "carter", status: "cancelled", startOffset: 55, nights: 5, partySize: 7, eventType: undefined, guestMessage: "Team offsite for the week.", adminNotes: "Guest cancelled — offsite postponed to next quarter. Deposit refunded.", paymentStatus: "refunded", source: "website", leadDays: 35 },
+  { slug: "farmhouse-side-two", guestKey: "carter", status: "cancelled", startOffset: 55, nights: 5, partySize: 7, eventType: undefined, guestMessage: "Team offsite for the week.", adminNotes: "Guest cancelled — offsite postponed to next quarter. Deposit refunded.", paymentStatus: "refunded", source: "website", leadDays: 35 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -154,7 +154,7 @@ type BlackoutSeed = {
 
 const BLACKOUTS: BlackoutSeed[] = [
   { slug: "carriage-house", startOffset: 5, nights: 3, reason: "Owner's family visiting (demo)" },
-  { slug: "farmhouse", startOffset: 130, nights: 4, reason: "Porch restoration (demo)" },
+  { slug: "farmhouse-side-one", startOffset: 130, nights: 4, reason: "Porch restoration (demo)" },
   { slug: "barn", startOffset: 170, nights: 2, reason: "Annual barn inspection (demo)" },
   { slug: null, startOffset: 210, nights: 45, reason: "Estate winterized for the season (demo)" },
 ];
@@ -178,7 +178,7 @@ type EnquirySeed = {
 
 const ENQUIRIES: EnquirySeed[] = [
   { guestKey: "romano", slug: "barn", message: "Do you host winter weddings? Curious about heating in the barn.", status: "new", createdOffset: -3 },
-  { guestKey: "walsh", slug: "farmhouse", message: "What's the largest group the farmhouse comfortably sleeps?", status: "new", createdOffset: -1 },
+  { guestKey: "walsh", slug: "farmhouse-side-two", message: "What's the largest group the main house comfortably sleeps?", status: "new", createdOffset: -1 },
   { guestKey: "schneider", slug: "carriage-house", message: "Is early check-in ever possible? Arriving mid-morning.", status: "replied", createdOffset: -9 },
   { guestKey: "morales", slug: "estate", message: "We'd love to tour the estate for our wedding before committing.", status: "converted", linkToBookingOfGuest: "morales", createdOffset: -6 },
   { guestKey: "delgado", message: "General question — do you allow well-behaved dogs?", status: "replied", createdOffset: -18 },
@@ -215,7 +215,7 @@ async function seed(): Promise<void> {
   // Space lookup by slug — the four spaces come from migration 0003.
   const spaceRows = await db.select().from(spaces);
   const bySlug = new Map(spaceRows.map((s) => [s.slug, s]));
-  const need = ["farmhouse", "carriage-house", "barn", "estate"];
+  const need = ["farmhouse-side-one", "farmhouse-side-two", "carriage-house", "barn", "estate"];
   const missing = need.filter((slug) => !bySlug.has(slug));
   if (missing.length) {
     throw new Error(
