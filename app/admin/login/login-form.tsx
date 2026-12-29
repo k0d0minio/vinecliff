@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Lock, Mail, AlertCircle, Loader2 } from "lucide-react";
@@ -88,6 +89,15 @@ export function LoginForm({ from }: { from?: string }) {
       ) : null}
 
       <SubmitButton />
+
+      <p className="text-center text-sm">
+        <Link
+          href="/admin/forgot-password"
+          className="text-ink-soft underline underline-offset-4 hover:text-ink"
+        >
+          Forgot your password?
+        </Link>
+      </p>
     </form>
   );
 }
