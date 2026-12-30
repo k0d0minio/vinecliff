@@ -53,7 +53,7 @@ export default function HeritagePage() {
       <Nav />
       <main>
         <div className="mx-auto w-full max-w-6xl px-5 pt-16 min-[900px]:pt-[4.5rem] sm:px-8">
-          <p className="pt-4 pb-11 text-sm text-stone">
+          <p className="pt-4 pb-8 text-sm text-stone">
             <Link href="/history" className="text-blue underline">
               History
             </Link>{" "}
@@ -61,7 +61,7 @@ export default function HeritagePage() {
           </p>
         </div>
 
-        <section className="py-12">
+        <section className="pt-12 pb-16">
           <div className="mx-auto grid w-full max-w-6xl items-start gap-6 px-5 sm:px-8 md:grid-cols-[3fr_2fr]">
             <div className="max-w-2xl space-y-4">
               <p className="eyebrow text-blue">Heritage · The marker, talks and visits</p>
@@ -129,15 +129,10 @@ export default function HeritagePage() {
                 <Cite n={3} />
               </p>
               <h3 className="pt-2 text-xl font-semibold">Where this comes from</h3>
-              <ol className="list-none space-y-2 p-0 text-sm text-stone">
+              <ol className="list-decimal space-y-2 pl-6 text-sm text-stone">
                 {markerSources.map((s) => (
-                  <li
-                    key={s.id}
-                    id={`source-${s.id}`}
-                    className="scroll-mt-24 grid grid-cols-[2rem_1fr] gap-1"
-                  >
-                    <span>{s.id}.</span>
-                    <span>{s.citation}</span>
+                  <li key={s.id} id={`source-${s.id}`} className="scroll-mt-24">
+                    {s.citation}
                   </li>
                 ))}
               </ol>
