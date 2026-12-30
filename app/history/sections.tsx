@@ -323,13 +323,21 @@ export function HistoryToday() {
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <Link
-                href="/#spaces"
-                className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-8")}
-              >
-                Explore the spaces
-                <ArrowRight className="size-4" />
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/#spaces"
+                  className={buttonVariants({ variant: "primary", size: "md" })}
+                >
+                  Explore the spaces
+                  <ArrowRight className="size-4" />
+                </Link>
+                <Link
+                  href="/history/heritage"
+                  className={buttonVariants({ variant: "outline", size: "md" })}
+                >
+                  Heritage: the marker, talks and visits
+                </Link>
+              </div>
             </Reveal>
           </div>
         </div>

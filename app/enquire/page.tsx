@@ -4,6 +4,7 @@ import { Nav } from "@/app/components/nav";
 import { Footer } from "@/app/components/footer";
 import { site } from "@/lib/site";
 import { getActiveSpaces } from "@/lib/db/queries";
+import { toEnquiryTopic } from "@/lib/enquiry-topic";
 import { EnquiryForm } from "./enquiry-form";
 
 export const dynamic = "force-dynamic";
@@ -15,10 +16,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/enquire" },
 };
 
-type Props = { searchParams: Promise<{ space?: string }> };
+type Props = { searchParams: Promise<{ space?: string; about?: string }> };
 
 export default async function EnquirePage({ searchParams }: Props) {
-  const { space: defaultSpace } = await searchParams;
+  const { space: defaultSpace, about } = await searchParams;
   let spaceOptions: Array<{ slug: string; name: string }> = [];
   try {
     spaceOptions = (await getActiveSpaces()).map((s) => ({
@@ -47,7 +48,9 @@ export default async function EnquirePage({ searchParams }: Props) {
         </section>
 
         <section className="mx-auto w-full max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
-          <EnquiryForm spaceOptions={spaceOptions} defaultSpace={defaultSpace} />
+          <EnquiryForm spaceOptions={spaceOptions} defaultSpace={defaultSpace}
+            defaultTopic={toEnquiryTopic(about)}
+          />
           <p className="mt-8 text-center text-sm text-blue-900">
             Rather talk?{" "}
             <a

@@ -6,6 +6,7 @@ import { enquiries } from "@/lib/db/schema";
 import { getSpaceBySlug } from "@/lib/db/queries";
 import { sendOwnerEmail } from "@/lib/settings";
 import { ownerNewEnquiryEmail } from "@/lib/email";
+import { toEnquiryTopic } from "@/lib/enquiry-topic";
 
 export type EnquiryFormState = { error?: string; sent?: boolean };
 
@@ -26,6 +27,7 @@ export async function submitEnquiry(
   const phone = cleanText(formData.get("phone"), 40);
   const spaceSlug = cleanText(formData.get("space"), 100);
   const message = cleanText(formData.get("message"), 4000);
+  const topic = toEnquiryTopic(formData.get("topic"));
 
   if (!name) return { error: "Please tell us your name." };
   if (!EMAIL_PATTERN.test(email)) {
@@ -44,6 +46,7 @@ export async function submitEnquiry(
       phone: phone || null,
       spaceId: space?.id ?? null,
       message,
+      topic,
     });
 
     await sendOwnerEmail({
@@ -54,6 +57,7 @@ export async function submitEnquiry(
         phone: phone || null,
         spaceName: space?.name ?? null,
         message,
+        topic,
       }),
     });
   } catch (error) {

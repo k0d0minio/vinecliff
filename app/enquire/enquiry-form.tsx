@@ -7,6 +7,7 @@ import { Loader2, MailCheck, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/app/components/ui/button";
 import { FormError, Input, Label, Select, Textarea } from "@/app/components/ui/field";
+import type { EnquiryTopic } from "@/lib/enquiry-topic";
 import { submitEnquiry, type EnquiryFormState } from "./actions";
 
 function SubmitButton() {
@@ -35,9 +36,11 @@ function SubmitButton() {
 export function EnquiryForm({
   spaceOptions,
   defaultSpace,
+  defaultTopic = "general",
 }: {
   spaceOptions: Array<{ slug: string; name: string }>;
   defaultSpace?: string;
+  defaultTopic?: EnquiryTopic;
 }) {
   const [state, formAction] = useActionState<EnquiryFormState, FormData>(
     submitEnquiry,
@@ -82,6 +85,13 @@ export function EnquiryForm({
             <Label htmlFor="email">Email</Label>
             <Input id="email" name="email" type="email" autoComplete="email" required maxLength={200} />
           </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="topic">What is it about?</Label>
+          <Select id="topic" name="topic" defaultValue={defaultTopic}>
+            <option value="general">The estate in general</option>
+            <option value="heritage">A talk or a visit (heritage)</option>
+          </Select>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">

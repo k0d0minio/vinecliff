@@ -328,6 +328,10 @@ export const enquiries = pgTable(
       onDelete: "set null",
     }),
     message: text("message").notNull(),
+    /** What the enquiry is about: the general form, or a heritage talk or visit. */
+    topic: text("topic", { enum: ["general", "heritage"] })
+      .notNull()
+      .default("general"),
     status: enquiryStatus("status").notNull().default("new"),
     /** Set when the enquiry is converted into a booking. */
     bookingId: uuid("booking_id").references(() => bookings.id, {
