@@ -10,7 +10,7 @@ export const metadata = { title: "Spaces" };
 
 export default async function SpacesAdminPage() {
   const spaces = await getAllSpaces();
-  // The first photo of each space; the table may be missing before migration 0006.
+  // The first photo of each space; the table may be missing before migration 0008.
   const photos = await getPhotosBySpace(spaces.map((s) => s.id)).catch(
     () => new Map<string, { url: string }[]>()
   );

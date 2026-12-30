@@ -19,7 +19,7 @@ export default async function SpaceEditPage({ params }: Props) {
 
   const photos = await getSpacePhotos(space.id).catch(() => []);
 
-  // Before migration 0006 the table is missing: show the space's own image.
+  // Before migration 0008 the table is missing: show the space's own image.
   const photoItems =
     photos.length > 0
       ? photos.map((p) => ({ id: p.id, url: p.url, alt: p.alt }))

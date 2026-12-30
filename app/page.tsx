@@ -21,7 +21,7 @@ async function loadSpaceCards(): Promise<SpaceCardData[]> {
   try {
     const rows = await getActiveSpaces();
     if (rows.length > 0) {
-      // The photos table may be missing before migration 0006: use each space's own image.
+      // The photos table may be missing before migration 0008: use each space's own image.
       const photos = await getPhotosBySpace(rows.map((r) => r.id)).catch(
         () => new Map<string, SpacePhoto[]>()
       );

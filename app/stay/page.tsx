@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 async function loadSpaceCards(): Promise<SpaceCardData[]> {
   try {
     const rows = await getActiveSpaces();
-    if (rows.length > 0) return rows.map(toSpaceCard);
+    if (rows.length > 0) return rows.map((row) => toSpaceCard(row));
   } catch (error) {
     console.error("Falling back to static space content:", error);
   }
