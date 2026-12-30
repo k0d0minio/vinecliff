@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { asc, eq } from "drizzle-orm";
-import { del } from "@vercel/blob";
 import { db } from "@/lib/db";
 import { spacePhotos, spaces } from "@/lib/db/schema";
 import { requireAdmin } from "@/lib/auth/require-admin";
@@ -142,9 +141,6 @@ const photoDeps: PhotoDeps = {
     remove: async (photoId) => {
       await db.delete(spacePhotos).where(eq(spacePhotos.id, photoId));
     },
-  },
-  storage: {
-    del: (url) => del(url, { token: process.env.BLOB_READ_WRITE_TOKEN }),
   },
 };
 

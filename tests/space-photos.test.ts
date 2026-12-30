@@ -15,7 +15,7 @@ import {
 } from "../lib/space-photos";
 
 function fakeDeps(options: { admin: boolean; photos: PhotoRow[] }) {
-  const calls = { add: 0, remove: 0, setOrder: 0, del: 0 };
+  const calls = { add: 0, remove: 0, setOrder: 0 };
   const photos = [...options.photos];
   const deps: PhotoDeps = {
     requireAdmin: async () => {
@@ -34,11 +34,6 @@ function fakeDeps(options: { admin: boolean; photos: PhotoRow[] }) {
       remove: async (id) => {
         calls.remove++;
         photos.splice(photos.findIndex((p) => p.id === id), 1);
-      },
-    },
-    storage: {
-      del: async () => {
-        calls.del++;
       },
     },
   };
@@ -108,7 +103,6 @@ describe("last photo (line 8)", () => {
     const result = await removePhoto(deps, { spaceId: "s", photoId: "a" });
     assert.equal(result.ok, false);
     assert.equal(calls.remove, 0);
-    assert.equal(calls.del, 0);
   });
 
   it("removes one of several photos", async () => {
@@ -128,7 +122,7 @@ describe("admin only (line 9)", () => {
       await removePhoto(deps, { spaceId: "s", photoId: "b" }),
     ];
     for (const r of results) assert.equal(r.ok, false);
-    assert.deepEqual(calls, { add: 0, remove: 0, setOrder: 0, del: 0 });
+    assert.deepEqual(calls, { add: 0, remove: 0, setOrder: 0 });
   });
 });
 

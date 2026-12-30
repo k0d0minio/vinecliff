@@ -59,9 +59,6 @@ export type PhotoDeps = {
   /** Throws when the caller is not a signed-in admin. */
   requireAdmin(): Promise<unknown>;
   store: PhotoStore;
-  storage: {
-    del(url: string): Promise<void>;
-  };
 };
 
 const NOT_ADMIN = "Please sign in as admin to change photos.";
@@ -123,7 +120,6 @@ export function removePhoto(
       input.spaceId,
       photos.filter((p) => p.id !== photo.id).map((p) => p.id)
     );
-    await deps.storage.del(photo.url).catch(() => undefined);
     return { ok: true };
   });
 }
