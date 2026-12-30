@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarPlus, ExternalLink } from "lucide-react";
-import { getSpaceById } from "@/lib/db/queries";
+import { getSpaceById, getSpacePhotos } from "@/lib/db/queries";
 import { siteBaseUrl } from "@/lib/email";
 import { PageHeader, Card } from "../../components/page-shell";
+import { PhotoManager } from "./photo-manager";
 import { SpaceForm, type SpaceFormData } from "./space-form";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,14 @@ export default async function SpaceEditPage({ params }: Props) {
   const space = await getSpaceById(id).catch(() => null);
   if (!space) notFound();
 
+  const photos = await getSpacePhotos(space.id).catch(() => []);
+
+  // Before migration 0008 the table is missing: show the space's own image.
+  const photoItems =
+    photos.length > 0
+      ? photos.map((p) => ({ id: p.id, url: p.url, alt: p.alt }))
+      : [{ id: "image", url: space.image, alt: space.name, readOnly: true }];
+
   const formData: SpaceFormData = {
     id: space.id,
     name: space.name,
@@ -23,7 +32,6 @@ export default async function SpaceEditPage({ params }: Props) {
     age: space.age,
     blurb: space.blurb,
     description: space.description,
-    image: space.image,
     features: space.features,
     isEvent: space.isEvent,
     blocksEstate: space.blocksEstate,
@@ -66,6 +74,15 @@ export default async function SpaceEditPage({ params }: Props) {
           </a>
         }
       />
+
+      <Card>
+        <PhotoManager
+          spaceId={space.id}
+          spaceSlug={space.slug}
+          spaceName={space.name}
+          photos={photoItems}
+        />
+      </Card>
 
       <Card>
         <SpaceForm space={formData} />

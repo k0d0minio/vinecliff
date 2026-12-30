@@ -57,6 +57,13 @@
       "when": 1798560100000,
       "tag": "0007_oliphant_harris_prices",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798629723514,
+      "tag": "0008_space_photos",
+      "breakpoints": true
     }
   ]
 }

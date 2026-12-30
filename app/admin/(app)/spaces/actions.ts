@@ -1,11 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { spaces } from "@/lib/db/schema";
+import { spacePhotos, spaces } from "@/lib/db/schema";
 import { requireAdmin } from "@/lib/auth/require-admin";
-import { SPACE_IMAGES } from "@/lib/space-images";
+import {
+  addPhoto,
+  changeAlt,
+  movePhoto,
+  removePhoto,
+  type PhotoDeps,
+  type PhotoResult,
+} from "@/lib/space-photos";
 import type { AdminActionState } from "../bookings/actions";
 
 function text(formData: FormData, name: string, maxLength = 4000): string {
@@ -47,9 +54,6 @@ export async function updateSpace(
       return { error: "Name, tagline, heritage note, summary and description are all needed." };
     }
 
-    const imageRaw = text(formData, "image", 200);
-    const image = SPACE_IMAGES.includes(imageRaw) ? imageRaw : existing.image;
-
     const features = text(formData, "features", 2000)
       .split("\n")
       .map((f) => f.trim())
@@ -71,7 +75,6 @@ export async function updateSpace(
         age,
         blurb,
         description,
-        image,
         features,
         nightlyRateCents,
         weeklyRateCents,
@@ -96,6 +99,7 @@ export async function updateSpace(
 
     // The landing page is statically revalidated; space pages are dynamic.
     revalidatePath("/");
+    revalidatePath(`/spaces/${existing.slug}`);
     revalidatePath("/admin/spaces");
     revalidatePath(`/admin/spaces/${id}`);
     return { ok: true };
@@ -103,4 +107,112 @@ export async function updateSpace(
     console.error("Space update failed:", error);
     return { error: "Could not save the space — please try again." };
   }
+}
+
+// ---------------------------------------------------------------------------
+// Photos
+// ---------------------------------------------------------------------------
+
+const photoDeps: PhotoDeps = {
+  requireAdmin,
+  store: {
+    list: (spaceId) =>
+      db
+        .select({
+          id: spacePhotos.id,
+          url: spacePhotos.url,
+          alt: spacePhotos.alt,
+          position: spacePhotos.position,
+        })
+        .from(spacePhotos)
+        .where(eq(spacePhotos.spaceId, spaceId))
+        .orderBy(asc(spacePhotos.position), asc(spacePhotos.createdAt)),
+    add: async (spaceId, url, alt, position) => {
+      await db.insert(spacePhotos).values({ spaceId, url, alt, position });
+    },
+    setOrder: async (_spaceId, ids) => {
+      for (const [position, id] of ids.entries()) {
+        await db.update(spacePhotos).set({ position }).where(eq(spacePhotos.id, id));
+      }
+    },
+    setAlt: async (photoId, alt) => {
+      await db.update(spacePhotos).set({ alt }).where(eq(spacePhotos.id, photoId));
+    },
+    remove: async (photoId) => {
+      await db.delete(spacePhotos).where(eq(spacePhotos.id, photoId));
+    },
+  },
+};
+
+async function finishPhotoChange(
+  spaceId: string,
+  result: PhotoResult
+): Promise<AdminActionState> {
+  if (!result.ok) return { error: result.error };
+  const [space] = await db
+    .select({ slug: spaces.slug })
+    .from(spaces)
+    .where(eq(spaces.id, spaceId))
+    .limit(1);
+  revalidatePath("/");
+  if (space) revalidatePath(`/spaces/${space.slug}`);
+  revalidatePath(`/admin/spaces/${spaceId}`);
+  return { ok: true };
+}
+
+/** Saves the photo row for a file the browser already put in Blob. */
+export async function uploadSpacePhoto(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  const spaceId = text(formData, "spaceId", 40);
+  const [space] = await db
+    .select({ name: spaces.name })
+    .from(spaces)
+    .where(eq(spaces.id, spaceId))
+    .limit(1)
+    .catch(() => []);
+  const result = await addPhoto(photoDeps, {
+    spaceId,
+    url: text(formData, "url", 1000),
+    alt: text(formData, "alt", 200) || space?.name || "",
+  });
+  return finishPhotoChange(spaceId, result);
+}
+
+export async function moveSpacePhoto(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  const spaceId = text(formData, "spaceId", 40);
+  const result = await movePhoto(photoDeps, {
+    spaceId,
+    photoId: text(formData, "photoId", 40),
+    direction: text(formData, "direction", 4) === "up" ? "up" : "down",
+  });
+  return finishPhotoChange(spaceId, result);
+}
+
+export async function removeSpacePhoto(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  const spaceId = text(formData, "spaceId", 40);
+  const result = await removePhoto(photoDeps, {
+    spaceId,
+    photoId: text(formData, "photoId", 40),
+  });
+  return finishPhotoChange(spaceId, result);
+}
+
+export async function updateSpacePhotoAlt(
+  _previous: AdminActionState,
+  formData: FormData
+): Promise<AdminActionState> {
+  const spaceId = text(formData, "spaceId", 40);
+  const result = await changeAlt(photoDeps, {
+    photoId: text(formData, "photoId", 40),
+    alt: text(formData, "alt", 200),
+  });
+  return finishPhotoChange(spaceId, result);
 }

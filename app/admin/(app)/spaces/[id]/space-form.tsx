@@ -5,8 +5,7 @@ import { useFormStatus } from "react-dom";
 import { Check, Loader2, Save } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/app/components/ui/button";
-import { FormError, Input, Label, Select, Textarea } from "@/app/components/ui/field";
-import { SPACE_IMAGES } from "@/lib/space-images";
+import { FormError, Input, Label, Textarea } from "@/app/components/ui/field";
 import type { AdminActionState } from "../../bookings/actions";
 import { updateSpace } from "../actions";
 
@@ -17,7 +16,6 @@ export type SpaceFormData = {
   age: string;
   blurb: string;
   description: string;
-  image: string;
   features: string[];
   isEvent: boolean;
   blocksEstate: boolean;
@@ -77,16 +75,6 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
           <div className="space-y-1.5">
             <Label htmlFor="age">Heritage note</Label>
             <Input id="age" name="age" defaultValue={space.age} required maxLength={120} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="image">Hero photo</Label>
-            <Select id="image" name="image" defaultValue={space.image}>
-              {SPACE_IMAGES.map((img) => (
-                <option key={img} value={img}>
-                  {img.replace("/img/", "").replace(".jpg", "").replaceAll("-", " ")}
-                </option>
-              ))}
-            </Select>
           </div>
         </div>
         <div className="space-y-1.5">
