@@ -1,0 +1,1 @@
+ALTER TABLE "enquiries" ADD COLUMN "topic" text DEFAULT 'general' NOT NULL;

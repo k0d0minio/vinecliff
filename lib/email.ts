@@ -351,6 +351,7 @@ export type EnquiryEmailData = {
   phone?: string | null;
   spaceName?: string | null;
   message: string;
+  topic?: "general" | "heritage";
 };
 
 export function ownerNewEnquiryEmail(data: EnquiryEmailData) {
@@ -361,7 +362,10 @@ export function ownerNewEnquiryEmail(data: EnquiryEmailData) {
   if (data.phone) rows.push(["Phone", escapeHtml(data.phone)]);
   if (data.spaceName) rows.push(["About", escapeHtml(data.spaceName)]);
   return {
-    subject: `New enquiry from ${data.name}`,
+    subject:
+      data.topic === "heritage"
+        ? `New talk or visit request from ${data.name}`
+        : `New enquiry from ${data.name}`,
     html: layout(
       "New enquiry from the website",
       [

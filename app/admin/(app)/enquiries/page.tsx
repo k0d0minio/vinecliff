@@ -90,6 +90,11 @@ export default async function EnquiriesPage({ searchParams }: Props) {
                     </span>
                   ) : null}
                   <span className="ml-auto flex items-center gap-2">
+                    {enquiry.topic === "heritage" ? (
+                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue">
+                        Heritage
+                      </span>
+                    ) : null}
                     {spaceName ? (
                       <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue">
                         {spaceName}
