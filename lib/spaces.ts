@@ -2,7 +2,7 @@
 // marketing landing page still renders if the database is unreachable (or at
 // build time before DATABASE_URL exists). The fallback mirrors the seeded
 // content minus live pricing.
-import type { Space } from "@/lib/db/schema";
+import type { Space, SpacePhoto } from "@/lib/db/schema";
 import { formatMoney } from "@/lib/booking/pricing";
 import { spaces as staticSpaces } from "@/lib/site";
 
@@ -20,13 +20,13 @@ export type SpaceCardData = {
   isEstate: boolean;
 };
 
-export function toSpaceCard(space: Space): SpaceCardData {
+export function toSpaceCard(space: Space, photos: SpacePhoto[] = []): SpaceCardData {
   return {
     slug: space.slug,
     name: space.name,
     kind: space.kind,
     age: space.age,
-    image: space.image,
+    image: photos[0]?.url ?? space.image,
     blurb: space.blurb,
     features: space.features,
     fromLabel: `From ${formatMoney(space.nightlyRateCents)} / ${space.isEvent ? "day" : "night"}`,

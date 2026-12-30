@@ -8,6 +8,7 @@ import { Footer } from "@/app/components/footer";
 import { houseRules, site } from "@/lib/site";
 import {
   getActiveSpaces,
+  getSpacePhotos,
   getAvailabilityData,
   getSpaceBySlug,
 } from "@/lib/db/queries";
@@ -46,11 +47,14 @@ export default async function SpacePage({ params }: Params) {
 
   const today = todayAtEstate();
   const window = bookingWindow(space, today);
-  const [availability, policy, allSpaces] = await Promise.all([
+  const [availability, policy, allSpaces, photos] = await Promise.all([
     getAvailabilityData(today, window.lastEnd),
     getCancellationPolicy(),
     getActiveSpaces(),
+    getSpacePhotos(space.id).catch(() => []),
   ]);
+  const hero = photos[0] ?? { url: space.image, alt: space.name };
+  const morePhotos = photos.slice(1);
   const blocked = blockedRanges(space, availability.bookings, availability.blackouts);
 
   const panelSpace: PanelSpace = {
@@ -112,8 +116,8 @@ export default async function SpacePage({ params }: Params) {
         {/* Hero */}
         <section className="relative flex min-h-[52vh] items-end overflow-hidden">
           <Image
-            src={space.image}
-            alt={space.name}
+            src={hero.url}
+            alt={hero.alt}
             fill
             priority
             quality={85}
@@ -158,6 +162,22 @@ export default async function SpacePage({ params }: Params) {
                   {para}
                 </p>
               ))}
+
+              {morePhotos.length > 0 ? (
+                <div className="mt-10 grid gap-3 sm:grid-cols-2">
+                  {morePhotos.map((photo) => (
+                    <div key={photo.id} className="relative aspect-4/3 overflow-hidden rounded-sm">
+                      <Image
+                        src={photo.url}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 420px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
 
               <h2 className="mt-12 font-display text-2xl text-blue">What you&apos;ll find</h2>
               <ul className="mt-5 grid max-w-2xl grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
