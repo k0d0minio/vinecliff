@@ -2,7 +2,7 @@
 // Run with: npm test
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { checkEvent, checkPartner, isUpcoming } from "../lib/regional";
+import { checkEvent, checkPartner, dateBlock, eventDates, isUpcoming } from "../lib/regional";
 
 describe("upcoming events", () => {
   it("hides an event that ended yesterday and shows one ending today", () => {
@@ -46,5 +46,19 @@ describe("event dates", () => {
   it("accepts an end on the start date or none", () => {
     assert.equal(checkEvent({ ...event, endDate: "2027-05-10" }).ok, true);
     assert.equal(checkEvent({ ...event, endDate: "" }).ok, true);
+  });
+});
+
+describe("event date block", () => {
+  it("shows the saved date's month and day whatever the server time zone", () => {
+    assert.deepEqual(dateBlock("2027-02-07"), { month: "Feb", day: "7" });
+    assert.deepEqual(dateBlock("2027-01-01"), { month: "Jan", day: "1" });
+    assert.deepEqual(dateBlock("2027-03-01"), { month: "Mar", day: "1" });
+  });
+
+  it("joins the dates the way the design does", () => {
+    assert.equal(eventDates("2027-01-17", null), "Sun 17 January");
+    assert.equal(eventDates("2027-02-06", "2027-02-07"), "Sat 6 – Sun 7 February");
+    assert.equal(eventDates("2027-06-26", "2027-07-05"), "Sat 26 June – Mon 5 July");
   });
 });

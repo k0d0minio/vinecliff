@@ -93,3 +93,25 @@ export function isUpcoming(
 ): boolean {
   return (event.endDate ?? event.startDate) >= today;
 }
+
+// Dates are plain "YYYY-MM-DD" strings saved as the estate's (America/New_York)
+// calendar date; they are formatted at UTC midnight so no server zone shifts them.
+function part(date: string, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(
+    new Date(`${date}T00:00:00Z`)
+  );
+}
+
+/** Month (short) and day of the start date, for the event's date block. */
+export function dateBlock(startDate: string): { month: string; day: string } {
+  return { month: part(startDate, { month: "short" }), day: part(startDate, { day: "numeric" }) };
+}
+
+/** "Sat 17 January", "Sat 7 – Sun 8 February" or "Fri 26 June – Sun 5 July". */
+export function eventDates(startDate: string, endDate: string | null): string {
+  const day = (d: string) => `${part(d, { weekday: "short" })} ${part(d, { day: "numeric" })}`;
+  const month = (d: string) => part(d, { month: "long" });
+  if (!endDate || endDate === startDate) return `${day(startDate)} ${month(startDate)}`;
+  if (month(startDate) === month(endDate)) return `${day(startDate)} – ${day(endDate)} ${month(endDate)}`;
+  return `${day(startDate)} ${month(startDate)} – ${day(endDate)} ${month(endDate)}`;
+}
