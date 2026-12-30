@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/around-us" },
 };
 
-const linkClass = "text-base font-bold text-blue hover:text-blue-900";
+const linkClass = "text-base min-[800px]:text-lg font-bold text-blue hover:text-blue-900";
 const wrap = { overflowWrap: "anywhere" } as const;
 
 export default async function AroundUsPage() {
@@ -30,7 +30,7 @@ export default async function AroundUsPage() {
             Around us
           </h1>
 
-          <h2 className="mt-12 font-display text-3xl text-blue-900">Coming up</h2>
+          <h2 className="mt-12 font-display text-2xl text-blue-900 min-[800px]:text-[2rem]">Coming up</h2>
           {upcoming.length === 0 ? (
             <p className="mt-4 text-sm text-stone">No upcoming events right now.</p>
           ) : (
@@ -51,10 +51,10 @@ export default async function AroundUsPage() {
                         <span className="font-display text-3xl leading-none text-blue-900">{block.day}</span>
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-display text-xl text-blue-900" style={wrap}>
+                        <h3 className="font-display text-xl text-blue-900 min-[800px]:text-[1.375rem]" style={wrap}>
                           {e.title}
                         </h3>
-                        <p className="mt-1 text-base text-stone" style={wrap}>
+                        <p className="mt-1 text-base text-stone min-[800px]:text-lg" style={wrap}>
                           {details}
                         </p>
                       </div>
@@ -75,7 +75,7 @@ export default async function AroundUsPage() {
             </ul>
           )}
 
-          <h2 className="mt-16 font-display text-3xl text-blue-900">Our partners</h2>
+          <h2 className="mt-16 font-display text-2xl text-blue-900 min-[800px]:text-[2rem]">Our partners</h2>
           {partners.length === 0 ? (
             <p className="mt-4 text-sm text-stone">No partners to show yet.</p>
           ) : (
