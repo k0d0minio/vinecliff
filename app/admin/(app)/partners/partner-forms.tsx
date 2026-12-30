@@ -54,15 +54,10 @@ export function PartnerForm({ partner }: { partner?: Partner }) {
   );
 }
 
-export function RemovePartnerForm({ id, name }: { id: string; name: string }) {
+export function RemovePartnerForm({ id }: { id: string }) {
   const [state, formAction] = useActionState<AdminActionState, FormData>(removePartner, {});
   return (
-    <form
-      action={formAction}
-      onSubmit={(event) => {
-        if (!window.confirm(`Remove ${name}?`)) event.preventDefault();
-      }}
-    >
+    <form action={formAction}>
       <input type="hidden" name="id" value={id} />
       <button type="submit" className={cn(buttonVariants({ variant: "outline", size: "md" }))}>
         <Trash2 className="size-4" />

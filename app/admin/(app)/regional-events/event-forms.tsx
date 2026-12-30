@@ -60,15 +60,10 @@ export function EventForm({ event }: { event?: RegionalEvent }) {
   );
 }
 
-export function RemoveEventForm({ id, title }: { id: string; title: string }) {
+export function RemoveEventForm({ id }: { id: string }) {
   const [state, formAction] = useActionState<AdminActionState, FormData>(removeEvent, {});
   return (
-    <form
-      action={formAction}
-      onSubmit={(e) => {
-        if (!window.confirm(`Remove ${title}?`)) e.preventDefault();
-      }}
-    >
+    <form action={formAction}>
       <input type="hidden" name="id" value={id} />
       <button type="submit" className={cn(buttonVariants({ variant: "outline", size: "md" }))}>
         <Trash2 className="size-4" />

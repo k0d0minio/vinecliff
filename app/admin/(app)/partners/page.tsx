@@ -36,7 +36,7 @@ export default async function PartnersPage() {
                     ) : null}
                     <p className="break-all text-xs text-stone">{partner.link}</p>
                   </div>
-                  <RemovePartnerForm id={partner.id} name={partner.name} />
+                  <RemovePartnerForm id={partner.id} />
                 </div>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-sm font-medium text-blue">Edit</summary>

@@ -45,7 +45,7 @@ export default async function RegionalEventsPage() {
                       <p className="break-words text-xs text-stone">{event.place}</p>
                     ) : null}
                   </div>
-                  <RemoveEventForm id={event.id} title={event.title} />
+                  <RemoveEventForm id={event.id} />
                 </div>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-sm font-medium text-blue">Edit</summary>
