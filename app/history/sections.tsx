@@ -16,7 +16,7 @@ export function HistoryHero() {
     <section className="relative flex h-[82svh] min-h-[560px] w-full items-end overflow-hidden">
       <Image
         src="/img/full-view.jpg"
-        alt="The Vine Cliff estate at dusk, on the site of the 19th-century Salem-on-Erie colony"
+        alt="The Vine Cliff estate at dusk, on the land of the 19th-century Brotherhood of the New Life"
         fill
         priority
         quality={88}
@@ -27,16 +27,17 @@ export function HistoryHero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
         <Reveal>
-          <p className="eyebrow text-white">The History · Salem-on-Erie, est. 1867</p>
+          <p className="eyebrow text-white">The History · Brocton and Portland, NY, from 1867</p>
           <h1 className="mt-5 max-w-3xl font-display text-[2.6rem] font-light leading-[1.03] text-white text-balance sm:text-6xl lg:text-7xl">
-            The mystics who
+            The Brotherhood who
             <br className="hidden sm:block" />{" "}
             <span className="italic text-white">planted these vines</span>
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg">
-            Long before it was a country retreat, this land above Lake Erie was the
-            heart of a utopian colony — its farms devoted to vineyards, its story
-            entwining an English prophet, a British aristocrat, and a samurai from Satsuma.
+            This house on the Lake Erie shore was the home of Thomas Lake Harris and his
+            inner circle, at the heart of a community of about 2,000 acres. Its story
+            entwines an English-born prophet, a Member of Parliament who gave up his seat,
+            and young students sent out of Satsuma in secret.
           </p>
         </Reveal>
       </div>
@@ -61,21 +62,29 @@ export function HistoryLede() {
         <Reveal delay={0.1}>
           <div className="mt-7 space-y-5 text-pretty text-lg leading-relaxed text-blue-900">
             <p>
-              In October 1867 the visionary preacher Thomas Lake Harris moved his
-              Brotherhood of the New Life to Brocton, on the cliffs above Lake Erie,
-              and named the settlement <em>Salem-on-Erie</em>.
-              <Cite n={[1, 8]} /> The colony’s farms — which at their height spanned
-              more than <strong className="font-medium text-blue">2,000 acres</strong> —
-              were given over to grape-growing and wine-making, and the Brocton property is
-              the land now known as <strong className="font-medium text-blue">Vine Cliff</strong>.
-              <Cite n={9} />
+              In October 1867 the Reverend Thomas Lake Harris moved his Brotherhood of the New
+              Life from Amenia, in Dutchess County, to Portland and Brocton, on the shore of
+              Lake Erie, with about{" "}
+              <strong className="font-medium text-blue">2,000 acres</strong> of farmland and
+              some seventy-five people. <Cite n={[1, 3]} /> The village by the railroad was
+              called <em>Salem-on-Erie</em>. The house Harris bought from Hiram Addison Burton
+              and renamed <strong className="font-medium text-blue">Vine Cliff</strong> became
+              his home and the base of his operations.
+              <Cite n={[1, 3, 6]} />
             </p>
             <p>
-              What followed reads like a novel: a British Member of Parliament who gave up
-              his seat to labour in these fields; young men smuggled out of feudal Japan to
-              learn the vine here; and a wine-making enterprise that carried the estate’s
-              disciples all the way to the hills of Sonoma County, California.
-              <Cite n={[3, 6]} />
+              The Brotherhood belonged to the Third Great Awakening, a time of religious
+              activism and social reform. For about thirty years, at three different
+              locations, it survived, and it evolved into a pioneering wine-making operation
+              in Santa Rosa, California that lasted until 1932.
+              <Cite n={1} />
+            </p>
+            <p>
+              What followed reads like a novel: a British Member of Parliament who resigned
+              his seat to work in these fields; young Satsuma students who studied here half
+              of each day; and a prophet who spent only about six of the colony’s fourteen
+              years on site before heading west.
+              <Cite n={[1, 2]} />
             </p>
           </div>
         </Reveal>
@@ -83,10 +92,10 @@ export function HistoryLede() {
         <Reveal delay={0.15}>
           <figure className="mt-12 border-l-2 border-green pl-6">
             <blockquote className="font-display text-2xl font-light italic leading-snug text-blue sm:text-3xl">
-              “Various farms here … were devoted to vine-growing and wine-making.”
+              “One can scarcely put in an evening or day more agreeably than by visiting the Brotherhood of the New Life at Salem-on-Erie.”
             </blockquote>
             <figcaption className="mt-3 text-sm text-stone">
-              — Dictionary of National Biography, on the Brocton colony
+              — Fredonia Censor, 30 July 1873, on a visit by the Fredonia Cornet Band
               <Cite n={1} />
             </figcaption>
           </figure>
@@ -111,9 +120,9 @@ export function HistoryTimeline() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-14 space-y-0">
+        <div className="mt-14 space-y-0">
           {timeline.map((e, i) => (
-            <StaggerItem key={e.year}>
+            <Reveal key={e.year} y={24}>
               <div className="group relative grid grid-cols-[4.5rem_1fr] gap-7 sm:grid-cols-[7rem_1fr] sm:gap-14">
                 {/* year rail */}
                 <div className="text-right">
@@ -132,9 +141,9 @@ export function HistoryTimeline() {
                   </p>
                 </div>
               </div>
-            </StaggerItem>
+            </Reveal>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
@@ -209,9 +218,9 @@ export function HistoryFigures() {
 /* ------------------------------------------------------------------ */
 
 const scaleStats = [
-  { value: "2,000+", label: "Acres at Salem-on-Erie", cite: 9 },
-  { value: "1867", label: "Vineyards first planted", cite: 8 },
-  { value: "15", label: "Satsuma students to the West", cite: 6 },
+  { value: "2,000+", label: "Acres bought by the Brotherhood", cite: 1 },
+  { value: "160,000", label: "Pounds of grapes recorded in 1874", cite: 1 },
+  { value: "65,000", label: "Gallons the wine cellar could store in 1873", cite: 1 },
 ] as const;
 
 export function HistoryVineyards() {
@@ -219,17 +228,30 @@ export function HistoryVineyards() {
     <section className="relative overflow-hidden bg-blue-900 py-20 text-white sm:py-28">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow text-white">A wine estate of the first rank</p>
+          <p className="eyebrow text-white">A working vineyard</p>
           <h2 className="mt-4 font-display text-3xl font-light leading-tight text-white text-balance sm:text-4xl">
-            One of the great vineyards of Lake Erie
+            The vines and the wine cellar
           </h2>
           <p className="mt-6 text-pretty text-lg leading-relaxed text-white/80">
-            The Brotherhood built a stone winery and turned the slopes above the lake into
-            a working vineyard. Period accounts record the colony holding more than 2,000
-            acres at Brocton — an agricultural enterprise of remarkable scale for its day —
-            with its farms “devoted to vine-growing and wine-making.”
-            <Cite n={[1, 9]} /> The estate sits within what remains the largest
-            grape-growing region east of the Rocky Mountains.
+            Harris had grown vines in greenhouses since Amenia and wanted to grow them out of
+            doors. Having invested in Rogers hybrids, from which he selected the Salem, he put
+            Dr. John Hyde in charge of the wine at Brocton, first as a separate business, the Lake Erie and Missouri Wine
+            Co. Hyde oversaw an arched stone wine cellar 20 feet wide and 100 feet long, with
+            a two-storey building over it, and as the vines matured the community sold its
+            dairy cows and gave its energy to wine.
+            <Cite n={1} className="text-white/80" /> After the wine cellar was finished in 1870, about 15,000
+            gallons were expected that season; the grape crop of 1875 was very poor, and in
+            March 1876 Ryckman, Day &amp; Co. bought the community’s 22,000 gallons.
+            <Cite n={[1, 2]} className="text-white/80" /> Brotherhood wines were also sold in New York, and the
+            Brotherhood Wine Company, started by the former member Jesse Emerson, carries
+            the name on.
+            <Cite n={[1, 6]} className="text-white/80" /> In 2021 the team learned that the Salem grape stock is still
+            available through the Cornell Cooperative Extension heirloom program, and on 20
+            November it visited the “fabled” wine cellar, which had held up fairly well over
+            more than 150 years.
+            <Cite n={[6, 10]} className="text-white/80" /> As John Slater of the team put it, Brocton became the
+            “Buckle of the Grape Belt” without a harbor on Lake Erie.
+            <Cite n={8} className="text-white/80" />
           </p>
         </Reveal>
 
@@ -264,7 +286,7 @@ export function HistoryToday() {
             <div className="relative aspect-4/3 overflow-hidden rounded-sm shadow-soft">
               <Image
                 src="/img/house.jpg"
-                alt="The historic white farmhouse at Vine Cliff today"
+                alt="The Vine Cliff house today"
                 fill
                 quality={85}
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -274,23 +296,29 @@ export function HistoryToday() {
           </Reveal>
           <div>
             <Reveal>
-              <p className="eyebrow text-blue">The estate today</p>
+              <p className="eyebrow text-blue">The History Project</p>
               <h2 className="mt-4 font-display text-3xl font-light leading-tight text-blue text-balance sm:text-4xl">
-                History you can stay in
+                A house and its history
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <div className="mt-6 space-y-5 text-pretty text-lg leading-relaxed text-blue-900">
                 <p>
-                  The colony was sold after the Oliphants’ suit against Harris around 1881,
-                  and Salem-on-Erie passed into private hands.<Cite n={3} /> The farmhouse,
-                  carriage house and barn — each more than 170 years old — still stand on the
-                  cliffs where the Brotherhood once tended its vines.
+                  Harris’s home was sold in 1884, and a map of 1916 shows new owners of Vine
+                  Cliff. <Cite n={1} /> In 1938 the county took aerial photographs that still
+                  show farmland around the house, and the New York State Thruway of the 1950s
+                  absorbed part of the old Brotherhood land. The Historic Structures of
+                  Chautauqua County database includes a reference to Vine Cliff.
+                  <Cite n={[1, 4]} />
                 </p>
                 <p>
-                  Today Vine Cliff welcomes guests for weekly stays, weekend escapes and
-                  celebrations — a chance to walk the same grounds that drew dreamers,
-                  aristocrats and wanderers from across the world.
+                  In 2021 the present owner, Billy Carlson, asked local historians to help him
+                  understand the property. The team, with Jeff Adams as project manager, has
+                  transcribed the Burton diaries, compared old maps, begun a title search and
+                  sought a historical marker for Route 5. <Cite n={[5, 6, 8, 9, 10]} /> The house
+                  has been remodelled with strict adherence to the integrity of its original
+                  design and architecture.
+                  <Cite n={5} />
                 </p>
               </div>
             </Reveal>
@@ -327,9 +355,10 @@ export function HistorySources() {
             Where this history comes from
           </h2>
           <p className="mt-5 text-pretty leading-relaxed text-blue-900">
-            The account above is drawn from period reference works, modern encyclopaedias and
-            local Chautauqua County and Sonoma County history. Each footnote in the text links
-            to its source below.
+            The account above is drawn from the Vine Cliff History Project: a 2023 lecture
+            presentation, a chronology of the Brotherhood, a county history and the notes of
+            the project team’s meetings in 2021. Each footnote in the text points to its
+            source below.
           </p>
         </Reveal>
 
@@ -344,15 +373,17 @@ export function HistorySources() {
                 <span className="font-display text-base text-blue">{s.id}.</span>
                 <div>
                   <span className="text-blue-900">{s.citation}</span>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 break-all text-blue underline-offset-2 hover:underline"
-                  >
-                    <ExternalLink className="size-3 shrink-0" />
-                    <span className="break-all">{s.url}</span>
-                  </a>
+                  {s.url && (
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1 break-all text-blue underline-offset-2 hover:underline"
+                    >
+                      <ExternalLink className="size-3 shrink-0" />
+                      <span className="break-all">{s.url}</span>
+                    </a>
+                  )}
                 </div>
               </li>
             ))}
@@ -361,10 +392,11 @@ export function HistorySources() {
 
         <Reveal delay={0.15}>
           <p className="mt-8 text-xs leading-relaxed text-blue-900">
-            A note on accuracy: nineteenth-century figures for acreage and membership vary
-            between sources, and some colourful colony legends are hard to verify. Where
-            accounts differ we have followed the most authoritative period and reference
-            sources and noted them here so readers can judge for themselves.
+            A note on accuracy: the documents do not always agree. The community is counted at
+            58 people in 1870 and at as many as 100 in other reports, and the first Satsuma
+            party is given as 14 and as 15 students. Where accounts differ, the
+            text says so, and some questions, such as the story of the Russian Jewish
+            families, are still open.
           </p>
         </Reveal>
 

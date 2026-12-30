@@ -14,13 +14,13 @@ import {
 export const metadata: Metadata = {
   title: "History of the Estate",
   description:
-    "The history of Vine Cliff, Brocton NY — once “Salem-on-Erie,” the utopian vineyard colony of Thomas Lake Harris and the Brotherhood of the New Life, home to Laurence Oliphant and the Satsuma vintner Kanaye Nagasawa.",
+    "The history of Vine Cliff, in Brocton and Portland NY — home of Thomas Lake Harris and the Brotherhood of the New Life, with Laurence Oliphant and Kanaye Nagasawa, drawn from the Vine Cliff History Project.",
   alternates: { canonical: "/history" },
   openGraph: {
     type: "article",
     title: "History of the Estate · Vine Cliff",
     description:
-      "Once “Salem-on-Erie,” the 2,000-acre vineyard colony of Thomas Lake Harris and the Brotherhood of the New Life on the shores of Lake Erie.",
+      "The 2,000-acre community of Thomas Lake Harris and the Brotherhood of the New Life on the shores of Lake Erie, from the Vine Cliff History Project.",
   },
 };
 
