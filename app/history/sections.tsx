@@ -120,9 +120,9 @@ export function HistoryTimeline() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-14 space-y-0">
+        <div className="mt-14 space-y-0">
           {timeline.map((e, i) => (
-            <StaggerItem key={e.year}>
+            <Reveal key={e.year} y={24}>
               <div className="group relative grid grid-cols-[4.5rem_1fr] gap-7 sm:grid-cols-[7rem_1fr] sm:gap-14">
                 {/* year rail */}
                 <div className="text-right">
@@ -141,9 +141,9 @@ export function HistoryTimeline() {
                   </p>
                 </div>
               </div>
-            </StaggerItem>
+            </Reveal>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
@@ -239,19 +239,19 @@ export function HistoryVineyards() {
             Co. Hyde oversaw an arched stone wine cellar 20 feet wide and 100 feet long, with
             a two-storey building over it, and as the vines matured the community sold its
             dairy cows and gave its energy to wine.
-            <Cite n={1} /> After the wine cellar was finished in 1870, about 15,000
+            <Cite n={1} className="text-white/80" /> After the wine cellar was finished in 1870, about 15,000
             gallons were expected that season; the grape crop of 1875 was very poor, and in
             March 1876 Ryckman, Day &amp; Co. bought the community’s 22,000 gallons.
-            <Cite n={[1, 2]} /> Brotherhood wines were also sold in New York, and the
+            <Cite n={[1, 2]} className="text-white/80" /> Brotherhood wines were also sold in New York, and the
             Brotherhood Wine Company, started by the former member Jesse Emerson, carries
             the name on.
-            <Cite n={[1, 6]} /> In 2021 the team learned that the Salem grape stock is still
+            <Cite n={[1, 6]} className="text-white/80" /> In 2021 the team learned that the Salem grape stock is still
             available through the Cornell Cooperative Extension heirloom program, and on 20
             November it visited the “fabled” wine cellar, which had held up fairly well over
             more than 150 years.
-            <Cite n={[6, 10]} /> As John Slater of the team put it, Brocton became the
+            <Cite n={[6, 10]} className="text-white/80" /> As John Slater of the team put it, Brocton became the
             “Buckle of the Grape Belt” without a harbor on Lake Erie.
-            <Cite n={8} />
+            <Cite n={8} className="text-white/80" />
           </p>
         </Reveal>
 
@@ -393,9 +393,8 @@ export function HistorySources() {
         <Reveal delay={0.15}>
           <p className="mt-8 text-xs leading-relaxed text-blue-900">
             A note on accuracy: the documents do not always agree. The community is counted at
-            58 people in 1870 and at as many as 100 in other reports, the first Satsuma party
-            is given as 14 and as 15 students, and the first Brocton purchase and Harris’s
-            first visit to the Burton farm have different dates. Where accounts differ, the
+            58 people in 1870 and at as many as 100 in other reports, and the first Satsuma
+            party is given as 14 and as 15 students. Where accounts differ, the
             text says so, and some questions, such as the story of the Russian Jewish
             families, are still open.
           </p>
