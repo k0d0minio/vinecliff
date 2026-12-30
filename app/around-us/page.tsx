@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/around-us" },
 };
 
-const linkClass = "text-sm font-medium text-blue hover:text-blue-900";
+const linkClass = "text-base font-bold text-blue hover:text-blue-900";
 const wrap = { overflowWrap: "anywhere" } as const;
 
 export default async function AroundUsPage() {
@@ -30,31 +30,31 @@ export default async function AroundUsPage() {
             Around us
           </h1>
 
-          <h2 className="mt-12 font-display text-2xl text-blue-900">Coming up</h2>
+          <h2 className="mt-12 font-display text-3xl text-blue-900">Coming up</h2>
           {upcoming.length === 0 ? (
             <p className="mt-4 text-sm text-stone">No upcoming events right now.</p>
           ) : (
-            <ul className="mt-6 divide-y divide-blue-50">
+            <ul className="mt-6">
               {upcoming.map((e) => {
                 const block = dateBlock(e.startDate);
                 const details = [eventDates(e.startDate, e.endDate), e.place].filter(Boolean).join(" · ");
                 return (
                   <li
                     key={e.id}
-                    className="flex flex-wrap items-center gap-x-5 gap-y-2 px-3 py-4 min-[800px]:flex-nowrap min-[800px]:px-6"
+                    className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border-t border-blue-50 px-3 py-4 first:border-t-0 min-[800px]:flex-nowrap min-[800px]:px-4"
                   >
-                    <div className="flex min-w-0 flex-1 basis-full items-center gap-5 min-[800px]:basis-0">
-                      <div className="flex h-[4.5rem] w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-2xl bg-blue-50">
-                        <span className="text-[0.65rem] font-medium uppercase tracking-[0.2em] text-blue-900">
+                    <div className="flex min-w-0 flex-1 basis-full items-start gap-5 min-[800px]:basis-0 min-[800px]:items-center">
+                      <div className="flex h-16 w-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl bg-blue-50 min-[800px]:h-[4.5rem] min-[800px]:w-[6.25rem]">
+                        <span className="eyebrow leading-none text-blue-900">
                           {block.month}
                         </span>
-                        <span className="font-display text-2xl leading-none text-blue-900">{block.day}</span>
+                        <span className="font-display text-3xl leading-none text-blue-900">{block.day}</span>
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-display text-lg text-blue-900" style={wrap}>
+                        <h3 className="font-display text-xl text-blue-900" style={wrap}>
                           {e.title}
                         </h3>
-                        <p className="mt-1 text-sm text-stone" style={wrap}>
+                        <p className="mt-1 text-base text-stone" style={wrap}>
                           {details}
                         </p>
                       </div>
@@ -64,7 +64,7 @@ export default async function AroundUsPage() {
                         href={e.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${linkClass} ml-[calc(4.5rem+1.25rem)] min-[800px]:ml-0`}
+                        className={linkClass}
                       >
                         Details ↗
                       </a>
@@ -75,23 +75,23 @@ export default async function AroundUsPage() {
             </ul>
           )}
 
-          <h2 className="mt-16 font-display text-2xl text-blue-900">Our partners</h2>
+          <h2 className="mt-16 font-display text-3xl text-blue-900">Our partners</h2>
           {partners.length === 0 ? (
             <p className="mt-4 text-sm text-stone">No partners to show yet.</p>
           ) : (
             <ul className="mt-6 grid items-start gap-6 min-[800px]:grid-cols-3">
               {partners.map((p) => (
-                <li key={p.id} className="min-w-0 overflow-hidden rounded-3xl bg-white shadow-soft">
+                <li key={p.id} className="min-w-0 overflow-hidden rounded-3xl border border-blue-900/8 bg-white shadow-soft">
                   {p.picture ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.picture} alt="" className="aspect-[3/2] w-full object-cover" />
                   ) : null}
                   <div className="p-6">
-                    <h3 className="font-display text-xl text-blue-900" style={wrap}>
+                    <h3 className="font-display text-2xl text-blue-900" style={wrap}>
                       {p.name}
                     </h3>
                     {p.line ? (
-                      <p className="mt-3 text-sm text-stone" style={wrap}>
+                      <p className="mt-3 text-base text-stone min-[800px]:text-lg" style={wrap}>
                         {p.line}
                       </p>
                     ) : null}
