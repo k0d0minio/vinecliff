@@ -53,7 +53,7 @@ export default function HeritagePage() {
       <Nav />
       <main>
         <div className="mx-auto w-full max-w-6xl px-5 pt-16 min-[900px]:pt-[4.5rem] sm:px-8">
-          <p className="py-4 text-sm text-stone">
+          <p className="pt-4 pb-11 text-sm text-stone">
             <Link href="/history" className="text-blue underline">
               History
             </Link>{" "}
@@ -107,7 +107,7 @@ export default function HeritagePage() {
 
         <section id="marker" className="scroll-mt-20 bg-blue-50 py-12">
           <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-            <div className="max-w-[42rem] space-y-4">
+            <div className="mx-auto max-w-[42rem] space-y-4">
               <p className="eyebrow text-blue">The marker, in full</p>
               <h2 className="font-display text-3xl leading-tight text-blue-900">
                 What the marker says
@@ -116,17 +116,17 @@ export default function HeritagePage() {
               <p>
                 On this ground, from 1867, Thomas Lake Harris and the Brotherhood of the New Life
                 planted vines along the Lake Erie shore, at a community called Salem-on-Erie.
-                <Cite n={[1, 3]} />
+                <Cite n={1} />
               </p>
               <p>
                 Among them were Laurence Oliphant, who gave up his seat in Parliament, and
                 students sent out of Satsuma in secret, who later helped shape modern Japan.
-                <Cite n={[1, 2]} />
+                <Cite n={2} />
               </p>
               <p>
                 The house that stands here was the home of Harris and his inner circle. The vines
                 they planted are the vineyard&apos;s oldest rows.
-                <Cite n={[1, 3]} />
+                <Cite n={3} />
               </p>
               <h3 className="pt-2 text-xl font-semibold">Where this comes from</h3>
               <ol className="list-none space-y-2 p-0 text-sm text-stone">

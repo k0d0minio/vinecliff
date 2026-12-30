@@ -40,3 +40,82 @@ describe("owner email for a heritage enquiry", () => {
     assert.equal(ownerNewEnquiryEmail(enquiry).subject, "New enquiry from Test Visitor");
   });
 });
+
+// A stand-in for fetch, so for Neon's HTTP endpoint: records every query, answers from `answer`; no database is reached.
+type Sent = { query: string; params: unknown[] };
+const sent: Sent[] = [];
+let answer: (query: string) => { fields: string[]; rows: unknown[][] } = () => ({ fields: [], rows: [] });
+
+async function fakeDatabase() {
+  process.env.DATABASE_URL = "postgresql://test:test@test.invalid/test";
+  delete process.env.RESEND_API_KEY;
+  globalThis.fetch = async (_url: string | URL | Request, init?: RequestInit) => {
+    const { query, params } = JSON.parse(String(init?.body)) as Sent;
+    sent.push({ query, params });
+    const { fields, rows } = answer(query);
+    return new Response(
+      JSON.stringify({
+        command: query.split(" ")[0].toUpperCase(),
+        rowCount: rows.length,
+        fields: fields.map((name) => ({ name, dataTypeID: 25 })),
+        rows,
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  };
+}
+
+describe("a heritage enquiry", () => {
+  it("is saved with topic heritage", async () => {
+    await fakeDatabase();
+    sent.length = 0;
+    answer = () => ({ fields: [], rows: [] });
+    const { submitEnquiry } = await import("../app/enquire/actions");
+    const form = new FormData();
+    form.set("name", enquiry.name);
+    form.set("email", enquiry.email);
+    form.set("message", enquiry.message);
+    form.set("topic", "heritage");
+    assert.deepEqual(await submitEnquiry({}, form), { sent: true });
+    const insert = sent.find((s) => /^insert into "enquiries"/i.test(s.query));
+    assert.ok(insert, "an insert into enquiries");
+    const columns = insert.query.match(/\(([^)]*)\) values/i)![1].split(",").map((c) => c.trim());
+    const at = columns.indexOf('"topic"');
+    assert.notEqual(at, -1, "the insert names the topic column");
+    const values = insert.query.match(/values \((.*)\)/i)![1].split(",").map((v) => v.trim());
+    const param = values[at].match(/^\$(\d+)$/);
+    assert.ok(param, "topic is sent as a parameter");
+    assert.equal(insert.params[Number(param[1]) - 1], "heritage");
+  });
+
+  it("is marked Heritage in /admin/enquiries", async () => {
+    await fakeDatabase();
+    const { getTableColumns } = await import("drizzle-orm");
+    const columns = Object.keys(getTableColumns(enquiries));
+    const row: Record<string, string | null> = {
+      id: "00000000-0000-0000-0000-000000000001",
+      name: enquiry.name,
+      email: enquiry.email,
+      phone: null,
+      spaceId: null,
+      message: enquiry.message,
+      topic: "heritage",
+      status: "new",
+      bookingId: null,
+      createdAt: "2026-12-30 12:00:00+00",
+      updatedAt: "2026-12-30 12:00:00+00",
+    };
+    answer = (query) =>
+      /from "enquiries"/i.test(query)
+        ? { fields: [...columns, "name"], rows: [[...columns.map((c) => row[c] ?? null), null]] }
+        : { fields: [], rows: [] };
+    // The repo's tsconfig keeps JSX as is (jsx: preserve), so tsx compiles it to React.createElement.
+    (globalThis as { React?: unknown }).React = await import("react");
+    const { default: EnquiriesPage } = await import("../app/admin/(app)/enquiries/page");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const page = await EnquiriesPage({ searchParams: Promise.resolve({ status: "all" }) });
+    const html = renderToStaticMarkup(page);
+    assert.match(html, /Test Visitor/);
+    assert.match(html, />Heritage</);
+  });
+});
