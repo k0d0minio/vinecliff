@@ -64,6 +64,13 @@
       "when": 1798629723514,
       "tag": "0008_space_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798637027694,
+      "tag": "0009_pretty_smasher",
+      "breakpoints": true
     }
   ]
 }
