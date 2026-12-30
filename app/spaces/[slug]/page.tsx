@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Check, Phone, ShieldCheck, Users } from "lucide-react";
 import { Nav } from "@/app/components/nav";
 import { Footer } from "@/app/components/footer";
-import { site } from "@/lib/site";
+import { houseRules, site } from "@/lib/site";
 import {
   getActiveSpaces,
   getSpacePhotos,
@@ -71,14 +71,35 @@ export default async function SpacePage({ params }: Params) {
     nightlyRateCents: space.nightlyRateCents,
     weeklyRateCents: space.weeklyRateCents,
     cleaningFeeCents: space.cleaningFeeCents,
+    summerRateCents: space.summerRateCents,
+    summerStart: space.summerStart,
+    summerEnd: space.summerEnd,
+    weeklyDiscountPct: space.weeklyDiscountPct,
+    monthlyDiscountPct: space.monthlyDiscountPct,
+    petFeeCents: space.petFeeCents,
   };
 
   const unit = space.isEvent ? "day" : "night";
   const paragraphs = space.description.split(/\n\n+/).filter(Boolean);
   const otherSpaces = allSpaces.filter((s) => s.id !== space.id);
 
+  const seasonal = space.summerRateCents != null;
   const rateRows: Array<[string, string]> = [
-    [`Per ${unit}`, formatMoney(space.nightlyRateCents)],
+    ...(seasonal
+      ? ([
+          [`Per ${unit}, winter`, formatMoney(space.nightlyRateCents)],
+          [`Per ${unit}, summer`, formatMoney(space.summerRateCents!)],
+        ] as Array<[string, string]>)
+      : ([[`Per ${unit}`, formatMoney(space.nightlyRateCents)]] as Array<[string, string]>)),
+    ...(space.weeklyDiscountPct
+      ? ([["By the week", `${space.weeklyDiscountPct}% off`]] as Array<[string, string]>)
+      : []),
+    ...(space.monthlyDiscountPct
+      ? ([["By the month", `${space.monthlyDiscountPct}% off`]] as Array<[string, string]>)
+      : []),
+    ...(space.petFeeCents > 0
+      ? ([["Pet fee", formatMoney(space.petFeeCents)]] as Array<[string, string]>)
+      : []),
     ...(space.weeklyRateCents
       ? ([["Per week (7+ nights)", formatMoney(space.weeklyRateCents)]] as Array<[string, string]>)
       : []),
@@ -183,6 +204,15 @@ export default async function SpacePage({ params }: Params) {
                   Confirmed bookings reserve the whole estate, so your party has the grounds
                   entirely to itself.
                 </p>
+              ) : null}
+
+              {!space.isEvent ? (
+                <>
+                  <h2 className="mt-12 font-display text-2xl text-blue">House rules</h2>
+                  <p className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-stone">
+                    {houseRules}
+                  </p>
+                </>
               ) : null}
 
               {policy ? (

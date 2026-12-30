@@ -39,6 +39,12 @@ export type PanelSpace = {
   nightlyRateCents: number;
   weeklyRateCents: number | null;
   cleaningFeeCents: number;
+  summerRateCents: number | null;
+  summerStart: string;
+  summerEnd: string;
+  weeklyDiscountPct: number | null;
+  monthlyDiscountPct: number | null;
+  petFeeCents: number;
 };
 
 function firstOfMonth(date: ISODate): ISODate {
@@ -83,6 +89,7 @@ export function BookingPanel({
   /** Exclusive end: checkout day for stays, day after the last event day. */
   const [endEx, setEndEx] = useState<ISODate | null>(null);
   const [rangeError, setRangeError] = useState<string | null>(null);
+  const [pet, setPet] = useState(false);
   const [state, formAction] = useActionState<BookingFormState, FormData>(
     requestBooking,
     {}
@@ -130,7 +137,7 @@ export function BookingPanel({
   // read it as part of the trip), the final event day for events.
   const displayEnd = endEx ? (space.isEvent ? addDays(endEx, -1) : endEx) : null;
 
-  const quote = start && endEx ? computeQuote(space, start, endEx) : null;
+  const quote = start && endEx ? computeQuote(space, start, endEx, { pet }) : null;
   const nights = start && endEx ? diffDays(start, endEx) : 0;
 
   // --- Month grid -----------------------------------------------------------
@@ -321,6 +328,18 @@ export function BookingPanel({
             />
           </div>
         </div>
+        {space.petFeeCents > 0 ? (
+          <label className="flex items-center gap-2.5 text-sm text-blue-900">
+            <input
+              type="checkbox"
+              name="pet"
+              checked={pet}
+              onChange={(e) => setPet(e.target.checked)}
+              className="size-4"
+            />
+            Bringing a pet ({formatMoney(space.petFeeCents)} fee)
+          </label>
+        ) : null}
         {space.isEvent ? (
           <div className="space-y-1.5">
             <Label htmlFor="eventType">Occasion</Label>

@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "bash .icm/local/vercel-build.sh next build",
+    "vercel-build": "bash scripts/vercel-build.sh next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

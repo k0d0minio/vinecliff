@@ -34,16 +34,16 @@ export default async function SpacesAdminPage() {
             <li key={space.id}>
               <Link
                 href={`/admin/spaces/${space.id}`}
-                className="flex flex-wrap items-center gap-4 rounded-2xl border border-pine-100 bg-cream-100 p-4 transition-colors hover:border-pine-400"
+                className="flex flex-wrap items-center gap-4 rounded-2xl border border-stone/30 bg-white p-4 transition-colors hover:border-blue"
               >
                 <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
                   <Image src={photos.get(space.id)?.[0]?.url ?? space.image} alt={space.name} fill sizes="96px" className="object-cover" />
                 </div>
                 <div className="min-w-40">
-                  <p className="font-medium text-ink">{space.name}</p>
+                  <p className="font-medium text-blue-900">{space.name}</p>
                   <p className="text-xs text-stone">{space.kind}</p>
                 </div>
-                <div className="text-sm text-ink-soft">
+                <div className="text-sm text-blue-900">
                   {formatMoney(space.nightlyRateCents)} / {space.isEvent ? "day" : "night"}
                   {space.weeklyRateCents ? (
                     <span className="text-stone"> · {formatMoney(space.weeklyRateCents)} / week</span>
@@ -51,12 +51,12 @@ export default async function SpacesAdminPage() {
                 </div>
                 <div className="ml-auto flex items-center gap-3">
                   {!space.active ? (
-                    <span className="rounded-full bg-parchment px-2.5 py-0.5 text-xs font-medium text-stone">
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-900">
                       hidden
                     </span>
                   ) : null}
                   {space.blocksEstate ? (
-                    <span className="rounded-full bg-pine-50 px-2.5 py-0.5 text-xs font-medium text-pine-700">
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue">
                       whole estate
                     </span>
                   ) : null}

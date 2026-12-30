@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 # guard-plaintext-secrets.sh — PreToolUse(Write|Edit|MultiEdit|Bash) guard.
 # The blueprint owns this file (1.0.0-rc18, JAM-439). A render and an update write it to
-# .claude/hooks/ of the repo, and .claude/settings.json of the repo registers it. Do not
-# edit it in a repo: the CI job icm-check fails on a changed copy. A correction is made in
-# the blueprint and comes with the next update. The case rc18-guards.sh of blueprint/tests/
+# .claude/hooks/ of the repo, and .claude/settings.json of the repo registers it. The case rc18-guards.sh of blueprint/tests/
 # tests it. The global copy in ~/.claude/hooks/ yields to this file: one copy runs.
 #
 # Doctrine: never store secrets, tokens, or API keys in plaintext in config or committed

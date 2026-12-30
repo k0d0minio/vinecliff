@@ -60,7 +60,7 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
       <input type="hidden" name="spaceId" value={space.id} />
 
       <section className="space-y-4">
-        <h2 className="font-display text-lg text-ink">What guests see</h2>
+        <h2 className="font-display text-lg text-blue-900">What guests see</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="name">Name</Label>
@@ -108,7 +108,7 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-lg text-ink">Rates</h2>
+        <h2 className="font-display text-lg text-blue-900">Rates</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
             <Label htmlFor="nightlyRate">{space.isEvent ? "Per event day ($)" : "Per night ($)"}</Label>
@@ -128,7 +128,7 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-lg text-ink">Booking rules</h2>
+        <h2 className="font-display text-lg text-blue-900">Booking rules</h2>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
           <div className="space-y-1.5">
             <Label htmlFor="minNights">{space.isEvent ? "Min days" : "Min nights"}</Label>
@@ -156,21 +156,21 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
           notice you&apos;ll accept; horizon is how far ahead guests can request.
         </p>
         <div className="space-y-2.5">
-          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <input type="checkbox" name="isEvent" defaultChecked={space.isEvent} className="mt-0.5 size-4 accent-pine-700" />
+          <label className="flex items-start gap-2.5 text-sm text-blue-900">
+            <input type="checkbox" name="isEvent" defaultChecked={space.isEvent} className="mt-0.5 size-4 accent-blue" />
             Event space — priced per day, forms speak of “days” not “nights”
           </label>
-          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <input type="checkbox" name="blocksEstate" defaultChecked={space.blocksEstate} className="mt-0.5 size-4 accent-pine-700" />
+          <label className="flex items-start gap-2.5 text-sm text-blue-900">
+            <input type="checkbox" name="blocksEstate" defaultChecked={space.blocksEstate} className="mt-0.5 size-4 accent-blue" />
             Takes the whole estate — bookings here block every space, and it&apos;s only available
             when everything is free
           </label>
-          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <input type="checkbox" name="active" defaultChecked={space.active} className="mt-0.5 size-4 accent-pine-700" />
+          <label className="flex items-start gap-2.5 text-sm text-blue-900">
+            <input type="checkbox" name="active" defaultChecked={space.active} className="mt-0.5 size-4 accent-blue" />
             Active — shown on the website and open for requests
           </label>
-          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <input type="checkbox" name="approveByHand" defaultChecked={space.approveByHand} className="mt-0.5 size-4 accent-pine-700" />
+          <label className="flex items-start gap-2.5 text-sm text-blue-900">
+            <input type="checkbox" name="approveByHand" defaultChecked={space.approveByHand} className="mt-0.5 size-4 accent-blue" />
             Approve by hand
           </label>
         </div>
@@ -180,10 +180,10 @@ export function SpaceForm({ space }: { space: SpaceFormData }) {
         </div>
       </section>
 
-      <div className="flex items-center gap-3 border-t border-pine-100 pt-5">
+      <div className="flex items-center gap-3 border-t border-stone/30 pt-5">
         <SubmitButton />
         {state.ok ? (
-          <p className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">
+          <p className="inline-flex items-center gap-1.5 text-sm font-medium text-blue">
             <Check className="size-4" />
             Saved
           </p>

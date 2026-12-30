@@ -6,14 +6,20 @@ import {
   verifySessionToken,
 } from "@/lib/auth/session";
 
-// Gate every /admin route behind a valid session cookie. The login page and
-// its assets stay public so an unauthenticated visitor can actually sign in.
+// Gate every /admin route behind a valid session cookie. The login and
+// password-reset pages stay public so an unauthenticated visitor can actually sign in.
 // Validation only needs the signing secret, so this runs on the Edge without
 // ever touching the database.
+const PUBLIC_ADMIN_PATHS = new Set([
+  "/admin/login",
+  "/admin/forgot-password",
+  "/admin/reset-password",
+]);
+
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (pathname === "/admin/login") {
+  if (PUBLIC_ADMIN_PATHS.has(pathname)) {
     return NextResponse.next();
   }
 

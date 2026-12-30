@@ -5,6 +5,9 @@ Website and booking platform for **Vine Cliff Vineyards** — an elegant
 offering weekly, weekend and event rentals across a farmhouse, carriage house
 and barn (or the whole estate at once).
 
+Production runs at https://www.vinecliffvineyard.com and UAT at
+https://uat.vinecliffvineyard.com (UAT is noindex).
+
 Guests browse each space, check live availability and **request to book**
 online; the owner reviews, approves and runs the whole estate from `/admin`.
 
@@ -136,7 +139,7 @@ locally via `npm run db:migrate` and in Vercel builds — see below.
 
 Each Vercel build whose `VERCEL_TARGET_ENV` is not `production` runs
 `db:migrate` and then `db:verify` on its own database before `next build`. This
-happens through `.icm/local/vercel-build.sh`, which the `vercel-build` script in
+happens through `scripts/vercel-build.sh`, which the `vercel-build` script in
 `package.json` runs.
 
 Production reads the Neon branch `main`, UAT reads the Neon branch `uat`, and
@@ -145,24 +148,21 @@ every preview reads the Neon branch `preview`. A preview build migrates
 production build only builds: a release migrates production through the
 workflow `.github/workflows/migrate-production.yml`.
 
-The database rule is in `.icm/local/database.md`.
-
 ### How work reaches production (BAXTER blueprint)
 
 A pull request gets a preview. A merge to `main` reaches UAT
 (`uat.vinecliffvineyard.com`), the client signs off, and Jamie releases and
 promotes to production. A merge to `main` does not change the live site. See
-`CLAUDE.md` and `.icm/_system/features/uat.md`.
+`CLAUDE.md`.
 
 The release steps:
 
-1. `.icm/_system/scripts/promote.sh release` makes the release tag `v*`.
+1. The release-please pull request, once merged, makes the release tag `v*`.
 2. Jamie dispatches `migrate-production.yml` with the release tag. It checks
    out the tag, then runs `npm ci`, `npm run db:migrate` and
    `npm run db:verify` on production (the repo secret `DATABASE_URL`).
 3. If that run fails, Jamie does not promote, and production stays as it was.
-4. Otherwise, `.icm/_system/scripts/promote.sh run --tag <tag>` promotes the
-   tag to production.
+4. Otherwise, Jamie promotes the tag to production.
 
 A migration runs while the code of before is still live, so a migration must
 work with the code that is live while it runs.
@@ -198,7 +198,7 @@ The initial admin account (`wpcarlson@gmail.com`) is created by the
 ## Design notes
 
 - **Mobile-first** throughout, with a full-screen mobile nav.
-- Blue, white and green palette from the logo (`.icm/docs/brand.md`): white page,
+- Blue, white and green palette from the logo: white page,
   blue for identity, green as a splash. Bodoni Moda for headings and labels, Inter
   for body text.
 - Subtle, tasteful motion: parallax hero, word-by-word headline reveal,

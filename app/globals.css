@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette — blue and white with a splash of green (.icm/docs/brand.md) */
+  /* Brand palette — blue and white with a splash of green */
   --color-blue: #14467C;
   --color-green: #A6CE39;
   --color-white: #FFFFFF;

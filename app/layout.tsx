@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { bodoniModa, inter } from "./fonts/fonts";
 import { site } from "@/lib/site";
+import { siteBaseUrl } from "@/lib/email";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(siteBaseUrl()),
   title: {
     default: `${site.fullName} — ${site.tagline}`,
     template: `%s · ${site.fullName}`,
@@ -23,13 +24,13 @@ export const metadata: Metadata = {
   authors: [{ name: site.fullName }],
   creator: site.fullName,
   // Open Graph image, Twitter image and icons are provided by the file
-  // conventions in app/ (opengraph-image.jpg, twitter-image.jpg, icon.svg,
-  // apple-icon.png). Next infers their exact dimensions, type and absolute
+  // conventions in app/ (opengraph-image.tsx, twitter-image.tsx, icon.svg,
+  // apple-icon.tsx). Next infers their exact dimensions, type and absolute
   // URLs from metadataBase automatically.
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: site.url,
+    url: siteBaseUrl(),
     siteName: site.fullName,
     title: `${site.fullName} — ${site.tagline}`,
     description: site.description,
@@ -42,11 +43,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  robots:
+    process.env.VERCEL_TARGET_ENV === "production"
+      ? {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large" },
+        }
+      : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -62,7 +66,7 @@ const jsonLd = {
   name: site.fullName,
   description: site.description,
   telephone: site.phone,
-  url: site.url,
+  url: siteBaseUrl(),
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.line1,

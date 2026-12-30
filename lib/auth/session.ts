@@ -23,13 +23,13 @@ export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
 const encoder = new TextEncoder();
 
-function base64urlEncode(bytes: Uint8Array): string {
+export function base64urlEncode(bytes: Uint8Array): string {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function base64urlDecode(value: string): Uint8Array {
+export function base64urlDecode(value: string): Uint8Array {
   const padded = value.replace(/-/g, "+").replace(/_/g, "/");
   const binary = atob(padded);
   const bytes = new Uint8Array(binary.length);
@@ -37,7 +37,7 @@ function base64urlDecode(value: string): Uint8Array {
   return bytes;
 }
 
-async function sign(payload: string, secret: string): Promise<string> {
+export async function sign(payload: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
     encoder.encode(secret),
@@ -53,7 +53,7 @@ async function sign(payload: string, secret: string): Promise<string> {
   return base64urlEncode(new Uint8Array(signature));
 }
 
-function safeEqual(a: string, b: string): boolean {
+export function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let mismatch = 0;
   for (let i = 0; i < a.length; i++) {

@@ -54,7 +54,7 @@ export default async function SpaceEditPage({ params }: Props) {
     <div className="space-y-6">
       <Link
         href="/admin/spaces"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700 hover:text-amber"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-blue hover:text-blue-900"
       >
         <ArrowLeft className="size-4" />
         All spaces
@@ -68,7 +68,7 @@ export default async function SpaceEditPage({ params }: Props) {
             href={`${siteBaseUrl()}/spaces/${space.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-pine-700 hover:text-amber"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue hover:text-blue-900"
           >
             View live <ExternalLink className="size-3.5" />
           </a>
@@ -89,16 +89,16 @@ export default async function SpaceEditPage({ params }: Props) {
       </Card>
 
       <Card>
-        <h2 className="flex items-center gap-2 font-display text-lg text-ink">
-          <CalendarPlus className="size-5 text-pine-600" />
+        <h2 className="flex items-center gap-2 font-display text-lg text-blue-900">
+          <CalendarPlus className="size-5 text-blue" />
           Calendar feed (iCal)
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <p className="mt-2 text-sm leading-relaxed text-blue-900">
           Subscribe to this space&apos;s bookings and blackouts from Google Calendar, or paste
           the URL into Airbnb/VRBO so external listings block dates booked here. Treat it like
           a password — anyone with the link can see when the space is unavailable.
         </p>
-        <code className="mt-3 block overflow-x-auto rounded-xl bg-cream px-4 py-3 text-xs text-pine-700">
+        <code className="mt-3 block overflow-x-auto rounded-xl bg-white px-4 py-3 text-xs text-blue">
           {icalUrl}
         </code>
       </Card>
